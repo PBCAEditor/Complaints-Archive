@@ -94,7 +94,11 @@ def build(root: Path):
     # Housing news roundup issues (roundup/YYYY-MM-DD.html), newest first
     roundup_dir = root / "roundup"
     for path in sorted(roundup_dir.glob("20*.html"), reverse=True):
-        soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+        raw = path.read_text(encoding="utf-8")
+        if "[[" in raw:
+            print(f"  ! unfinished draft, left out of the search index: roundup/{path.name}")
+            continue
+        soup = BeautifulSoup(raw, "html.parser")
         article = soup.find("article", class_="post") or soup.find("article")
         if article is None:
             print(f"  ! skipped (no <article>): roundup/{path.name}")

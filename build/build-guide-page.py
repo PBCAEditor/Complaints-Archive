@@ -94,6 +94,7 @@ HEAD = """<!DOCTYPE html>
 <nav class="site" aria-label="Site">
   <div class="wrap">
     <a href="/">Home</a>
+    <a href="/roundup/">Roundup</a>
     <a href="/resources/"{res_current}>Support &amp; resources</a>
     <a href="/pages/about.html">About</a>
     <a href="/pages/editorial-policy.html">Editorial policy</a>
@@ -111,7 +112,7 @@ FOOT = """</main>
 <footer class="site">
   <div class="wrap">
     <p>Written and run by residents. Independent of Peabody Trust.</p>
-    <p><a href="/pages/privacy.html">Privacy</a> &middot; <a href="/pages/terms.html">Terms</a> &middot; <a href="/pages/disclaimer.html">Legal disclaimer</a> &middot; <a href="/pages/corrections.html">Corrections &amp; right of reply</a></p>
+    <p><a href="https://buttondown.com/pbcaeditor" target="_blank" rel="noopener noreferrer">Email updates</a> &middot; <a href="/feed.xml">RSS feed</a> &middot; <a href="/pages/privacy.html">Privacy</a> &middot; <a href="/pages/terms.html">Terms</a> &middot; <a href="/pages/disclaimer.html">Legal disclaimer</a> &middot; <a href="/pages/corrections.html">Corrections &amp; right of reply</a></p>
   </div>
 </footer>
 """
@@ -237,6 +238,11 @@ def build(root: Path):
     assert ver, "could not read version / date / check code from the guide markdown"
     check_code = ver.group(3)
     version, verified = ver.group(1), ver.group(2).strip()
+    # The short version's number is shown in the verification image, so its alt text reads it too.
+    short_md = (root / "resources" / "s21-guide-compact.md").read_text(encoding="utf-8")
+    sv = re.search(r"\*\*Version ([\d.]+S) \(beta, short version\)", short_md)
+    assert sv, "could not read the short version number from s21-guide-compact.md"
+    short_version = sv.group(1)
     short_date = re.sub(r"(\d+) (\w{3})\w* (\d{4})", r"\1 \2 \3", verified)
 
     rendered = markdown.markdown(
@@ -306,7 +312,7 @@ def build(root: Path):
           <strong>Version check</strong>
           <span class="stamp-beta">Beta</span>
         </div>
-        <img class="stamp-img" src="/images/guide-verification.png" alt="Version check. Version numbers and check codes for both the full guide and the short version, shown as an image so they cannot be copied from this page's text. The full guide is version 0.2.6.1.8.4L, the short version 0.2.6.1.8.4S; each carries its own check code at the end of the document. Legal sources last verified 29 August 2026.">
+        <img class="stamp-img" src="/images/guide-verification.png" alt="Version check. Version numbers and check codes for both the full guide and the short version, shown as an image so they cannot be copied from this page's text. The full guide is version {version}, the short version {short_version}; each carries its own check code at the end of the document. Legal sources last verified {verified}.">
         <dl>
           <dt>Jurisdiction</dt><dd>England &amp; Wales</dd>
           <dt>Based on</dt><dd>SHAC guide, 2026</dd>

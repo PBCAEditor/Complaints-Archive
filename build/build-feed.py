@@ -61,6 +61,12 @@ def full_ts(iso):
     return (iso if len(iso) == 10 else iso + "-01") + "T00:00:00Z"
 
 
+def author_of(page_html):
+    """The author named in the page's JSON-LD (a person, or the Archive itself)."""
+    m = re.search(r'"author":\s*\{[^}]*?"name":\s*"([^"]+)"', page_html)
+    return html.escape(html.unescape(m.group(1)), quote=False) if m else AUTHOR
+
+
 def build(root: Path):
     entries = []
     for path in sorted((root / "posts").glob("*.html")):
@@ -77,6 +83,7 @@ def build(root: Path):
         entries.append(
             {
                 "sort": full_ts(iso),
+                "author": author_of(s),
                 "title": html.escape(html.unescape(title), quote=False),
                 "summary": html.escape(html.unescape(desc), quote=False),
                 "url": url,
@@ -88,12 +95,16 @@ def build(root: Path):
     # Housing news roundup issues: roundup/YYYY-MM-DD.html, dated by file name.
     for path in sorted((root / "roundup").glob("20*.html")):
         s = path.read_text(encoding="utf-8")
+        if "[[" in s:
+            print(f"  ! unfinished draft, left out of the feed: roundup/{path.name}")
+            continue
         iso = path.stem
         title = re.search(r'<meta property="og:title" content="(.*?)">', s).group(1)
         desc = re.search(r'<meta property="og:description" content="(.*?)">', s).group(1)
         entries.append(
             {
                 "sort": full_ts(iso),
+                "author": author_of(s),
                 "title": html.escape(html.unescape(title), quote=False),
                 "summary": html.escape(html.unescape(desc), quote=False),
                 "url": f"{SITE}/roundup/{path.name}",
@@ -124,6 +135,7 @@ def build(root: Path):
             f'    <title>{e["title"]}</title>',
             f'    <link href="{e["url"]}" rel="alternate" type="text/html"/>',
             f'    <id>{e["url"]}</id>',
+            f'    <author><name>{e["author"]}</name></author>',
             f'    <published>{e["ts"]}</published>',
             f'    <updated>{e["updated"]}</updated>',
             f'    <summary type="text">{e["summary"]}</summary>',

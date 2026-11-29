@@ -534,7 +534,10 @@ python build/new-roundup.py 2026-11-29
 This copies `build/roundup-template.html` to `roundup/2026-11-29.html` with the date,
 title, canonical URL and share links filled in. Fill every `[[...]]` (the
 standfirst appears four times; the checker blocks publication while any remains).
-To add an item, copy a `section.item` block. Then register it:
+While a `[[...]]` remains, the file is treated as an unfinished draft: the index,
+feed, search index and sitemap generators leave it out, so an accidental commit does
+not list it, but the page itself would still be reachable by its URL. Do not commit a
+draft. To add an item, copy a `section.item` block. Then register it:
 
 ```
 python build/build-search-index.py .

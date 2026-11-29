@@ -48,7 +48,11 @@ def nl_of(s):
 def load_issues(root):
     issues = []
     for path in sorted((root / "roundup").glob("20*.html"), reverse=True):
-        soup = BeautifulSoup(read(path), "html.parser")
+        raw = read(path)
+        if "[[" in raw:  # unfinished draft: not listed, linked or put in the sitemap
+            print(f"  ! unfinished draft, left out: roundup/{path.name}")
+            continue
+        soup = BeautifulSoup(raw, "html.parser")
         art = soup.find("article", class_="post")
         h1 = art.find("h1").get_text(" ", strip=True)
         sf = art.find(class_="standfirst")

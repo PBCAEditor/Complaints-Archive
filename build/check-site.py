@@ -756,7 +756,10 @@ def check_site(root: Path):
             bad("BLOCK", "search-index.json", f"article missing: {name}")
 
     # ---- roundup issues: in sitemap, feed and search; index page; homepage links
-    issues = sorted(p.name for p in (root / "roundup").glob("20*.html")) \
+    # An unfinished draft (still holding [[placeholders]]) is blocked above and is not expected
+    # in the sitemap, feed or search index: the generators skip it.
+    issues = sorted(p.name for p in (root / "roundup").glob("20*.html")
+                    if "[[" not in p.read_text(encoding="utf-8")) \
         if (root / "roundup").is_dir() else []
     for name in issues:
         if f"roundup/{name}" not in sm:

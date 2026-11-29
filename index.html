@@ -407,13 +407,18 @@
     var status = document.getElementById('search-status');
     var latestHeading = document.querySelector('h2.section-heading');
     var articleList = document.querySelector('main');
-    var index = [];
+    var index = null;      // null until the search index has loaded
+    var loadFailed = false;
 
-    // Load the search index (built from the articles).
+    // Load the search index (built from the articles). If the reader has already
+    // typed something, run that search again once the index arrives.
     fetch('search-index.json')
-      .then(function (r) { return r.json(); })
-      .then(function (data) { index = data; })
-      .catch(function () { status.textContent = ''; });
+      .then(function (r) { if (!r.ok) throw new Error('bad response'); return r.json(); })
+      .then(function (data) { index = data; if (box.value.trim().length >= 2) runSearch(); })
+      .catch(function () {
+        loadFailed = true;
+        if (box.value.trim().length >= 2) runSearch();
+      });
 
     function escapeHtml(s) {
       return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -440,6 +445,14 @@
     function runSearch() {
       var q = box.value.trim().toLowerCase();
       if (q.length < 2) { showBrowse(); return; }
+      // Until the index has loaded, keep the normal list visible and say why.
+      if (!index) {
+        showBrowse();
+        status.textContent = loadFailed
+          ? 'Search is not available just now. You can still browse the articles below.'
+          : 'Loading search…';
+        return;
+      }
       // hide the normal browse list while searching
       if (latestHeading) latestHeading.style.display = 'none';
       if (articleList) articleList.style.display = 'none';

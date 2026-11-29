@@ -4,7 +4,8 @@ Generate feed.xml (Atom 1.0) for the Peabody Complaints Archive.
 
 Usage:  python3 build-feed.py [repo_root]
 
-Reads each article in <repo_root>/posts/, takes its title, description and
+Reads each article in <repo_root>/posts/ and each Housing news roundup issue in
+<repo_root>/roundup/ (dated by its file name), takes its title, description and
 publication date, and writes <repo_root>/feed.xml sorted newest first.
 
 Note on dates: Atom requires a full timestamp, so articles whose byline
@@ -81,6 +82,23 @@ def build(root: Path):
                 "url": url,
                 "ts": full_ts(iso),
                 "updated": full_ts(POST_UPDATED.get(path.name, iso)),
+            }
+        )
+
+    # Housing news roundup issues: roundup/YYYY-MM-DD.html, dated by file name.
+    for path in sorted((root / "roundup").glob("20*.html")):
+        s = path.read_text(encoding="utf-8")
+        iso = path.stem
+        title = re.search(r'<meta property="og:title" content="(.*?)">', s).group(1)
+        desc = re.search(r'<meta property="og:description" content="(.*?)">', s).group(1)
+        entries.append(
+            {
+                "sort": full_ts(iso),
+                "title": html.escape(html.unescape(title), quote=False),
+                "summary": html.escape(html.unescape(desc), quote=False),
+                "url": f"{SITE}/roundup/{path.name}",
+                "ts": full_ts(iso),
+                "updated": full_ts(iso),
             }
         )
 

@@ -1,0 +1,135 @@
+# Capitalised phrases the roundup name checker should NOT treat as a possible
+# personal name (build/README.md section 12).
+#
+# One entry per line: a phrase ("Housing Ombudsman") or a single word. Matching
+# ignores case and only whole words. Longer phrases are removed first. Lines
+# starting with # are ignored.
+#
+# This list will grow over the first few issues. When the checker reports a
+# "possible personal name" that is really an organisation, bill, outlet or
+# place, add it here. Never add a person's name.
+
+# the site and its subject
+Peabody Complaints Archive
+Peabody Trust
+Peabody
+Residents' Association
+Wayback Machine
+Internet Archive
+
+# regulators, ombudsmen, courts and tribunals
+Housing Ombudsman Service
+Housing Ombudsman
+Regulator of Social Housing
+Local Government and Social Care Ombudsman
+First-tier Tribunal
+Upper Tribunal
+Lands Chamber
+Property Chamber
+Magistrates' Court
+Magistrates' Courts
+Crown Court
+High Court
+Court of Appeal
+Supreme Court
+Thames Magistrates' Court
+National Audit Office
+Law Commission
+Competition and Markets Authority
+Information Commissioner's Office
+Financial Conduct Authority
+Advertising Standards Authority
+Key Information Document
+
+# government and Parliament
+House of Commons
+House of Lords
+Public Bill Committee
+Select Committee
+Housing, Communities and Local Government Committee
+Ministry of Housing, Communities and Local Government
+Local Government
+Cabinet Office
+Prime Minister
+Secretary of State
+Housing Secretary
+Housing Minister
+Chief Executive
+Chief Executives
+Hansard
+GOV.UK
+Gov.uk
+Westminster
+Parliament
+
+# legislation
+Landlord and Tenant Act
+Leasehold Reform Act
+Commonhold and Leasehold Reform Act
+Commonhold and Leasehold Reform Bill
+Social Housing Act
+Social Housing Bill
+Building Safety Act
+Renters' Rights Act
+Renters' Rights Bill
+Defamation Act
+Data Protection Act
+Freedom of Information Act
+Housing Act
+Homes Act
+Awaab's Law
+Section 21
+Section 22
+Section 23
+Section 25
+Right to Buy
+Right to Manage
+Shared Ownership
+Service Charge
+Annual Report
+
+# outlets and organisations commonly cited
+Inside Housing
+Housing Today
+Evening Standard
+Financial Times
+Daily Mail
+The Guardian
+The Times
+Sunday Times
+Citizens Advice
+Leasehold Knowledge Partnership
+Leasehold Advisory Service
+Unite Community
+Greater London Authority
+London Assembly
+Mayor of London
+
+# places
+United Kingdom
+Great Britain
+Northern Ireland
+Greater London
+East London
+North London
+South London
+West London
+Tower Hamlets
+London
+England
+Wales
+Scotland
+Britain
+Hackney
+Southwark
+Lambeth
+Camden
+Islington
+Newham
+Aldgate
+
+# Not-affiliated and sign-up wording that appears on every page
+Buttondown
+Facebook
+WhatsApp
+LinkedIn

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Add an "In this article" contents box to long articles, a sign-up box to the end
-of every article, and "Email updates" and "RSS feed" links to every footer.
+of every article, "Email updates" and "RSS feed" links to every footer, and a
+"Roundup" link to every navigation bar.
 
 Usage:  python3 add-contents-box.py [repo_root]
 
@@ -165,7 +166,8 @@ def build(root: Path):
 
     # sign-up box at the end of every article (newline style kept per file)
     m_added = 0
-    for path in sorted((root / "posts").glob("*.html")):
+    for path in (sorted((root / "posts").glob("*.html"))
+                 + sorted((root / "roundup").glob("20*.html"))):
         with open(path, encoding="utf-8", newline="") as fh:
             s = fh.read()
         if 'class="emailupdates"' in s:
@@ -187,6 +189,7 @@ def build(root: Path):
     files = ([root / "index.html", root / "404.html"]
              + sorted((root / "pages").glob("*.html"))
              + sorted((root / "posts").glob("*.html"))
+             + sorted((root / "roundup").glob("*.html"))
              + sorted((root / "evidence").glob("*.html"))
              + sorted((root / "resources").rglob("*.html")))
     n = 0
@@ -215,6 +218,26 @@ def build(root: Path):
             fh.write(s)
         n += 1
     print(f"\nemail and feed links added to {n} footers")
+
+    # "Roundup" in the top navigation, just before "Support & resources". The
+    # link copies that link's own path style (relative or root-absolute).
+    nav_re = re.compile(r'^([ \t]*)<a href="([^"]*)resources/"(?: aria-current="page")?>'
+                        r'Support &amp; resources</a>[ \t]*(\r?\n)', re.M)
+    n = 0
+    for path in files:
+        with open(path, encoding="utf-8", newline="") as fh:
+            s = fh.read()
+        if 'roundup/">Roundup</a>' in s:
+            continue
+        m = nav_re.search(s)
+        if not m:
+            continue
+        link = f'{m.group(1)}<a href="{m.group(2)}roundup/">Roundup</a>{m.group(3)}'
+        s = s[:m.start()] + link + s[m.start():]
+        with open(path, "w", encoding="utf-8", newline="") as fh:
+            fh.write(s)
+        n += 1
+    print(f"Roundup link added to {n} navigation bars")
 
 
 if __name__ == "__main__":

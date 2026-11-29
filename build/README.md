@@ -54,6 +54,8 @@ free and maintenance near zero.
                                disclaimer, editorial-policy, privacy,
                                sending-evidence, terms
   /posts/                      the articles
+  /roundup/                    Housing news roundup: index.html (generated) and
+                               one YYYY-MM-DD.html per issue (section 12)
   /resources/                  the Support & resources section
       index.html               hub: all the guides, with the disclaimer — generated
       requesting/index.html    the AI-prompt page for the s21/22 guide — generated
@@ -127,8 +129,10 @@ They need Python 3 and the packages in `requirements.txt`:
 | `split-prosecution-docs.py` | Cuts the editor's Word masters into the `.docx` downloads (section 6) | A master Word file changed |
 | `add-og-and-share.py` | Adds Open Graph, Twitter and canonical tags, and the share row, to pages that lack them | New page added |
 | `add-site-features.py` | Adds favicon and feed links, print styles, skip link, `<time>` and JSON-LD | New page added |
-| `add-contents-box.py` | Adds an "In this article" box to posts with 5+ sections, the sign-up box to the end of every post, and the "Email updates" and "RSS feed" links to every footer | New article or page added |
-| `check-site.py` | Pre-publication checks (§5) | Before every upload |
+| `add-contents-box.py` | Adds an "In this article" box to posts with 5+ sections, the sign-up box to the end of every post, the "Email updates" and "RSS feed" links to every footer, and the "Roundup" link to every navigation bar | New article or page added |
+| `new-roundup.py` | Starts a Housing news roundup issue from `roundup-template.html` (§12) | Each week's issue |
+| `build-roundup-index.py` | Rebuilds `/roundup/` and the homepage "Latest roundup" pointer, and keeps the roundup entries in `sitemap.xml` (§12) | Each issue added |
+| `check-site.py` | Pre-publication checks (§5), including the roundup rules (§12) | Before every upload |
 
 `add-og-and-share.py` and `add-site-features.py` skip anything already done, so
 re-running them touches only new pages. Run `add-og-and-share.py` first.
@@ -433,3 +437,173 @@ request goes through the privacy notice's normal route.
 
 **If the provider changes,** update `EMAIL_URL` in `add-contents-box.py`, the
 homepage box, the privacy notice, and this section.
+
+---
+
+## 12. Housing news roundup
+
+A regular feature: three to ten housing stories, each with short commentary read
+from the resident's side. It gives readers a reason to return between long-form
+pieces and gives email subscribers a regular issue. It is a byproduct of the news
+monitoring behind the Facebook posts. The roundup as a whole is not shared on
+Facebook; individual items may be linked from posts. It does not replace articles:
+anything needing original evidence, a new allegation or the author's own case goes
+into an article, where Peabody is offered a chance to respond before publication.
+
+### Name, cadence and files
+
+- Series name: **Housing news roundup**. Issue title: "Housing news roundup, 29
+  November 2026", dated by publication day. The name promises no frequency.
+- Aim for weekly, published on a Sunday. The coverage window is Monday to Sunday of
+  the week of publication; an item belongs to the week its **source** was
+  published, not the week it was found. A skipped week is not announced or
+  apologised for. The next issue covers its own week and may carry one or two items
+  from the gap if they are still current.
+- Issues are `roundup/YYYY-MM-DD.html`. **The date is the slug and is permanent
+  once published (rule 8).** `roundup/index.html` lists them newest first and is
+  generated. The homepage links only the latest issue.
+- Series social card: `images/roundup-card.jpg` (1200x630, no EXIF), used by every
+  issue. No header image, drop caps or pull quotes; the repeated item structure is
+  the design. No outlet photographs.
+- Each issue is added to `feed.xml` and the search index, like an article.
+- "Roundup" is in the top navigation on every page (added by `add-contents-box.py`). With no issues yet, `build-roundup-index.py` builds an empty index ("No issues have been published yet") so that link never points at a missing page.
+
+### Structure of an issue
+
+1. Title and date. 2. Byline: **By David Wood**, opinion, first person (section 9;
+JSON-LD author is a Person). 3. Standfirst: one or two sentences naming the lead
+story and any theme. 4. Lead item, three or four paragraphs. 5. Further items, one
+paragraph each, ordered by importance not date. There is no Sources section: each
+item's source line is its citation, and there is no standing disclosure (the editor's
+decision, 26 November 2026). Where an item bears on the author's own situation, the
+commentary says so at that item. At least three items (the lead plus two), typically five to eight, never more than
+ten. Fewer strong items beat a padded issue.
+
+Each item is a `<section class="item" id="short-slug">` (the lead is `item lead`):
+
+- **Heading** (`h2`) in PCA's own words, never the outlet's headline (headlines can
+  be copyright works). Plain and descriptive; roles, not names.
+- **Source line** (`p.source`): outlet, publication date and link, for example
+  "Inside Housing, 24 November 2026" (the link may carry the document's title, followed by
+  the outlet and date), then "(paywalled)" where the source is paywalled, then an
+  "archived copy" link to its Wayback Machine snapshot. A link to one of this site's own
+  pages needs no archived copy.
+- **Commentary**: first person, from the resident's side. Where there is a genuine
+  practical angle (a right to use, an escalation route, a PCA guide), say so and
+  link it; do not force one.
+- **Anchor**: the section `id`, so a Facebook post can link straight to it. Link
+  previews still show the issue's card.
+
+### Choosing items
+
+Primary documents first: Housing Ombudsman decisions and special reports, Regulator
+of Social Housing judgements and notices, First-tier Tribunal and Upper Tribunal
+(Lands Chamber) decisions, Hansard, committee evidence and government publications.
+Then news coverage, preferring open sources; use a paywalled one only when nothing
+open covers the story, and mark it. Mix Peabody-specific stories, the wider sector,
+leasehold and shared ownership, and policy and legislation.
+
+Leave out: coverage that names the author's building (never linked), live
+proceedings to which the author is a party, and stories where the commentary would
+add nothing beyond the link.
+
+### Naming people, anonymisation, copyright
+
+- People are referred to **by role**. Peabody staff and other landlords', agents'
+  and contractors' staff: job title only. Tenants, residents and other private
+  individuals: never named ("a tenant in Hackney"). Journalists: the outlet is
+  credited. MPs, peers, ministers and named office holders may be named, but only
+  once on `build/roundup-lists/public-figures.txt`. Adding a name there is the
+  conscious decision. The list starts empty.
+- Rule 2 applies in full, including anchors and URLs. Commentary stays with the
+  linked story and adds no new case-specific allegations from the author's own
+  experience. No comment on live proceedings to which the author is a party.
+- Quote sparingly: a phrase or a sentence, in quotation marks, attributed to the
+  outlet; never paragraphs. Fair dealing for criticism and review (Copyright,
+  Designs and Patents Act 1988, s.30) covers short quotation with acknowledgement,
+  not photographs. Allegations are reported as allegations and attributed.
+  Opinion stays visibly based on the linked facts (the honest opinion defence,
+  Defamation Act 2013, s.3).
+
+### Starting an issue
+
+```
+python build/new-roundup.py 2026-11-29
+```
+
+This copies `build/roundup-template.html` to `roundup/2026-11-29.html` with the date,
+title, canonical URL and share links filled in. Fill every `[[...]]` (the
+standfirst appears four times; the checker blocks publication while any remains).
+To add an item, copy a `section.item` block. Then register it:
+
+```
+python build/build-search-index.py .
+python build/build-feed.py .
+python build/build-roundup-index.py .
+python build/check-site.py .
+```
+
+`build-roundup-index.py` builds `roundup/index.html`, puts the one-line "Latest
+roundup" pointer on the homepage (replacing the previous one) and keeps the
+roundup entries in `sitemap.xml`. Running it again changes nothing. No scripts need
+editing for a new issue: dates come from the file name.
+
+### Checker rules (check-site.py, pages under /roundup/)
+
+BLOCK stops publication; CHECK asks for a conscious decision.
+
+| Rule | Level |
+|---|---|
+| Building name, address or postcode anywhere on the page, including anchors and URLs | BLOCK (watchlist scan plus the static address patterns) |
+| A name on the private staff watchlist | BLOCK (`check-rules.local.json`, gitignored) |
+| Unfilled `[[placeholder]]` | BLOCK |
+| Issue missing from sitemap, feed or search index; no index page | BLOCK |
+| A possible personal name not on the public-figures list | CHECK |
+| Item without anchor id, or without a source line (outlet, date, link) | CHECK |
+| Source link without an archived copy | CHECK |
+| Link to a listed paywalled domain without "(paywalled)" | CHECK |
+| Quoted passage over 25 words | CHECK |
+| Fewer than three or more than ten items | CHECK |
+| Heading not matching the file's date, byline not David Wood | CHECK |
+| Homepage linking any issue other than the latest | CHECK |
+
+The supporting lists are in `build/roundup-lists/`: `public-figures.txt`,
+`name-ignore.txt` (organisations, bills, outlets and places that are not people),
+`paywalled-domains.txt`. They hold nothing private and are committed. **The staff
+watchlist is not a list file:** it stays in the existing gitignored
+`check-rules.local.json`, because a public repo must not hold a file of staff names.
+The name check is a heuristic (two or more capitalised words mid-sentence, or an
+honorific such as Lord, Dame, Sir, Cllr followed by a name). It will be noisy for the
+first few issues; add organisations and places to `name-ignore.txt`, never a person.
+
+### Sources that cannot be archived
+
+Some sites refuse the Wayback Machine's crawler (for example, the UK Parliament Bills
+pages return a 403 error). The checker then raises a CHECK for the missing archived
+copy. That is a decision, not a blocker: leave the source line without one, and mention
+the live page's date in the source line.
+
+### Weekly workflow
+
+1. During the week, when posting a story to Facebook, add its link and your
+   reaction to the running notes. The reaction is the first draft of the commentary.
+2. Keep the feeds running: GOV.UK email alerts for the Regulator of Social Housing
+   and the Housing Ombudsman, a Google Alert for Peabody, and a periodic look at new
+   tribunal decisions.
+3. On assembly day, pick the lead, cut to the strongest items, order by importance.
+4. Write the headings in your own words, tidy the commentary, add practical links.
+5. Save every source to the Wayback Machine (the editor does this; Claude can check
+   the snapshots exist) and mark paywalls.
+6. `new-roundup.py`, fill it, run the registration commands above and
+   `check-site.py`; fix every BLOCK and decide each CHECK.
+7. Commit, check the live page, then create the email in Buttondown (section 11):
+   the editor sends it, as with articles.
+
+### Open decisions (as of 26 November 2026)
+
+- Minimum issue size: three (as drafted) or five. The checker's limit is a CHECK, so
+  it only prompts.
+- Publishing day: Sunday proposed.
+- Whether the Peabody chief executive and board members go on the public-figures
+  list. Default: no; refer to them by role.
+- Coverage naming the building: never linked (default).

@@ -36,6 +36,7 @@ Two jobs:
 
 Exit code is 1 if anything BLOCK-level is found, so it can gate a commit.
 """
+import datetime
 import json
 import os
 import re
@@ -458,9 +459,181 @@ def find_orphans(root: Path):
     return out
 
 
+# ------------------------------------------------------- roundup issue rules
+#
+# Housing news roundup issues live at roundup/YYYY-MM-DD.html (build/README.md
+# section 12). These rules apply only to those pages. The building-name and
+# staff-name rules (BLOCK) come from the site-wide scan of the local watchlist,
+# which covers the whole page including anchors and URLs; the static postcode
+# and address rules are applied again here. Everything marked CHECK asks for a
+# conscious decision rather than stopping publication.
+
+ROUNDUP_LISTS = Path(__file__).with_name("roundup-lists")
+ROUNDUP_ISSUE = re.compile(r"(?:^|/)roundup/(\d{4}-\d{2}-\d{2})\.html$")
+ARCHIVE_HOSTS = ("web.archive.org", "archive.org", "archive.ph", "archive.today", "archive.is")
+MONTHS = ("January|February|March|April|May|June|July|August|September|October|"
+          "November|December")
+DATE_RE = re.compile(rf"\b\d{{1,2}}\s+(?:{MONTHS})\s+\d{{4}}\b")
+QUOTE_RE = re.compile(r"[“\"]([^“”\"]+)[”\"]")
+HONORIFIC_RE = re.compile(r"\b(?:MP|Lord|Baroness|Cllr|Councillor|Dame|Sir|Mr|Mrs|Ms|Miss|Dr|"
+                          r"Professor)\s+[A-Z][a-z]+")
+SENTENCE_STARTERS = {
+    "The", "A", "An", "In", "On", "At", "By", "For", "With", "From", "Of", "To", "This", "That",
+    "These", "Those", "It", "Its", "He", "She", "They", "We", "Our", "But", "And", "Or", "If",
+    "When", "While", "Where", "What", "Why", "How", "Who", "Whether", "Although", "However",
+    "Meanwhile", "Since", "After", "Before", "Under", "Over", "As", "So", "Yet", "Not", "No",
+    "One", "Two", "Three", "Four", "Five", "Some", "Many", "Most", "Any", "All", "There",
+    "Here", "Residents", "Tenants", "Leaseholders", "Landlords", "Shared", "Social",
+}
+MAX_QUOTE_WORDS = 25
+MIN_ITEMS, MAX_ITEMS = 3, 10
+
+
+def load_roundup_list(name):
+    path = ROUNDUP_LISTS / name
+    if not path.exists():
+        return None
+    return [l.strip() for l in path.read_text(encoding="utf-8").splitlines()
+            if l.strip() and not l.lstrip().startswith("#")]
+
+
+def possible_names(text, ignore, allow):
+    """Capitalised runs and honorific + name that could be a person's name.
+
+    A heuristic for a CHECK, not a name detector: it errs towards flagging, and
+    the ignore list (organisations, bills, outlets, places) grows to quieten it.
+    """
+    t = re.sub(r"\s+", " ", text)
+    for phrase in sorted(ignore, key=len, reverse=True):
+        t = re.sub(rf"(?<!\w){re.escape(phrase)}(?!\w)", " • ", t, flags=re.I)
+    names, cur = [], []
+
+    def flush():
+        if len(cur) >= 2:
+            names.append(" ".join(cur))
+        cur.clear()
+
+    boundary = True
+    for tok in t.split(" "):
+        if tok == "¶":
+            flush()
+            boundary = True
+            continue
+        word = tok.strip(".,;:!?()[]“”\"‘’'—–-")
+        cap = bool(re.fullmatch(r"[A-Z][a-z]+(?:[’'-][A-Za-z]+)*", word))
+        if cap and not (boundary and word in SENTENCE_STARTERS):
+            cur.append(word)
+        else:
+            flush()
+        if tok and re.search(r"[,;:.!?)”\"]$", tok):
+            flush()
+        boundary = bool(re.search(r"[.!?:][”\"’)]*$", tok))
+    flush()
+    names += HONORIFIC_RE.findall(t)
+    allow_l = [a.lower() for a in allow]
+    out = []
+    for n in names:
+        nl = n.lower()
+        if any(a in nl or nl in a for a in allow_l):
+            continue
+        if n not in out:
+            out.append(n)
+    return out
+
+
+def is_archive_host(host):
+    return any(host == h or host.endswith("." + h) for h in ARCHIVE_HOSTS)
+
+
+def check_roundup_issue(soup, raw, rel, day, bad, ignore, allow, paywalled):
+    if "[[" in raw:
+        bad("BLOCK", rel, "unfilled [[placeholder]] text remains")
+    for sev, label, loc, hit, _ in scan_pairs(list(enumerate(raw.splitlines(), 1)), DRAFT_RULES):
+        bad(sev, rel, f"{label} at line {loc}: {hit!r}")
+
+    art = soup.find("article", class_="post")
+    if art is None:
+        bad("BLOCK", rel, "no <article class=\"post\">")
+        return
+
+    d = datetime.date.fromisoformat(day)
+    want = f"Housing news roundup, {d.day} {d.strftime('%B %Y')}"
+    h1 = art.find("h1")
+    if not h1 or h1.get_text(" ", strip=True) != want:
+        bad("CHECK", rel, f"heading should read exactly \"{want}\" to match the file name")
+    byline = art.find(class_="byline")
+    if not byline or "David Wood" not in byline.get_text():
+        bad("CHECK", rel, "byline should be \"By David Wood\" (opinion convention, section 9)")
+    if not art.find(class_="standfirst"):
+        bad("CHECK", rel, "no standfirst")
+    if soup.find("script", type="application/ld+json") and '"Person"' not in raw:
+        bad("CHECK", rel, "JSON-LD author should be a Person")
+
+    items = art.find_all("section", class_="item")
+    if not MIN_ITEMS <= len(items) <= MAX_ITEMS:
+        bad("CHECK", rel, f"{len(items)} items; an issue should have {MIN_ITEMS} to {MAX_ITEMS}")
+    if items and "lead" not in (items[0].get("class") or []):
+        bad("CHECK", rel, "the first item should be the lead (class \"item lead\")")
+
+    for it in items:
+        head = it.find("h2")
+        htext = head.get_text(" ", strip=True) if head else ""
+        iid = it.get("id")
+        label = f"item \"{iid or htext[:40]}\""
+        if not iid:
+            bad("CHECK", rel, f"{label}: no anchor id")
+        src = it.find("p", class_="source")
+        links = src.find_all("a", href=True) if src else []
+        external = [a for a in links if a["href"].startswith(("http://", "https://"))
+                    and not is_archive_host(urlparse(a["href"]).netloc.lower())]
+        # the main source is the first link that is not an archive copy; links to
+        # this site's own pages count only if there is nothing else
+        main = next((a for a in external
+                     if "peabodytrust.co.uk" not in urlparse(a["href"]).netloc.lower()),
+                    external[0] if external else None)
+        if not (src and main and DATE_RE.search(src.get_text(" ")) and "," in src.get_text()):
+            bad("CHECK", rel, f"{label}: source line needs outlet, date and link "
+                              "(e.g. \"Inside Housing, 24 November 2026\")")
+        elif src:
+            host = urlparse(main["href"]).netloc.lower().removeprefix("www.")
+            if not any(is_archive_host(urlparse(a["href"]).netloc.lower()) for a in links):
+                bad("CHECK", rel, f"{label}: no archived copy of the source ({host})")
+            if any(host == p or host.endswith("." + p) for p in paywalled) \
+                    and "(paywalled)" not in src.get_text():
+                bad("CHECK", rel, f"{label}: {host} is a listed paywalled domain; "
+                                  "add \"(paywalled)\" to the source line")
+
+        prose = [p for p in it.find_all("p") if "source" not in (p.get("class") or [])]
+        for p in prose:
+            for m in QUOTE_RE.finditer(p.get_text(" ")):
+                n = len(m.group(1).split())
+                if n > MAX_QUOTE_WORDS:
+                    bad("CHECK", rel, f"{label}: quoted passage of {n} words "
+                                      f"(limit {MAX_QUOTE_WORDS}): \"{m.group(1)[:50]}...\"")
+        for q in it.find_all(["blockquote", "q"]):
+            n = len(q.get_text(" ").split())
+            if n > MAX_QUOTE_WORDS:
+                bad("CHECK", rel, f"{label}: quoted block of {n} words (limit {MAX_QUOTE_WORDS})")
+
+        text = " ¶ ".join([htext] + [p.get_text(" ") for p in prose])
+        for n in possible_names(text, ignore, allow):
+            bad("CHECK", rel, f"{label}: possible personal name \"{n}\". Describe by role; if a "
+                              "genuinely public figure, add to build/roundup-lists/public-figures.txt; "
+                              "if not a person, add to name-ignore.txt")
+
+    sf = art.find(class_="standfirst")
+    if sf:
+        for n in possible_names(sf.get_text(" "), ignore, allow):
+            bad("CHECK", rel, f"standfirst: possible personal name \"{n}\"")
+
+    # No standing disclosure: the editor decided on 26 November 2026 that issues do not
+    # carry one. Where an item bears on the author's own situation, the commentary says so.
+
+
 def html_files(root):
     out = []
     for pattern in ("index.html", "404.html", "pages/*.html", "posts/*.html",
+                    "roundup/*.html",
                     "resources/*.html", "resources/*/*.html", "evidence/*.html"):
         out += sorted(root.glob(pattern))
     return [f for f in out if not f.name.startswith("google")]
@@ -475,11 +648,24 @@ def check_site(root: Path):
     files = html_files(root)
     all_paths = {str(p.relative_to(root)).replace(os.sep, "/") for p in root.rglob("*") if p.is_file()}
 
+    rl_ignore = load_roundup_list("name-ignore.txt")
+    rl_allow = load_roundup_list("public-figures.txt")
+    rl_paywall = load_roundup_list("paywalled-domains.txt")
+    roundup_lists_ok = None not in (rl_ignore, rl_allow, rl_paywall)
+
     for f in files:
         rel = f.relative_to(root).as_posix()
         raw = f.read_text(encoding="utf-8")
         soup = BeautifulSoup(raw, "html.parser")
         is_404 = f.name == "404.html"
+
+        rm = ROUNDUP_ISSUE.search(rel)
+        if rm:
+            if roundup_lists_ok:
+                check_roundup_issue(soup, raw, rel, rm.group(1), bad, rl_ignore, rl_allow, rl_paywall)
+            else:
+                bad("BLOCK", rel, "build/roundup-lists/ is incomplete, so the name and paywall "
+                                  "checks did NOT run")
 
         if not soup.find("title"):
             bad("BLOCK", rel, "no <title>")
@@ -568,6 +754,30 @@ def check_site(root: Path):
             bad("BLOCK", "feed.xml", f"article missing: {name}")
         if name not in idx:
             bad("BLOCK", "search-index.json", f"article missing: {name}")
+
+    # ---- roundup issues: in sitemap, feed and search; index page; homepage links
+    issues = sorted(p.name for p in (root / "roundup").glob("20*.html")) \
+        if (root / "roundup").is_dir() else []
+    for name in issues:
+        if f"roundup/{name}" not in sm:
+            bad("BLOCK", "sitemap.xml", f"roundup issue missing: {name}")
+        if f"roundup/{name}" not in fd:
+            bad("BLOCK", "feed.xml", f"roundup issue missing: {name}")
+        if name not in idx:
+            bad("BLOCK", "search-index.json", f"roundup issue missing: {name}")
+    index_exists = (root / "roundup" / "index.html").exists()
+    if issues and not index_exists:
+        bad("BLOCK", "roundup/index.html", "missing: run build/build-roundup-index.py")
+    if (issues or index_exists) and "/roundup/</loc>" not in sm:
+        bad("BLOCK", "sitemap.xml", "roundup index missing")
+    if issues:
+        home = (root / "index.html").read_text(encoding="utf-8")
+        linked = set(re.findall(r"roundup/(\d{4}-\d{2}-\d{2}\.html)", home))
+        for other in sorted(linked - {issues[-1]}):
+            bad("CHECK", "index.html", f"homepage links {other}; it should link only the latest issue "
+                                       f"({issues[-1]})")
+        if issues[-1] not in linked:
+            bad("CHECK", "index.html", f"homepage does not link the latest roundup ({issues[-1]})")
 
     # ---- forbidden strings in ANY served file, not just HTML.
     # /build/ is served by GitHub Pages like everything else.

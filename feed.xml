@@ -5,9 +5,17 @@
   <link href="https://peabodytrust.co.uk/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://peabodytrust.co.uk/" rel="alternate" type="text/html"/>
   <id>https://peabodytrust.co.uk/</id>
-  <updated>2026-11-28T00:00:00Z</updated>
+  <updated>2026-11-29T00:00:00Z</updated>
   <author><name>David Wood</name></author>
   <rights>This site is independent of Peabody Trust and is not affiliated with, endorsed by, or operated by Peabody Trust.</rights>
+  <entry>
+    <title>Housing news roundup, 29 November 2026</title>
+    <link href="https://peabodytrust.co.uk/roundup/2026-11-29.html" rel="alternate" type="text/html"/>
+    <id>https://peabodytrust.co.uk/roundup/2026-11-29.html</id>
+    <published>2026-11-29T00:00:00Z</published>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary type="text">The Commonhold and Leasehold Reform Bill leads this week, alongside the detail of new service-charge rules, Awaab's Law reaching seven more hazards, and a ruling against misleading shared-ownership adverts. The common thread is information: what residents are told, and who checks.</summary>
+  </entry>
   <entry>
     <title>Designed to cost</title>
     <link href="https://peabodytrust.co.uk/posts/designed-to-cost.html" rel="alternate" type="text/html"/>

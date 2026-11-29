@@ -67,6 +67,17 @@ under the byline, set `article:modified_time` and JSON-LD `dateModified`, add a
 Byline: analysis is bylined to the Peabody Complaints Archive (PCA, expanded on first use),
 opinion to the author by name (section 9). Copy an existing article of the same type.
 
+## Housing news roundup (build/README.md section 12)
+
+A weekly feature at `/roundup/`: three to ten stories, each with first-person commentary
+bylined to David Wood. Start an issue with `python build/new-roundup.py YYYY-MM-DD`; the file
+name is the slug and is permanent. People are named by role only (no one on
+`build/roundup-lists/public-figures.txt` unless the editor adds them), the building is never
+named or linked, and quotes stay under 25 words. Verify every source link and quote yourself;
+the editor saves the Wayback copies. Register with `build-search-index.py`, `build-feed.py`
+and `build-roundup-index.py`, then `check-site.py`. Staff names stay in the gitignored
+`check-rules.local.json`, never in a roundup list file.
+
 ## Evidence log and redaction
 
 `evidence/index.html` holds redacted copies of documents. Original, unredacted files must

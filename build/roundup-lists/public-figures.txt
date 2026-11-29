@@ -1,0 +1,11 @@
+# Public figures who may be NAMED in a roundup (build/README.md section 12).
+#
+# One name per line, as it appears in the text (surname alone is fine for a
+# short form, e.g. "Starmer"). Lines starting with # are ignored.
+#
+# Adding a name here is a conscious editorial decision: MPs, peers, ministers
+# and named office holders acting publicly only. Everyone else is described by
+# role or job title, and Peabody staff are never named (rule 3). The checker
+# flags any possible personal name that is not listed here.
+#
+# Empty at the start. Add a name only when an item needs it.

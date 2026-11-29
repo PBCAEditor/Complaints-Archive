@@ -1,0 +1,14 @@
+# Domains whose articles sit behind a paywall (build/README.md section 12).
+#
+# One domain per line, without "www.". A roundup item whose main source link is
+# on one of these domains must carry "(paywalled)" in its source line, or the
+# checker raises a CHECK. Lines starting with # are ignored.
+#
+# Add a domain when you find a publication you link to is paywalled. Inside
+# Housing is deliberately not listed because some of its stories are free;
+# list it if you decide to mark every one.
+thetimes.co.uk
+thesundaytimes.co.uk
+ft.com
+telegraph.co.uk
+economist.com

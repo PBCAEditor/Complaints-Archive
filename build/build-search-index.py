@@ -11,7 +11,9 @@ in the format the homepage search box expects:
     [{"url", "title", "date", "text" (lowercased), "excerpt"}, ...]
 
 Article order matches the order listed in ORDER below, which is the order
-the articles appear on the homepage. Add new articles there.
+the articles appear on the homepage. Add new articles there. Housing news
+roundup issues (<repo_root>/roundup/YYYY-MM-DD.html) are added automatically
+after the articles, newest first, so they need no entry here.
 """
 import json
 import re
@@ -88,6 +90,30 @@ def build(root: Path):
             }
         )
         print(f"  indexed: {name} ({len(full)} chars)")
+
+    # Housing news roundup issues (roundup/YYYY-MM-DD.html), newest first
+    roundup_dir = root / "roundup"
+    for path in sorted(roundup_dir.glob("20*.html"), reverse=True):
+        soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+        article = soup.find("article", class_="post") or soup.find("article")
+        if article is None:
+            print(f"  ! skipped (no <article>): roundup/{path.name}")
+            continue
+        h1 = article.find("h1")
+        byline_el = article.find(class_="byline")
+        byline = text_of(byline_el) if byline_el else ""
+        date = byline.split("·", 1)[1].strip() if "·" in byline else byline
+        full = text_of(article)
+        entries.append(
+            {
+                "url": f"roundup/{path.name}",
+                "title": text_of(h1) if h1 else path.stem,
+                "date": date,
+                "text": full.lower(),
+                "excerpt": full[:EXCERPT_CHARS],
+            }
+        )
+        print(f"  indexed: roundup/{path.name} ({len(full)} chars)")
 
     out = root / "search-index.json"
     out.write_text(

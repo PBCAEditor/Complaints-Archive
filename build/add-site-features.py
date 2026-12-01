@@ -30,6 +30,7 @@ AUTHOR = "David Wood"
 # month-precision (YYYY-MM) so nothing more exact is asserted than the
 # article itself claims.
 POST_DATES = {
+    "peabody-lift-leverage.html": "2026-12-01",
     "designed-to-cost.html": "2026-11-28",
     "commonhold-who-pays-for-the-past.html": "2026-11-23",
     "service-charge-abuse.html": "2026-11-20",
@@ -51,6 +52,7 @@ POST_DATES = {
 }
 
 POST_IMAGES = {
+    "peabody-lift-leverage.html": "images/peabody-lift-leverage-header.jpg",
     "commonhold-who-pays-for-the-past.html": "images/commonhold-who-pays-for-the-past-header.jpg",
     "service-charge-abuse.html": "images/service-charge-abuse-header.jpg",
     "mission-almost-impossible.html": "images/mission-impossible-header.jpg",

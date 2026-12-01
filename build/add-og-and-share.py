@@ -23,6 +23,7 @@ DEFAULT_IMG = "images/share-default.jpg"
 
 # Articles that have their own header image; others fall back to DEFAULT_IMG.
 POST_IMAGES = {
+    "peabody-lift-leverage.html": "images/peabody-lift-leverage-header.jpg",
     "commonhold-who-pays-for-the-past.html": "images/commonhold-who-pays-for-the-past-header.jpg",
     "service-charge-abuse.html": "images/service-charge-abuse-header.jpg",
     "mission-almost-impossible.html": "images/mission-impossible-header.jpg",

@@ -23,6 +23,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 ORDER = [
+    "peabody-lift-leverage.html",
     "designed-to-cost.html",
     "commonhold-who-pays-for-the-past.html",
     "service-charge-abuse.html",

@@ -5,9 +5,18 @@
   <link href="https://peabodytrust.co.uk/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://peabodytrust.co.uk/" rel="alternate" type="text/html"/>
   <id>https://peabodytrust.co.uk/</id>
-  <updated>2026-11-29T00:00:00Z</updated>
+  <updated>2026-12-01T00:00:00Z</updated>
   <author><name>David Wood</name></author>
   <rights>This site is independent of Peabody Trust and is not affiliated with, endorsed by, or operated by Peabody Trust.</rights>
+  <entry>
+    <title>Peabody responds to leverage, not obligation. Need your lift fixed? Call the Guardian.</title>
+    <link href="https://peabodytrust.co.uk/posts/peabody-lift-leverage.html" rel="alternate" type="text/html"/>
+    <id>https://peabodytrust.co.uk/posts/peabody-lift-leverage.html</id>
+    <author><name>David Wood</name></author>
+    <published>2026-12-01T00:00:00Z</published>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <summary type="text">A wheelchair user was trapped at home for a month while a repair quote waited for sign-off. The scandal is not the broken lift. It is what finally made Peabody move.</summary>
+  </entry>
   <entry>
     <title>Housing news roundup, 29 November 2026</title>
     <link href="https://peabodytrust.co.uk/roundup/2026-11-29.html" rel="alternate" type="text/html"/>

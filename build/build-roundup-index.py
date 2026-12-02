@@ -103,8 +103,8 @@ def build_index(root, issues):
     # the sign-up box and share row belong to issues; the index keeps the footer
     tail = tail[tail.index('<p class="backlink">'):]
     tail = tail.replace('<p class="backlink"><a href="./">&larr; All roundups</a> &middot; '
-                        '<a href="../index.html">Back to all articles</a></p>',
-                        '<p class="backlink"><a href="../index.html">&larr; Back to all articles</a></p>')
+                        '<a href="../">Back to all articles</a></p>',
+                        '<p class="backlink"><a href="../">&larr; Back to all articles</a></p>')
 
     head = re.sub(r"<title>.*?</title>",
                   "<title>Housing news roundup &middot; Peabody Complaints Archive</title>", head, flags=re.S)

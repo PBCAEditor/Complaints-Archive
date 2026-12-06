@@ -5,9 +5,18 @@
   <link href="https://peabodytrust.co.uk/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://peabodytrust.co.uk/" rel="alternate" type="text/html"/>
   <id>https://peabodytrust.co.uk/</id>
-  <updated>2026-12-01T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
   <author><name>David Wood</name></author>
   <rights>This site is independent of Peabody Trust and is not affiliated with, endorsed by, or operated by Peabody Trust.</rights>
+  <entry>
+    <title>Housing news roundup, 6 December 2026</title>
+    <link href="https://peabodytrust.co.uk/roundup/2026-12-06.html" rel="alternate" type="text/html"/>
+    <id>https://peabodytrust.co.uk/roundup/2026-12-06.html</id>
+    <author><name>David Wood</name></author>
+    <published>2026-12-06T00:00:00Z</published>
+    <updated>2026-12-06T00:00:00Z</updated>
+    <summary type="text">The regulator's own figures lead this week: shared owners are far less satisfied with their landlords than renters, and the gap is not closing. Also: the regulator's first quarterly casework update, an independent site that joins up the landlord data, questions over a donation to the Housing Secretary, and a lift fixed only after a newspaper called.</summary>
+  </entry>
   <entry>
     <title>Peabody responds to leverage, not obligation. Need your lift fixed? Call the Guardian.</title>
     <link href="https://peabodytrust.co.uk/posts/peabody-lift-leverage.html" rel="alternate" type="text/html"/>

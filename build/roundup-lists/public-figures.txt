@@ -9,3 +9,4 @@
 # flags any possible personal name that is not listed here.
 #
 # Empty at the start. Add a name only when an item needs it.
+Angela Rayner

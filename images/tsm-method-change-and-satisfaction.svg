@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 525" width="720" height="525" role="img" aria-labelledby="t d" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+<title id="t">Landlords that moved to higher-scoring survey methods reported much bigger rises</title>
+<desc id="d">Bar chart. Average change in overall satisfaction by shift in collection mix: Moved down 1.5 or more (64 cases) −0.4 points; Down 0.5 to 1.5 (32 cases) +1.9 points; Unchanged (212 cases) +2.3 points; Up 0.5 to 1.5 (35 cases) +2.1 points; Moved up 1.5 or more (51 cases) +8.1 points.</desc>
+<rect width="720" height="525" fill="#ffffff"/>
+<text x="16.0" y="28.0" font-size="19" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal">Landlords that moved to higher-scoring survey methods reported</text>
+<text x="16.0" y="52.0" font-size="19" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal">much bigger rises</text>
+<text x="16.0" y="80.0" font-size="14.0" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">Average change in overall satisfaction (TP01), 2023/24 to 2025/26, all 394 landlord and tenure pairs in England</text>
+<line x1="62" x2="704" y1="361.0" y2="361.0" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="54.0" y="365.0" font-size="13.4" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">0</text>
+<line x1="62" x2="704" y1="307.0" y2="307.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54.0" y="311.0" font-size="13.4" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">+2</text>
+<line x1="62" x2="704" y1="253.0" y2="253.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54.0" y="257.0" font-size="13.4" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">+4</text>
+<line x1="62" x2="704" y1="199.0" y2="199.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54.0" y="203.0" font-size="13.4" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">+6</text>
+<line x1="62" x2="704" y1="145.0" y2="145.0" stroke="#e3e3e3" stroke-width="1"/>
+<text x="54.0" y="149.0" font-size="13.4" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">+8</text>
+<text transform="translate(18,253.0) rotate(-90)" font-size="12" fill="#666666" text-anchor="middle">Change in satisfaction (percentage points)</text>
+<line x1="62" x2="704" y1="298.5" y2="298.5" stroke="#555555" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="68.0" y="290.5" font-size="13.4" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">Method unchanged: +2.3</text>
+<rect x="84.2" y="361.0" width="84" height="10.5" rx="2" fill="#257de0"/>
+<text x="126.2" y="391.5" font-size="19.0" fill="#191919" text-anchor="middle" font-weight="bold" font-style="normal">−0.4</text>
+<text x="126.2" y="412.0" font-size="14.6" fill="#191919" text-anchor="middle" font-weight="normal" font-style="normal">Moved down</text>
+<text x="126.2" y="429.0" font-size="14.6" fill="#191919" text-anchor="middle" font-weight="normal" font-style="normal">1.5 or more</text>
+<text x="126.2" y="446.0" font-size="14.6" fill="#191919" text-anchor="middle" font-weight="normal" font-style="normal">(64 cases)</text>
+<rect x="212.6" y="310.2" width="84" height="50.8" rx="2" fill="#257de0"/>
+<text x="254.6" y="302.2" font-size="19.0" fill="#191919" text-anchor="middle" font-weight="bold" font-style="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">+1.9</text>
+<text x="254.6" y="412.0" font-size="14.6" fill="#191919" text-anchor="middle" font-weight="normal" font-style="normal">Down</text>
+<text x="254.6" y="429.0" font-size="14.6" fill="#191919" text-anchor="middle" font-weight="normal" font-style="normal">0.5 to 1.5</text>
+<text x="254.6" y="446.0" font-size="14.6" fill="#191919" text-anchor="middle" font-weight="normal" font-style="normal">(32 cases)</text>
+<rect x="341.0" y="298.5" width="84" height="62.5" rx="2" fill="#257de0"/>
+<text x="383.0" y="290.5" font-size="19.0" fill="#191919" text-anchor="middle" font-weight="bold" font-style="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">+2.3</text>
+<text x="383.0" y="412.0" font-size="14.6" fill="#191919" text-anchor="middle" font-weight="normal" font-style="normal">Unchanged</text>
+<text x="383.0" y="429.0" font-size="14.6" fill="#191919" text-anchor="middle" font-weight="normal" font-style="normal">(212 cases)</text>
+<rect x="469.4" y="304.9" width="84" height="56.1" rx="2" fill="#257de0"/>
+<text x="511.4" y="296.9" font-size="19.0" fill="#191919" text-anchor="middle" font-weight="bold" font-style="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">+2.1</text>
+<text x="511.4" y="412.0" font-size="14.6" fill="#191919" text-anchor="middle" font-weight="normal" font-style="normal">Up</text>
+<text x="511.4" y="429.0" font-size="14.6" fill="#191919" text-anchor="middle" font-weight="normal" font-style="normal">0.5 to 1.5</text>
+<text x="511.4" y="446.0" font-size="14.6" fill="#191919" text-anchor="middle" font-weight="normal" font-style="normal">(35 cases)</text>
+<rect x="597.8" y="141.6" width="84" height="219.4" rx="2" fill="#257de0"/>
+<text x="639.8" y="133.6" font-size="19.0" fill="#191919" text-anchor="middle" font-weight="bold" font-style="normal" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">+8.1</text>
+<text x="639.8" y="412.0" font-size="14.6" fill="#191919" text-anchor="middle" font-weight="normal" font-style="normal">Moved up</text>
+<text x="639.8" y="429.0" font-size="14.6" fill="#191919" text-anchor="middle" font-weight="normal" font-style="normal">1.5 or more</text>
+<text x="639.8" y="446.0" font-size="14.6" fill="#191919" text-anchor="middle" font-weight="normal" font-style="normal">(51 cases)</text>
+<text x="383.0" y="470.0" font-size="14.0" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">Shift in collection mix towards higher- or lower-scoring methods (percentage points)</text>
+<text x="16.0" y="496.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">Shift in mix: change in the score a landlord's mix of collection methods would predict at national 2025/26 method averages.</text>
+<text x="16.0" y="512.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">Source: Regulator of Social Housing, Tenant Satisfaction Measures 2023/24 and 2025/26 returns; PCA analysis.</text>
+</svg>

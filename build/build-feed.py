@@ -25,6 +25,7 @@ AUTHOR = "David Wood"
 
 # ISO date per article; YYYY-MM means month-precision on the page itself.
 POST_DATES = {
+    "tenant-satisfaction-surveys.html": "2026-12-06",
     "peabody-lift-leverage.html": "2026-12-01",
     "designed-to-cost.html": "2026-11-28",
     "commonhold-who-pays-for-the-past.html": "2026-11-23",

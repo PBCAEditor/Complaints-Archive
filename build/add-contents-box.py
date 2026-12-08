@@ -22,6 +22,9 @@ MIN_SECTIONS = 5   # below this, a contents box is noise
 # no request to Buttondown unless the reader clicks it.
 EMAIL_URL = "https://buttondown.com/pbcaeditor"
 EMAIL_LINK = f'<a href="{EMAIL_URL}" target="_blank" rel="noopener noreferrer">Email updates</a>'
+SOCIAL_LINKS = ('<a href="https://www.facebook.com/groups/1720504339678501" target="_blank" '
+                'rel="noopener noreferrer">Facebook group</a> &middot; '
+                '<a href="https://x.com/HCAhousing" target="_blank" rel="noopener noreferrer">X</a>')
 
 CSS = """    article.post details.contents {
       margin: 26px 0 30px; padding: 14px 0;
@@ -218,6 +221,25 @@ def build(root: Path):
             fh.write(s)
         n += 1
     print(f"\nemail and feed links added to {n} footers")
+
+    # "Facebook group" and "X" in every footer, straight after "RSS feed". Plain
+    # links only (no embeds). Search from the footer on, because the sign-up box
+    # has an "RSS feed" link of its own.
+    n = 0
+    for path in files:
+        with open(path, encoding="utf-8", newline="") as fh:
+            s = fh.read()
+        start = s.find('<footer class="site">')
+        if start < 0 or "Facebook group</a>" in s[start:]:
+            continue
+        rss = re.compile(r'<a href="[^"]*feed\.xml">RSS feed</a>').search(s, start)
+        if not rss:
+            continue
+        s = s[:rss.end()] + " &middot; " + SOCIAL_LINKS + s[rss.end():]
+        with open(path, "w", encoding="utf-8", newline="") as fh:
+            fh.write(s)
+        n += 1
+    print(f"social links added to {n} footers")
 
     # "Roundup" in the top navigation, just before "Support & resources". The
     # link copies that link's own path style (relative or root-absolute).

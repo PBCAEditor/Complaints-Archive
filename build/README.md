@@ -129,7 +129,7 @@ They need Python 3 and the packages in `requirements.txt`:
 | `split-prosecution-docs.py` | Cuts the editor's Word masters into the `.docx` downloads (section 6) | A master Word file changed |
 | `add-og-and-share.py` | Adds Open Graph, Twitter and canonical tags, and the share row, to pages that lack them | New page added |
 | `add-site-features.py` | Adds favicon and feed links, print styles, skip link, `<time>` and JSON-LD | New page added |
-| `add-contents-box.py` | Adds an "In this article" box to posts with 5+ sections, the sign-up box to the end of every post, the "Email updates" and "RSS feed" links to every footer, and the "Roundup" link to every navigation bar | New article or page added |
+| `add-contents-box.py` | Adds an "In this article" box to posts with 5+ sections, the sign-up box to the end of every post, the "Email updates", "RSS feed", "Facebook group" and "X" links to every footer (plain links, never embeds), and the "Roundup" link to every navigation bar | New article or page added |
 | `new-roundup.py` | Starts a Housing news roundup issue from `roundup-template.html` (§12) | Each week's issue |
 | `build-roundup-index.py` | Rebuilds `/roundup/` and the homepage "Latest roundup" pointer, and keeps the roundup entries in `sitemap.xml` (§12) | Each issue added |
 | `check-site.py` | Pre-publication checks (§5), including the roundup rules (§12) | Before every upload |

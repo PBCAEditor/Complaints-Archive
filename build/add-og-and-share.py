@@ -113,6 +113,41 @@ def pct(s):
     return "".join(out)
 
 
+def tag_share_links(root: Path):
+    """Label every share button so GoatCounter can tell readers' shares apart.
+
+    Campaign = the article's file name; source = reader-<button>. The editor's own
+    links use the same campaign with a me-<place> source (build/README.md s.4).
+    Rewritten from the file's own path on every run, so a copied page cannot keep
+    another article's label.
+    """
+    files = (sorted((root / "posts").glob("*.html"))
+             + sorted((root / "roundup").glob("[0-9]*.html")))
+    n = 0
+    for path in files:
+        with open(path, encoding="utf-8", newline="") as fh:
+            s = fh.read()
+        rel = path.relative_to(root).as_posix()
+        campaign = path.stem if rel.startswith("posts/") else "roundup-" + path.stem
+
+        def link(button):
+            return f"{SITE}/{rel}?utm_campaign={campaign}&utm_source=reader-{button}"
+
+        new = s
+        for pattern, value in (
+            (r'(sharer\.php\?u=)[^"]*', pct(link("facebook"))),
+            (r'(wa\.me/\?text=[^"]*?%20)https%3A%2F%2F[^"]*', pct(link("whatsapp"))),
+            (r'(share-offsite/\?url=)[^"]*', pct(link("linkedin"))),
+            (r'(class="copy-link" data-url=")[^"]*', html.escape(link("copy"), quote=True)),
+        ):
+            new = re.sub(pattern, lambda m: m.group(1) + value, new)
+        if new != s:
+            with open(path, "w", encoding="utf-8", newline="") as fh:
+                fh.write(new)
+            n += 1
+    print(f"\nshare buttons labelled on {n} pages")
+
+
 def build(root: Path):
     files = (
         [root / "index.html"]
@@ -188,6 +223,8 @@ def build(root: Path):
             print(f"  {rel:38s} + {', '.join(changed)}")
         else:
             print(f"  {rel:38s}   (already done, skipped)")
+
+    tag_share_links(root)
 
 
 if __name__ == "__main__":

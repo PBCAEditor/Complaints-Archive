@@ -137,6 +137,14 @@ They need Python 3 and the packages in `requirements.txt`:
 `add-og-and-share.py` and `add-site-features.py` skip anything already done, so
 re-running them touches only new pages. Run `add-og-and-share.py` first.
 
+**Share labels.** `add-og-and-share.py` also labels the share buttons on every
+article and roundup issue, so GoatCounter's Campaigns box shows who passed it on.
+The campaign is the file name (`roundup-<date>` for an issue) and the source is
+`reader-facebook`, `reader-whatsapp`, `reader-linkedin` or `reader-copy`. For links
+you post yourself, use the same campaign with your own source, for example
+`?utm_campaign=designed-to-cost&utm_source=me-whatsapp` (or `me-facebook`,
+`me-facebook-comment`, `me-x`).
+
 ---
 
 ## 5. Checking before you publish

@@ -141,9 +141,9 @@ re-running them touches only new pages. Run `add-og-and-share.py` first.
 article and roundup issue, so GoatCounter's Campaigns box shows who passed it on.
 The campaign is the file name (`roundup-<date>` for an issue) and the source is
 `reader-facebook`, `reader-whatsapp`, `reader-linkedin` or `reader-copy`. For links
-you post yourself, use the same campaign with your own source, for example
-`?utm_campaign=designed-to-cost&utm_source=me-whatsapp` (or `me-facebook`,
-`me-facebook-comment`, `me-x`).
+you post yourself, add one of three fixed endings to any address:
+`?utm_campaign=me&utm_source=facebook`, `?utm_campaign=me&utm_source=whatsapp` or
+`?utm_campaign=me&utm_source=x`.
 
 ---
 

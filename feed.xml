@@ -5,9 +5,18 @@
   <link href="https://peabodytrust.co.uk/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://peabodytrust.co.uk/" rel="alternate" type="text/html"/>
   <id>https://peabodytrust.co.uk/</id>
-  <updated>2026-12-06T00:00:00Z</updated>
+  <updated>2026-12-13T00:00:00Z</updated>
   <author><name>David Wood</name></author>
   <rights>This site is independent of Peabody Trust and is not affiliated with, endorsed by, or operated by Peabody Trust.</rights>
+  <entry>
+    <title>Housing news roundup, 13 December 2026</title>
+    <link href="https://peabodytrust.co.uk/roundup/2026-12-13.html" rel="alternate" type="text/html"/>
+    <id>https://peabodytrust.co.uk/roundup/2026-12-13.html</id>
+    <author><name>David Wood</name></author>
+    <published>2026-12-13T00:00:00Z</published>
+    <updated>2026-12-13T00:00:00Z</updated>
+    <summary type="text">The regulator leads this week: two of the biggest landlords in London and the South East have gone two years without a change to their grades, and the question is when it will act. Also: a toolkit from the G15's own residents' group, a new operations chief at Peabody, and a new Facebook group for Peabody Complaints Archive (PCA) readers.</summary>
+  </entry>
   <entry>
     <title>Are housing associations manipulating their tenant satisfaction surveys?</title>
     <link href="https://peabodytrust.co.uk/posts/tenant-satisfaction-surveys.html" rel="alternate" type="text/html"/>

@@ -322,6 +322,11 @@ and data.
 
 **Guest authors.** Always named, whichever category the piece falls into.
 
+**Disclosures.** The editor's standing interests are declared once, at
+`/pages/about.html#interests` (December 2026). Do not repeat them under articles. An
+article carries a `p.disclosure` only for an interest particular to its subject. When a
+standing interest changes, update the About page.
+
 The initialism is defined once, in the "What this site is" section on the homepage:
 "The Peabody Complaints Archive (PCA) is written and run by leaseholders and
 residents". `check-site.py` flags any page other than the homepage that uses PCA

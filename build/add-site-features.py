@@ -53,6 +53,7 @@ POST_DATES = {
 }
 
 POST_IMAGES = {
+    "designed-to-cost.html": "images/designed-to-cost-header.jpg",
     "peabody-lift-leverage.html": "images/peabody-lift-leverage-header.jpg",
     "commonhold-who-pays-for-the-past.html": "images/commonhold-who-pays-for-the-past-header.jpg",
     "service-charge-abuse.html": "images/service-charge-abuse-header.jpg",

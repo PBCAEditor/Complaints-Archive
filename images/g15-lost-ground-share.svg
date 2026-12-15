@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" role="img" aria-labelledby="t d" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+<title id="t">The G15 lost ground in 80% of its results for renters</title>
+<desc id="d">Bar chart. G15: 80% (44 of 55); London’s councils: 54% (79 of 145); Other large housing associations: 55% (166 of 300). Half is marked for reference.</desc>
+<rect width="720" height="280" fill="#ffffff"/>
+<text x="16.0" y="30.0" font-size="20" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal">The G15 lost ground in 80% of its results for renters</text>
+<text x="16.0" y="58.0" font-size="14" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">Share of renters’ results that fell behind the national average, 2023/24 to 2025/26</text>
+<text x="445.0" y="96.0" font-size="14" fill="#666666" text-anchor="middle" font-weight="normal" font-style="normal">Half</text>
+<text x="248.0" y="135.0" font-size="15" fill="#191919" text-anchor="end" font-weight="bold" font-style="normal">G15</text>
+<rect x="260" y="114.0" width="296.0" height="30" rx="2" fill="#257de0"/>
+<text x="564.0" y="135.0" font-size="15" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal">80% (44 of 55)</text>
+<text x="248.0" y="185.0" font-size="15" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">London’s councils</text>
+<rect x="260" y="164.0" width="201.6" height="30" rx="2" fill="#c6c5b8"/>
+<text x="469.6" y="185.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">54% (79 of 145)</text>
+<text x="248.0" y="235.0" font-size="15" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">Other large housing associations</text>
+<rect x="260" y="214.0" width="204.7" height="30" rx="2" fill="#c6c5b8"/>
+<text x="472.7" y="235.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">55% (166 of 300)</text>
+<line x1="445.0" x2="445.0" y1="104" y2="256" stroke="#555555" stroke-width="1.5" stroke-dasharray="6 5"/>
+</svg>

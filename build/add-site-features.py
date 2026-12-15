@@ -30,6 +30,7 @@ AUTHOR = "David Wood"
 # month-precision (YYYY-MM) so nothing more exact is asserted than the
 # article itself claims.
 POST_DATES = {
+    "g15-three-years-of-promises.html": "2026-12-15",
     "tenant-satisfaction-surveys.html": "2026-12-06",
     "peabody-lift-leverage.html": "2026-12-01",
     "designed-to-cost.html": "2026-11-28",

@@ -126,7 +126,9 @@ def build(root: Path):
         seen, items = set(), []
         for h in heads:
             text = h.get_text(" ", strip=True)
-            sid = slug(text, seen)
+            # keep an id already set by hand (other links may point at it)
+            sid = h.get("id") or slug(text, seen)
+            seen.add(sid)
             items.append((sid, text))
             old = str(h)
             if "id=" not in old:

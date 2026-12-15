@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 705" width="720" height="705" role="img" aria-labelledby="t d" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+<title id="t">On-time answers rose from 72% to 82%, but all of the rise came from extensions</title>
+<desc id="d">Stacked bars of renters’ stage 1 complaints: answered within 10 working days, answered on time with an extension, and not on time. NHG 2024/25: 30% within 10 days, 29% with an extension, 41% not on time; NHG 2025/26: 21% within 10 days, 70% with an extension, 9% not on time; Southern 2024/25: 54% within 10 days, 35% with an extension, 11% not on time; Southern 2025/26: 40% within 10 days, 58% with an extension, 2% not on time; Guinness 2024/25: 54% within 10 days, 20% with an extension, 25% not on time; Guinness 2025/26: 67% within 10 days, 29% with an extension, 4% not on time; Riverside 2024/25: 63% within 10 days, 3% with an extension, 35% not on time; Riverside 2025/26: 55% within 10 days, 21% with an extension, 24% not on time; Clarion 2024/25: 26% within 10 days, 4% with an extension, 70% not on time; Clarion 2025/26: 23% within 10 days, 17% with an extension, 60% not on time; SNG 2024/25: 73% within 10 days, 0% with an extension, 27% not on time; SNG 2025/26: 74% within 10 days, 16% with an extension, 11% not on time; MTVH 2024/25: 48% within 10 days, 48% with an extension, 3% not on time; MTVH 2025/26: 76% within 10 days, 15% with an extension, 8% not on time; Peabody 2024/25: 22% within 10 days, 17% with an extension, 61% not on time; Peabody 2025/26: 27% within 10 days, 14% with an extension, 59% not on time; Hyde 2024/25: 85% within 10 days, 6% with an extension, 8% not on time; Hyde 2025/26: 85% within 10 days, 12% with an extension, 3% not on time; L&amp;Q 2024/25: 89% within 10 days, 3% with an extension, 8% not on time; L&amp;Q 2025/26: 89% within 10 days, 7% with an extension, 4% not on time</desc>
+<rect width="720" height="705" fill="#ffffff"/>
+<text x="16.0" y="30.0" font-size="20" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal">On-time answers rose from 72% to 82%, but all of the rise came</text>
+<text x="16.0" y="55.0" font-size="20" fill="#191919" text-anchor="start" font-weight="bold" font-style="normal">from extensions</text>
+<text x="16.0" y="83.0" font-size="14" fill="#666666" text-anchor="start" font-weight="normal" font-style="normal">Renters’ stage 1 complaints at 10 G15 landlords, sorted by use of extensions in 2025/26</text>
+<rect x="16" y="105" width="14" height="14" rx="2" fill="#257de0"/>
+<text x="36.0" y="117.0" font-size="14" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">On time, within 10 working days</text>
+<rect x="260" y="105" width="14" height="14" rx="2" fill="#a8c8f0"/>
+<text x="280.0" y="117.0" font-size="14" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">On time, with an extension</text>
+<rect x="466" y="105" width="14" height="14" rx="2" fill="#c6c5b8"/>
+<text x="486.0" y="117.0" font-size="14" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">Not on time</text>
+<text x="612.0" y="161.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">Within 10 days</text>
+<text x="698.0" y="161.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">On time</text>
+<text x="16.0" y="197.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">NHG</text>
+<text x="204.0" y="186.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2024/25</text>
+<rect x="212.00" y="173" width="103.43" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="315.43" y="173" width="98.60" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="414.04" y="173" width="137.96" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="186.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">30%</text>
+<text x="698.0" y="186.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">59%</text>
+<text x="204.0" y="207.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2025/26</text>
+<rect x="212.00" y="194" width="70.91" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="282.91" y="194" width="237.78" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="520.68" y="194" width="31.32" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="207.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">21%</text>
+<text x="698.0" y="207.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">91%</text>
+<text x="16.0" y="249.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">Southern</text>
+<text x="204.0" y="238.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2024/25</text>
+<rect x="212.00" y="225" width="182.53" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="394.53" y="225" width="119.17" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="513.70" y="225" width="38.30" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="238.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">54%</text>
+<text x="698.0" y="238.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">89%</text>
+<text x="204.0" y="259.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2025/26</text>
+<rect x="212.00" y="246" width="135.25" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="347.25" y="246" width="196.60" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="543.85" y="246" width="8.15" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="259.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">40%</text>
+<text x="698.0" y="259.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">98%</text>
+<text x="16.0" y="301.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">Guinness</text>
+<text x="204.0" y="290.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2024/25</text>
+<rect x="212.00" y="277" width="185.10" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="397.10" y="277" width="68.53" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="465.63" y="277" width="86.37" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="290.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">54%</text>
+<text x="698.0" y="290.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">75%</text>
+<text x="204.0" y="311.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2025/26</text>
+<rect x="212.00" y="298" width="228.71" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="440.71" y="298" width="97.92" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="538.63" y="298" width="13.37" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="311.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">67%</text>
+<text x="698.0" y="311.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">96%</text>
+<text x="16.0" y="353.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">Riverside</text>
+<text x="204.0" y="342.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2024/25</text>
+<rect x="212.00" y="329" width="213.14" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="425.14" y="329" width="9.27" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="434.42" y="329" width="117.58" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="342.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">63%</text>
+<text x="698.0" y="342.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">65%</text>
+<text x="204.0" y="363.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2025/26</text>
+<rect x="212.00" y="350" width="188.51" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="400.51" y="350" width="70.83" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="471.34" y="350" width="80.66" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="363.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">55%</text>
+<text x="698.0" y="363.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">76%</text>
+<text x="16.0" y="405.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">Clarion</text>
+<text x="204.0" y="394.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2024/25</text>
+<rect x="212.00" y="381" width="87.81" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="299.81" y="381" width="14.03" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="313.84" y="381" width="238.16" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="394.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">26%</text>
+<text x="698.0" y="394.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">30%</text>
+<text x="204.0" y="415.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2025/26</text>
+<rect x="212.00" y="402" width="79.15" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="291.15" y="402" width="58.29" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="349.44" y="402" width="202.56" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="415.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">23%</text>
+<text x="698.0" y="415.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">40%</text>
+<text x="16.0" y="457.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">SNG</text>
+<text x="204.0" y="446.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2024/25</text>
+<rect x="212.00" y="433" width="249.57" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="461.57" y="433" width="90.43" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="446.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">73%</text>
+<text x="698.0" y="446.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">73%</text>
+<text x="204.0" y="467.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2025/26</text>
+<rect x="212.00" y="454" width="250.18" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="462.18" y="454" width="53.39" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="515.57" y="454" width="36.43" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="467.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">74%</text>
+<text x="698.0" y="467.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">89%</text>
+<text x="16.0" y="509.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">MTVH</text>
+<text x="204.0" y="498.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2024/25</text>
+<rect x="212.00" y="485" width="164.83" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="376.83" y="485" width="163.88" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="540.71" y="485" width="11.29" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="498.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">48%</text>
+<text x="698.0" y="498.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">97%</text>
+<text x="204.0" y="519.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2025/26</text>
+<rect x="212.00" y="506" width="259.95" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="471.95" y="506" width="51.79" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="523.74" y="506" width="28.26" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="519.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">76%</text>
+<text x="698.0" y="519.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">92%</text>
+<text x="16.0" y="561.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">Peabody</text>
+<text x="204.0" y="550.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2024/25</text>
+<rect x="212.00" y="537" width="75.11" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="287.11" y="537" width="58.63" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="345.74" y="537" width="206.26" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="550.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">22%</text>
+<text x="698.0" y="550.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">39%</text>
+<text x="204.0" y="571.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2025/26</text>
+<rect x="212.00" y="558" width="91.21" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="303.21" y="558" width="48.98" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="352.19" y="558" width="199.81" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="571.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">27%</text>
+<text x="698.0" y="571.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">41%</text>
+<text x="16.0" y="613.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">Hyde</text>
+<text x="204.0" y="602.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2024/25</text>
+<rect x="212.00" y="589" width="290.47" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="502.47" y="589" width="21.94" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="524.41" y="589" width="27.59" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="602.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">85%</text>
+<text x="698.0" y="602.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">92%</text>
+<text x="204.0" y="623.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2025/26</text>
+<rect x="212.00" y="610" width="289.60" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="501.60" y="610" width="40.76" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="542.36" y="610" width="9.64" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="623.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">85%</text>
+<text x="698.0" y="623.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">97%</text>
+<text x="16.0" y="665.0" font-size="15" fill="#191919" text-anchor="start" font-weight="normal" font-style="normal">L&amp;Q</text>
+<text x="204.0" y="654.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2024/25</text>
+<rect x="212.00" y="641" width="302.25" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="514.25" y="641" width="11.83" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="526.08" y="641" width="25.92" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="654.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">89%</text>
+<text x="698.0" y="654.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">92%</text>
+<text x="204.0" y="675.0" font-size="13" fill="#666666" text-anchor="end" font-weight="normal" font-style="normal">2025/26</text>
+<rect x="212.00" y="662" width="301.51" height="17" fill="#257de0" stroke="#ffffff" stroke-width="1"/>
+<rect x="513.51" y="662" width="24.55" height="17" fill="#a8c8f0" stroke="#ffffff" stroke-width="1"/>
+<rect x="538.05" y="662" width="13.95" height="17" fill="#c6c5b8" stroke="#ffffff" stroke-width="1"/>
+<text x="612.0" y="675.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">89%</text>
+<text x="698.0" y="675.0" font-size="14" fill="#191919" text-anchor="end" font-weight="normal" font-style="normal">96%</text>
+</svg>

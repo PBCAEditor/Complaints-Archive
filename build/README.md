@@ -663,3 +663,16 @@ software and model are not in the repository: they live beside it, in `../pca-au
 - The menu link is added by `add-contents-box.py`. The recordings (section 13) and the
   search index ignore the marks.
 - Check facts before adding them, especially dates when a law takes effect.
+
+## 15. Article format on trial (from December 2026)
+
+The editor is trying out four rules, on **new articles only**. Do not apply them to older
+articles while this is a trial. (The audio and marks already on some of them stay.)
+
+1. **Listening:** a computer-read version, section by section (section 13).
+2. **Plain English:** "?" marks linking to "Say that again?", none in the standfirst (section 14).
+3. **Length:** consider splitting an article of more than 2,000 words into two or more, each
+   ending with a "Continue reading" link to the next. Published URLs never change (section 10),
+   and a criticised party's response must stay easy to reach from the part that criticises it.
+4. **Key takeaways:** a very short list inside the "In this article" box, below the section
+   headings and their play buttons.

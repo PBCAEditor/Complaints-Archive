@@ -421,7 +421,8 @@ def check_draft(path):
 # more, which is how a stale draft ends up public.
 ORPHAN_EXT = (OFFICE_EXT | UNINSPECTABLE_EXT |
               {".pdf", ".csv", ".zip", ".rtf", ".txt", ".md",
-               ".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".ico"})
+               ".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".ico",
+               ".mp3"})
 ORPHAN_IGNORE = {"README.md", "CLAUDE.md", "robots.txt"}
 # Deliberately unlinked files, with the reason. Keep this list short.
 ORPHAN_ALLOWED = {

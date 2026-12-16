@@ -336,6 +336,38 @@
     p.table-note, p.note { font-size: 15px; line-height: 1.5; color: var(--muted); font-style: italic; margin: 8px 0 18px; }
     p.pca-note { font-size: 15px; line-height: 1.5; color: var(--muted); font-style: italic; margin: 6px 0 18px; padding-left: 12px; border-left: 3px solid var(--rule); }
     p.q { font-weight: 700; margin: 22px 0 6px; }
+    /* listen:css */
+    article.post nav.listen {
+      margin: 26px 0 30px; padding: 14px 0 12px;
+      border-top: 2px solid var(--accent); border-bottom: 1px solid var(--rule);
+      font: 16px/1.5 system-ui, -apple-system, Arial, sans-serif;
+    }
+    nav.listen .listen-head {
+      font: 600 13px/1.3 system-ui, -apple-system, Arial, sans-serif; margin: 0 0 10px;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+    }
+    nav.listen .listen-about { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+    nav.listen .play-all {
+      font: 600 16px/1.3 system-ui, -apple-system, Arial, sans-serif; cursor: pointer;
+      padding: 8px 18px; border: 0; border-radius: 5px; background: var(--accent); color: #fff;
+    }
+    nav.listen .play-all[hidden], nav.listen audio[hidden] { display: none; }
+    nav.listen audio { display: block; width: 100%; margin: 10px 0 0; }
+    nav.listen .now { margin: 6px 0 0; font-size: 14px; color: var(--muted); min-height: 1.4em; }
+    nav.listen ol { margin: 4px 0 0; padding-left: 26px; }
+    article.post nav.listen li { margin: 0 0 6px; }
+    nav.listen li a.sec { text-decoration: none; margin-right: 8px; }
+    nav.listen li a.sec:hover { text-decoration: underline; }
+    nav.listen li.current a.sec { font-weight: 700; }
+    nav.listen a.play {
+      display: inline-block; white-space: nowrap; text-decoration: none;
+      font-size: 13px; line-height: 1.4; padding: 2px 10px;
+      border: 1px solid var(--accent); border-radius: 999px; color: var(--accent);
+    }
+    nav.listen a.play:hover, nav.listen li.current a.play { background: var(--accent); color: #fff; }
+    nav.listen a.play::after { content: none; }
+    @media print { article.post nav.listen { display: none; } }
+    /* listen:css-end */
   </style>
   <script data-goatcounter="https://pbcaeditor.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -396,28 +428,35 @@
       <p class="byline">Peabody Complaints Archive &middot; <time datetime="2026-12-15">Published 15 December 2026</time></p>
 
       <p class="standfirst dropcap">A new repairs hub. Specialist anti-social behaviour officers. &pound;600,000 of extra complaint handling roles. London's biggest housing associations say they are improving, but the PCA's analysis of three years of Tenant Satisfaction Measures finds that the G15 lost ground to its peers in 80% of its results for renters, against 54% for London's councils. Improvements in complaint response compliance disappear when deadline extensions are excluded, and G15 members have seven of the eight lowest satisfaction scores among shared owners in England.</p>
-      <details class="contents">
-        <summary>In this article</summary>
+      <!-- listen:start (written by build/make-audio.py) -->
+      <nav class="listen" aria-labelledby="listen-heading">
+        <p class="listen-head" id="listen-heading">In this article</p>
+        <p class="listen-about">Listen to it: about 27 minutes, read by a computer-generated voice.</p>
+        <button type="button" class="play-all" hidden>&#9654;&#65038; Play all</button>
+        <audio controls preload="none" hidden></audio>
+        <p class="now" aria-live="polite"></p>
         <ol>
-          <li><a href="#meeting-the-benchmark">Meeting the benchmark</a></li>
-          <li><a href="#how-we-measured-progress">How we measured progress</a></li>
-          <li><a href="#repairs-notting-hill-genesis">Repairs: Notting Hill Genesis</a></li>
-          <li><a href="#how-the-g15-compares-on-repairs">How the G15 compares on repairs</a></li>
-          <li><a href="#anti-social-behaviour-southern-housing">Anti-social behaviour: Southern Housing</a></li>
-          <li><a href="#how-the-g15-compares-on-anti-social-behaviour">How the G15 compares on anti-social behaviour</a></li>
-          <li><a href="#complaints-lq">Complaints: L&Q</a></li>
-          <li><a href="#how-the-g15-compares-on-complaints">How the G15 compares on complaints</a></li>
-          <li><a href="#what-does-on-time-mean">What does "on time" mean?</a></li>
-          <li><a href="#improvement-is-possible-hyde">Improvement is possible: Hyde</a></li>
-          <li><a href="#shared-owners-a-30-point-gap">Shared owners: a 30-point gap</a></li>
-          <li><a href="#conclusion">Conclusion</a></li>
-          <li><a href="#nhg-response">Notting Hill Genesis's response</a></li>
+          <li><a class="sec" href="#content">Introduction</a> <a class="play" href="../audio/g15-three-years-of-promises/introduction.mp3" aria-label="Play section 1: Introduction"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 0:46</a></li>
+          <li><a class="sec" href="#meeting-the-benchmark">Meeting the benchmark</a> <a class="play" href="../audio/g15-three-years-of-promises/meeting-the-benchmark.mp3" aria-label="Play section 2: Meeting the benchmark"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 0:59</a></li>
+          <li><a class="sec" href="#how-we-measured-progress">How we measured progress</a> <a class="play" href="../audio/g15-three-years-of-promises/how-we-measured-progress.mp3" aria-label="Play section 3: How we measured progress"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 1:54</a></li>
+          <li><a class="sec" href="#repairs-notting-hill-genesis">Repairs: Notting Hill Genesis</a> <a class="play" href="../audio/g15-three-years-of-promises/repairs-notting-hill-genesis.mp3" aria-label="Play section 4: Repairs: Notting Hill Genesis"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 2:44</a></li>
+          <li><a class="sec" href="#how-the-g15-compares-on-repairs">How the G15 compares on repairs</a> <a class="play" href="../audio/g15-three-years-of-promises/how-the-g15-compares-on-repairs.mp3" aria-label="Play section 5: How the G15 compares on repairs"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 0:49</a></li>
+          <li><a class="sec" href="#anti-social-behaviour-southern-housing">Anti-social behaviour: Southern Housing</a> <a class="play" href="../audio/g15-three-years-of-promises/anti-social-behaviour-southern-housing.mp3" aria-label="Play section 6: Anti-social behaviour: Southern Housing"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 2:12</a></li>
+          <li><a class="sec" href="#how-the-g15-compares-on-anti-social-behaviour">How the G15 compares on anti-social behaviour</a> <a class="play" href="../audio/g15-three-years-of-promises/how-the-g15-compares-on-anti-social-behaviour.mp3" aria-label="Play section 7: How the G15 compares on anti-social behaviour"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 0:36</a></li>
+          <li><a class="sec" href="#complaints-lq">Complaints: L&amp;Q</a> <a class="play" href="../audio/g15-three-years-of-promises/complaints-lq.mp3" aria-label="Play section 8: Complaints: L&amp;Q"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 2:23</a></li>
+          <li><a class="sec" href="#how-the-g15-compares-on-complaints">How the G15 compares on complaints</a> <a class="play" href="../audio/g15-three-years-of-promises/how-the-g15-compares-on-complaints.mp3" aria-label="Play section 9: How the G15 compares on complaints"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 0:37</a></li>
+          <li><a class="sec" href="#what-does-on-time-mean">What does "on time" mean?</a> <a class="play" href="../audio/g15-three-years-of-promises/what-does-on-time-mean.mp3" aria-label="Play section 10: What does &quot;on time&quot; mean?"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 3:14</a></li>
+          <li><a class="sec" href="#improvement-is-possible-hyde">Improvement is possible: Hyde</a> <a class="play" href="../audio/g15-three-years-of-promises/improvement-is-possible-hyde.mp3" aria-label="Play section 11: Improvement is possible: Hyde"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 2:13</a></li>
+          <li><a class="sec" href="#shared-owners-a-30-point-gap">Shared owners: a 30-point gap</a> <a class="play" href="../audio/g15-three-years-of-promises/shared-owners-a-30-point-gap.mp3" aria-label="Play section 12: Shared owners: a 30-point gap"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 1:33</a></li>
+          <li><a class="sec" href="#conclusion">Conclusion</a> <a class="play" href="../audio/g15-three-years-of-promises/conclusion.mp3" aria-label="Play section 13: Conclusion"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 2:33</a></li>
+          <li><a class="sec" href="#nhg-response">Notting Hill Genesis's response</a> <a class="play" href="../audio/g15-three-years-of-promises/nhg-response.mp3" aria-label="Play section 14: Notting Hill Genesis&#x27;s response"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 4:45</a></li>
         </ol>
-      </details>
+      </nav>
+      <!-- listen:end -->
 
       <h2 id="meeting-the-benchmark">Meeting the benchmark</h2>
       <p>Housing associations want to show their tenants, the regulator and the public that they are improving. Since April 2023, there has been a way to check; the Regulator of Social Housing's mandatory Tenant Satisfaction Measures require social landlords in England to survey their residents and publish the results, alongside information about their own performance.</p>
-      <p><a href="../posts/g15-three-years-of-promises.html">Our last investigation</a> asked whether those surveys can be relied on, and the answer was "not always". Whatever the misgivings, these are the scores the average resident is supposed to use to make a comparison.</p>
+      <p><a href="../posts/tenant-satisfaction-surveys.html">Our last investigation</a> asked whether those surveys can be relied on, and the answer was "not always". Whatever the misgivings, these are the scores the average resident is supposed to use to make a comparison.</p>
       <p>Using the published scores as a starting point, this article examines whether residents have noticed the efforts of the G15, <a href="https://g15.london/" target="_blank" rel="noopener noreferrer">a group of 11 major housing associations</a>. It covers three services: repairs, anti-social behaviour and complaints. Service charges are missing because none of the measures asks about them. Leaseholders are missing because landlords are not required to survey them.</p>
       <h2 id="how-we-measured-progress">How we measured progress</h2>
       <p>The Tenant Satisfaction Measures give us two kinds of score. One is what landlords count, such as how many complaints were answered on time. The other is how residents feel, such as how satisfied they were with the way their complaint was handled. You might expect the first to be more reliable.</p>
@@ -571,7 +610,7 @@
       <p>Residents noticed. Between 2023/24 and 2024/25, satisfaction in <a href="https://www.hyde-housing.co.uk/news/corporate-and-financial/our-response-to-the-housing-ombudsman-s-special-investigation/" target="_blank" rel="noopener noreferrer">Hyde's own repairs survey</a> rose from 77.6% to 85.6%. The regulator's measure rose by almost exactly the same amount, from 59.7% to 67.9%. A year later, Hyde's score on the regulator's measure reached 71.1%. Its REIs of +7.7 for the repairs service and +8.5 for the time taken are the two best renters' results we examined.</p>
       <p>The contrast with NHG is hard to miss. NHG centralised the management of repairs. Hyde employed more people to do them. The REI cannot prove that this made the difference, but it is the obvious place to look.</p>
       <p>Hyde is not a model for everything. It lost a little ground on anti-social behaviour, its complaints score fell back last year from 37.1% to 34.0%, and it is still below the national average on every measure we examined.</p>
-      <p>As <a href="../posts/g15-three-years-of-promises.html">our last investigation</a> found, it also leaves households with an open complaint, disrepair case or anti-social behaviour case out of its surveys, and it now does more of them face to face, which tends to produce higher scores. But it left out only about 2% of residents, and nine in ten surveys are still done by phone or online. These methodological changes complicate the comparison, but the improvement is more than 11 percentage points.</p>
+      <p>As <a href="../posts/tenant-satisfaction-surveys.html">our last investigation</a> found, it also leaves households with an open complaint, disrepair case or anti-social behaviour case out of its surveys, and it now does more of them face to face, which tends to produce higher scores. But it left out only about 2% of residents, and nine in ten surveys are still done by phone or online. These methodological changes complicate the comparison, but the improvement is more than 11 percentage points.</p>
       <h2 id="shared-owners-a-30-point-gap">Shared owners: a 30-point gap</h2>
       <p>Everything so far is about renters. The 11 landlords also have about 93,000 shared owner households, who part-own their homes, pay rent on the rest and usually pay the full service charge. They have the same landlords as the renters, but a very different opinion of them. This table shows overall satisfaction.</p>
       <div class="table-scroll">
@@ -709,6 +748,72 @@
         }
       });
     });
+  </script>
+  <script id="listen-script">
+    /* Section player. Our own code: no outside requests, no cookies, no storage. */
+    (function () {
+      var box = document.querySelector('nav.listen');
+      if (!box) return;
+      var audio = box.querySelector('audio');
+      var all = box.querySelector('.play-all');
+      var now = box.querySelector('.now');
+      var plays = [].slice.call(box.querySelectorAll('a.play'));
+      var current = -1;
+      var runAll = false;
+
+      function title(i) { return plays[i].parentNode.querySelector('.sec').textContent; }
+
+      function paint() {
+        var playing = !audio.paused && !audio.ended;
+        plays.forEach(function (a, i) {
+          var on = i === current && playing;
+          a.querySelector('.icon').textContent = on ? '\u275A\u275A' : '\u25B6\uFE0E';
+          a.querySelector('.word').textContent = on ? 'Pause' : 'Play';
+          a.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' section ' + (i + 1) + ': ' + title(i));
+          a.parentNode.classList.toggle('current', i === current);
+        });
+        all.textContent = runAll && playing ? '\u275A\u275A Pause' : '\u25B6\uFE0E Play all';
+      }
+
+      function start(i) {
+        current = i;
+        audio.src = plays[i].getAttribute('href');
+        audio.hidden = false;
+        now.textContent = 'Section ' + (i + 1) + ' of ' + plays.length + ': ' + title(i);
+        var p = audio.play();
+        if (p) p.catch(function () { paint(); });
+        paint();
+      }
+
+      function toggle() { if (audio.paused) audio.play(); else audio.pause(); }
+
+      plays.forEach(function (a, i) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (i === current && !audio.ended) { toggle(); return; }
+          runAll = false;
+          start(i);
+        });
+      });
+
+      all.addEventListener('click', function () {
+        var finished = audio.ended && current === plays.length - 1;
+        if (runAll && current >= 0 && !finished) { toggle(); return; }
+        runAll = true;
+        start(0);
+      });
+
+      audio.addEventListener('play', paint);
+      audio.addEventListener('pause', paint);
+      audio.addEventListener('ended', function () {
+        if (runAll && current + 1 < plays.length) { start(current + 1); return; }
+        runAll = false;
+        paint();
+      });
+
+      all.hidden = false;
+      paint();
+    })();
   </script>
 </body>
 </html>

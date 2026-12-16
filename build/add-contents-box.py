@@ -107,6 +107,11 @@ def build(root: Path):
         s = path.read_text(encoding="utf-8")
         rel = path.relative_to(root).as_posix()
 
+        # build/make-audio.py writes its own box with play buttons: leave it alone
+        if "<!-- listen:start" in s:
+            print(f"  {rel:44s} (has the listening box, left alone)")
+            continue
+
         # remove any existing box so it is rebuilt from the current headings
         had = 'class="contents"' in s
         if had:

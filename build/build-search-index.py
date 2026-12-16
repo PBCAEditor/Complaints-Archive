@@ -81,6 +81,10 @@ def build(root: Path):
         # "By David Wood - Published 16 August 2026" -> "Published 16 August 2026"
         date = byline.split("\u00b7", 1)[1].strip() if "\u00b7" in byline else byline
 
+        # the play buttons of the listening box are not article text
+        for box in article.select("nav.listen"):
+            box.decompose()
+
         full = text_of(article)
 
         entries.append(

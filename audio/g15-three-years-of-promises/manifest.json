@@ -1,0 +1,58 @@
+{
+  "introduction": {
+    "hash": "fc0a6d3e404e98c5b565c356a719f3a52a6a0fafefcccea8789d50359fdbc87b",
+    "seconds": 46.6
+  },
+  "meeting-the-benchmark": {
+    "hash": "c9369af3fc0d546fdae4a75d3a0ae558888a4b4c922d82438d53b8a0c0e235be",
+    "seconds": 59.2
+  },
+  "how-we-measured-progress": {
+    "hash": "55292465c92c3e0fb2de8eca720a5df1ecc2e8b155b4e9bfe3930ab54fcc2a14",
+    "seconds": 114.5
+  },
+  "repairs-notting-hill-genesis": {
+    "hash": "02014b305ba12c1a369bf1212432ff484e97691b98792cdc23b4ecb9f52bfe7a",
+    "seconds": 164.3
+  },
+  "how-the-g15-compares-on-repairs": {
+    "hash": "2f67b812bd80ddaf01c5101a0fb167953bebbf803de38396e7d6fa10f4913e26",
+    "seconds": 49.4
+  },
+  "anti-social-behaviour-southern-housing": {
+    "hash": "d5a56cf2adf0b29ebe3bd620772bd4340dfb49c922a189bc2ce41c494b295982",
+    "seconds": 132.6
+  },
+  "how-the-g15-compares-on-anti-social-behaviour": {
+    "hash": "995d672618604826a2436c8a2ba4b888a0a30552a157302efe066eafaba786ee",
+    "seconds": 36.3
+  },
+  "complaints-lq": {
+    "hash": "13fe96f5dbb834c94c8d3caabd92a2fea2ecf4a695a7f23e4431eece3a805ed0",
+    "seconds": 143.1
+  },
+  "how-the-g15-compares-on-complaints": {
+    "hash": "922af1a0e18f58910a6e806fe5753928933cc092a664fb326e18329607620771",
+    "seconds": 37.8
+  },
+  "what-does-on-time-mean": {
+    "hash": "4aa83ca4429bde006a7fddbf69095312bbed4fbdab084443364d9bf44c079ee9",
+    "seconds": 194.9
+  },
+  "improvement-is-possible-hyde": {
+    "hash": "ed85c554daa481dccf7715883c7b92d40671291e3b317f2049a1e03f9d26cafe",
+    "seconds": 133.5
+  },
+  "shared-owners-a-30-point-gap": {
+    "hash": "6c436aa84ec45f6a86239c74a09f3557fb0d73e47f0bdf75c008ffa39f4cd541",
+    "seconds": 93.5
+  },
+  "conclusion": {
+    "hash": "cfb08427d4e6906c70d0973f8fe65f7724dd4d532be577bd904313e84a851977",
+    "seconds": 153.5
+  },
+  "nhg-response": {
+    "hash": "af23a5fc754ee2f5507faba23283811f326a8d83cd3a699997f26e9ccbca04e3",
+    "seconds": 285.4
+  }
+}

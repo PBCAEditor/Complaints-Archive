@@ -623,3 +623,26 @@ the live page's date in the source line.
 - Whether the Peabody chief executive and board members go on the public-figures
   list. Default: no; refer to them by role.
 - Coverage naming the building: never linked (default).
+
+## 13. Listening to articles
+
+An article can have a "Listen" box in place of "In this article": play buttons for each
+section and "Play all". So far only `g15-three-years-of-promises` has one.
+
+The recordings are made on the editor's PC by `build/make-audio.py`, using the free
+Kokoro voice model (voice `bf_lily`). Nothing is sent to any outside service. The voice
+software and model are not in the repository: they live beside it, in `../pca-audio`.
+
+    ..\pca-audio\env\Scripts\python.exe build\make-audio.py posts\SLUG.html --voice bf_lily
+
+- One MP3 per section, in `audio/SLUG/`, with `manifest.json` recording what was said.
+- Run it again after any edit to the article. Only changed sections are recorded again.
+- `--text` prints what will be read without recording. Check it first: tables, charts and
+  the methodology appendix are skipped, and odd words can be fixed in `SAY` in the script.
+- The script writes the box, its styles and its small player script into the page. The
+  player uses no outside requests, cookies or storage (section 10).
+- `add-contents-box.py` leaves a page with a listening box alone, so if a heading is added,
+  removed or renamed, run `make-audio.py` again to update the box.
+- To set up on a new PC: Python 3.13, `pip install kokoro-onnx lameenc` in a virtual
+  environment at `../pca-audio/env`, and `kokoro-v1.0.onnx` and `voices-v1.0.bin` from
+  the kokoro-onnx project's "model-files-v1.0" release in `../pca-audio/model`.

@@ -38,6 +38,7 @@
 *.ico   binary
 *.pdf   binary
 *.xlsx  binary
+*.mp3   binary
 *.docx  binary
 *.pptx  binary
 *.woff  binary

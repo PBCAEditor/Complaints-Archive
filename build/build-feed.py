@@ -8,6 +8,9 @@ Reads each article in <repo_root>/posts/ and each Housing news roundup issue in
 <repo_root>/roundup/ (dated by its file name), takes its title, description and
 publication date, and writes <repo_root>/feed.xml sorted newest first.
 
+It also rewrites the article links on 404.html (between the 404-links markers):
+the most read articles, listed in POPULAR, then the newest ones.
+
 Note on dates: Atom requires a full timestamp, so articles whose byline
 gives only a month are dated the 1st of that month in the feed. The article
 page itself still shows only the month, so nothing more precise is claimed
@@ -61,6 +64,15 @@ POST_UPDATED = {
 }
 
 
+# Shown on the "Page not found" page. POPULAR is chosen by hand, from the
+# visitor statistics; the newest articles are picked automatically.
+POPULAR = [
+    "peabody-convicted.html",
+    "what-does-peabody-have-to-hide.html",
+]
+LATEST = 5
+
+
 def full_ts(iso):
     return (iso if len(iso) == 10 else iso + "-01") + "T00:00:00Z"
 
@@ -69,6 +81,32 @@ def author_of(page_html):
     """The author named in the page's JSON-LD (a person, or the Archive itself)."""
     m = re.search(r'"author":\s*\{[^}]*?"name":\s*"([^"]+)"', page_html)
     return html.escape(html.unescape(m.group(1)), quote=False) if m else AUTHOR
+
+
+def update_404(root: Path, entries):
+    """Put links to the popular and newest articles on the "Page not found" page."""
+    posts = {e["url"].rsplit("/", 1)[1]: e for e in entries if "/posts/" in e["url"]}
+
+    def listed(heading, names):
+        # addresses start with "/" because this page appears at any depth
+        items = [f'        <li><a href="/posts/{n}">{posts[n]["title"]}</a></li>' for n in names]
+        return [f"      <h3>{heading}</h3>", "      <ul>", *items, "      </ul>"]
+
+    newest = [e["url"].rsplit("/", 1)[1] for e in entries if "/posts/" in e["url"]]
+    lines = (listed("Most read", POPULAR)
+             + listed("Latest articles", [n for n in newest if n not in POPULAR][:LATEST]))
+
+    path = root / "404.html"
+    with open(path, encoding="utf-8", newline="") as fh:
+        page = fh.read()
+    nl = "\r\n" if "\r\n" in page else "\n"
+    block = nl.join(["<!-- 404-links:start (written by build/build-feed.py) -->", *lines,
+                     "      <!-- 404-links:end -->"])
+    page, n = re.subn(r"<!-- 404-links:start.*?<!-- 404-links:end -->", lambda m: block, page, flags=re.S)
+    assert n == 1, "404.html has lost its 404-links markers"
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        fh.write(page)
+    print("updated the article links on 404.html")
 
 
 def build(root: Path):
@@ -118,6 +156,7 @@ def build(root: Path):
         )
 
     entries.sort(key=lambda e: e["sort"], reverse=True)
+    update_404(root, entries)
     updated = max((e["updated"] for e in entries), default="1970-01-01T00:00:00Z")
 
     out = [

@@ -123,7 +123,7 @@ They need Python 3 and the packages in `requirements.txt`:
 | Script | What it does | When to run |
 |---|---|---|
 | `build-search-index.py` | Rebuilds `search-index.json` from `/posts/` | Any article added or edited |
-| `build-feed.py` | Rebuilds `feed.xml`, newest first | Any article added, or a date changed |
+| `build-feed.py` | Rebuilds `feed.xml`, newest first, and the article links on `404.html` (the popular ones are `POPULAR` in the script) | Any article added, or a date changed |
 | `build-guide-page.py` | Builds `/resources/requesting/index.html`, `guide.html` and `s21-guide.txt` from the guide sources | Guide text or version changed |
 | `build-prosecution-pages.py` | Builds the four section 25 guide pages and the `/resources/` hub | Prosecution text, or the hub copy, changed |
 | `split-prosecution-docs.py` | Cuts the editor's Word masters into the `.docx` downloads (section 6) | A master Word file changed |

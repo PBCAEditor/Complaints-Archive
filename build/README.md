@@ -658,7 +658,7 @@ software and model are not in the repository: they live beside it, in `../pca-au
 - **To add one**, add `### Name`, then `` `#anchor` `` on the next line, then the text.
   An anchor is part of a published link: once live, do not change it.
 - **To mark a phrase in an article**, add a line under "Links": `words > anchor`. The first
-  use gets the mark, once per entry in any paragraph. The script reports anything it cannot find.
+  use after the standfirst gets the mark, once per entry in any paragraph. The script reports anything it cannot find.
 - **A new article** needs its own `### slug` block under "Links".
 - The menu link is added by `add-contents-box.py`. The recordings (section 13) and the
   search index ignore the marks.

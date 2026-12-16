@@ -9,6 +9,8 @@ Reads build/glossary.md (entries and link rules) and writes:
   - pages/glossary.html, using pages/about.html for the header, menu and footer;
   - a small "?" link after the first use of each listed phrase in each article.
 
+The standfirst never gets a mark: it kills the flow of the opening.
+
 Idempotent: old question marks are removed and put back from the current rules,
 so edit build/glossary.md and run it again. A rule that matches nothing is
 reported, not guessed at.
@@ -183,13 +185,13 @@ def blocks_of(source):
             continue
         tags = [t for t, _ in stack]
         classes = {c for _, cls in stack for c in cls}
-        if NEVER & set(tags) or {"byline", "contents", "listen", "updated"} & classes:
+        if NEVER & set(tags) or {"byline", "contents", "listen", "standfirst", "updated"} & classes:
             continue
         if not BLOCKS & set(tags):
             continue
         if current is None:
             kind = next(t for t in reversed(tags) if t in BLOCKS)
-            rank = 3 if "chart-data" in classes else 1 if kind in ("td", "th", "caption") else 0
+            rank = 3 if "chart-data" in classes else 1 if kind in ("td", "th", "caption", "figcaption") else 0
             current = {"kind": kind, "rank": rank, "text": "", "chars": [], "used": set()}
             blocks.append(current)
         link = "open-link" if "a" in tags else None
@@ -216,7 +218,7 @@ def find(blocks, words, heading, taken=()):
     pattern = re.compile((r"(?<![\w])" if phrase[0].isalnum() else "") + re.escape(phrase)
                          + (r"(?=(?:s|'s)?(?![\w]))" if phrase[-1].isalnum() else ""))
     pool = [b for b in blocks if (b["kind"] == "h2") == heading]
-    for b in sorted(pool, key=lambda b: b["rank"]):      # running text before tables
+    for b in sorted(pool, key=lambda b: b["rank"]):      # running text before tables and captions
         for m in pattern.finditer(b["text"]):
             end = m.start() + mark_end
             tail = re.match(r"(?:'s|s)(?![\w])", b["text"][end:])

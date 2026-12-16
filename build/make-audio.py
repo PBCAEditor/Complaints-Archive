@@ -65,6 +65,7 @@ class Article(HTMLParser):
         self.current = None       # [kind, parts, id]
         self.jump_at = None       # where an in-page link starts, if it opens a paragraph
         self.jump_text = None
+        self.gloss = False        # inside a glossary "?" link
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -83,6 +84,9 @@ class Article(HTMLParser):
                 blocks[-1] = (blocks[-1][0], blocks[-1][1] + " The table is on the page.")
             self.skip += 1
             return
+        if tag == "a" and "gloss" in cls:          # the glossary's "?" marks
+            self.gloss = True
+            return
         if tag == "a" and self.current and (a.get("href") or "").startswith("#"):
             if not "".join(self.current[1]).strip():
                 self.jump_at = len(self.current[1])
@@ -95,6 +99,9 @@ class Article(HTMLParser):
         self.current = [kind, [], a.get("id")]
 
     def handle_endtag(self, tag):
+        if tag == "a" and self.gloss:
+            self.gloss = False
+            return
         if tag == "a" and self.current and self.jump_at is not None:
             self.jump_text = "".join(self.current[1][self.jump_at:]).strip()
             self.jump_at = None
@@ -118,7 +125,7 @@ class Article(HTMLParser):
         self.sections[-1]["blocks"].append((kind, text))
 
     def handle_data(self, data):
-        if self.current and not self.skip and not self.done:
+        if self.current and not self.skip and not self.done and not self.gloss:
             self.current[1].append(data)
 
 

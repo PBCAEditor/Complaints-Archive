@@ -268,6 +268,24 @@ def build(root: Path):
         n += 1
     print(f"Roundup link added to {n} navigation bars")
 
+    # "Say that again?" (the glossary), straight after "Roundup"
+    roundup_re = re.compile(r'^([ \t]*)<a href="([^"]*)roundup/"(?: aria-current="page")?>Roundup</a>[ \t]*(\r?\n)', re.M)
+    n = 0
+    for path in files:
+        with open(path, encoding="utf-8", newline="") as fh:
+            s = fh.read()
+        if '>Say that again?</a>' in s:
+            continue
+        m = roundup_re.search(s)
+        if not m:
+            continue
+        link = f'{m.group(1)}<a href="{m.group(2)}pages/glossary.html">Say that again?</a>{m.group(3)}'
+        s = s[:m.end()] + link + s[m.end():]
+        with open(path, "w", encoding="utf-8", newline="") as fh:
+            fh.write(s)
+        n += 1
+    print(f"glossary link added to {n} navigation bars")
+
 
 if __name__ == "__main__":
     build(Path(sys.argv[1] if len(sys.argv) > 1 else "."))

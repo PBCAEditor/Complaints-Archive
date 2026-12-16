@@ -95,6 +95,7 @@ HEAD = """<!DOCTYPE html>
   <div class="wrap">
     <a href="/">Home</a>
     <a href="/roundup/">Roundup</a>
+    <a href="/pages/glossary.html">Say that again?</a>
     <a href="/resources/"{res_current}>Support &amp; resources</a>
     <a href="/pages/about.html">About</a>
     <a href="/pages/editorial-policy.html">Editorial policy</a>

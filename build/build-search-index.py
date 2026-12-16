@@ -82,7 +82,7 @@ def build(root: Path):
         date = byline.split("\u00b7", 1)[1].strip() if "\u00b7" in byline else byline
 
         # the play buttons of the listening box are not article text
-        for box in article.select("nav.listen"):
+        for box in article.select("nav.listen, a.gloss"):
             box.decompose()
 
         full = text_of(article)

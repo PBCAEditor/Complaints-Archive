@@ -646,3 +646,20 @@ software and model are not in the repository: they live beside it, in `../pca-au
 - To set up on a new PC: Python 3.13, `pip install kokoro-onnx lameenc` in a virtual
   environment at `../pca-audio/env`, and `kokoro-v1.0.onnx` and `voices-v1.0.bin` from
   the kokoro-onnx project's "model-files-v1.0" release in `../pca-audio/model`.
+
+## 14. "Say that again?" (the glossary)
+
+`pages/glossary.html` and the small "?" marks in articles are both generated from
+`build/glossary.md`. Do not edit the page or the marks by hand.
+
+    python build/build-glossary.py .
+
+- **To change a definition**, edit it under "Entries" and run the script.
+- **To add one**, add `### Name`, then `` `#anchor` `` on the next line, then the text.
+  An anchor is part of a published link: once live, do not change it.
+- **To mark a phrase in an article**, add a line under "Links": `words > anchor`. The first
+  use gets the mark, once per entry in any paragraph. The script reports anything it cannot find.
+- **A new article** needs its own `### slug` block under "Links".
+- The menu link is added by `add-contents-box.py`. The recordings (section 13) and the
+  search index ignore the marks.
+- Check facts before adding them, especially dates when a law takes effect.

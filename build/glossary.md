@@ -1,6 +1,6 @@
 # Say that again? Plain English guide to housing terms
 
-Source for pages/glossary.html and for the question marks in articles.
+Source for pages/glossary.html and for the underlined terms in articles.
 Run `python build/build-glossary.py .` after changing anything here (build/README.md section 14).
 Definitions are written for a reading age of about 9 to 11.
 
@@ -24,6 +24,10 @@ A type of social housing where the rent can be set at up to 80% of the local mar
 `#agree-disagree`
 Survey questions that give a statement and ask how much you agree with it. People tend to agree with whatever statement they are given, so these questions can push answers in one direction. Researchers call this "acquiescence bias".
 
+### Amendment (to a Bill)
+`#amendment`
+A proposed change to the wording of a Bill. MPs, peers and ministers “table” amendments, which means formally putting them forward. Most are debated at committee stage. Government amendments usually pass, while those from backbenchers and the opposition rarely do.
+
 ### Anti-social behaviour (ASB)
 `#anti-social-behaviour`
 Behaviour that causes harassment, alarm or distress to other people, such as noise, threats, vandalism or drug dealing. Landlords have a duty to deal with reports of it from their residents.
@@ -31,6 +35,10 @@ Behaviour that causes harassment, alarm or distress to other people, such as noi
 ### Apportionment
 `#apportionment`
 How a building's total service charge costs are split between the homes in it, for example by floor area or equally per flat. Your lease or tenancy usually says how it is done.
+
+### Asset management plan
+`#asset-management-plan`
+A long-term plan for a building that sets out which parts will need repairing or replacing, roughly when, and at what likely cost. A reserve fund should be built around one. Without a plan, residents cannot tell whether the fund is big enough. See Sinking fund (reserve fund).
 
 ### Association (not the same as cause)
 `#association`
@@ -84,9 +92,17 @@ The date a law, or part of it, actually takes effect. Many Acts let ministers ch
 `#commonhold`
 A way of owning a flat outright, with no end date and no landlord. Each flat owner is a member of a commonhold association, which owns and runs the shared parts of the building. Commonhold has been possible since 2004 but is rarely used. The government plans to make it the normal way to own new flats.
 
+### Commonhold and Leasehold Reform Bill
+`#commonhold-bill`
+A Government Bill, debated at second reading in December 2026. It would ban most new leasehold flats, with exceptions including shared ownership, and cap ground rent at £250 a year until it is effectively abolished after 40 years. It would also lower the support needed to convert an existing building to commonhold from every leaseholder to half. It does not cap service charges. Regulation of managing agents has been promised in separate legislation.
+
 ### Commonhold association
 `#commonhold-association`
 The company that owns and manages the shared parts of a commonhold building. Every flat owner is a member and gets a vote, for example on the yearly budget.
+
+### Commonhold conversion
+`#commonhold-conversion`
+Turning an existing leasehold building into commonhold. At present this needs the agreement of the freeholder and every long leaseholder, which is one reason almost no buildings have done it. The Commonhold and Leasehold Reform Bill would lower the leaseholder threshold to half. MPs warned that conversion would still mean buying the freehold first, which many buildings cannot afford. See Collective enfranchisement.
 
 ### Communal areas and facilities
 `#communal-areas`
@@ -139,6 +155,10 @@ When a landlord has not carried out repairs it is responsible for. A "disrepair 
 ### Distressed sale
 `#distressed-sale`
 A sale where the owner has to sell, for example because they cannot keep up payments, often for less than they would otherwise get.
+
+### Division (vote)
+`#division`
+A formal vote in Parliament. In the Commons, MPs walk through the “Aye” or “No” lobby to be counted. To “divide the House” means to force a vote. If nobody does, a Bill can pass a stage without one.
 
 ### DWP (Department for Work and Pensions)
 `#dwp`
@@ -200,6 +220,10 @@ The body that runs London-wide government, led by the Mayor of London. It funds 
 `#ground-rent`
 A yearly payment a leaseholder makes to the freeholder, simply for holding the lease. It pays for no service. New leases since 2022 mostly have no ground rent. The Commonhold and Leasehold Reform Bill would cap existing ground rents at £250 a year, falling to a peppercorn after 40 years.
 
+### Hansard
+`#hansard`
+The official record of what is said in both Houses of Parliament, published online shortly after each sitting. It is lightly edited for clarity but is treated as the authoritative account. PCA articles link to it so readers can check exactly what MPs and ministers said.
+
 ### Homes England
 `#homes-england`
 The government agency that funds affordable housing in England outside London.
@@ -219,6 +243,10 @@ A free, independent service that looks into complaints residents make about soci
 ### Impact assessment
 `#impact-assessment`
 A government document estimating the costs and benefits of a new law or policy, and who gains and loses.
+
+### In this Parliament
+`#this-parliament`
+The period between one general election and the next. When ministers promise to act “in this Parliament”, they mean before the next general election, which must be held by August 2029 at the latest.
 
 ### Income cap (shared ownership)
 `#income-cap`
@@ -315,6 +343,10 @@ A building or estate with a mix of renters, shared owners and leaseholders.
 ### MTVH
 `#mtvh`
 Metropolitan Thames Valley Housing, one of the G15 housing associations.
+
+### Mixed-use building
+`#mixed-use`
+A building that contains homes and non-residential space such as shops, offices or restaurants. Rules on enfranchisement, right to manage and commonhold conversion often limit how much non-residential space a building can have. That can shut mixed-use buildings out.
 
 ### National Audit Office (NAO)
 `#nao`
@@ -438,6 +470,10 @@ A check a landlord carries out when a case is reported, to judge how serious it 
 `#sampling-frame`
 The full list of people who could be picked for a survey. If someone is not on the list, they can never be asked.
 
+### Second reading
+`#second-reading`
+The first full debate on a Bill in each House of Parliament. Members debate its main principles rather than its detailed wording. If it passes, the Bill goes to a committee for line-by-line scrutiny. See Bill, Act and Royal Assent and Parliamentary committees and statements.
+
 ### Section 20 consultation
 `#section-20`
 Before major works or long-term contracts that will cost any leaseholder above set limits (£250 for works), a landlord must consult leaseholders under section 20 of the Landlord and Tenant Act 1985. Leaseholders get at least 30 days to comment on the plans, and again on the estimates. A tribunal can excuse a landlord from some or all of this, for example when work is urgent.
@@ -518,9 +554,17 @@ A standard yearly breakdown of service charge spending that private landlords wi
 `#statutory`
 Set out in law. A statutory duty is one the law requires; a statutory review is one an Act says must happen.
 
+### Statutory instrument (SI)
+`#statutory-instrument`
+The legal form most regulations take. A minister makes an SI using powers in an Act. Parliament can usually approve or reject one but cannot amend it. See Regulations.
+
 ### Summons
 `#summons`
 An official court document ordering someone to appear in court to answer a charge.
+
+### Superior landlord and direct landlord
+`#direct-landlord`
+Many buildings have a chain of leases. The freeholder grants a long lease of the building, or part of it, to an intermediate landlord, often a housing association. That landlord then grants leases to individual residents. The landlord named in a resident’s lease is their direct (or immediate) landlord, and any landlord above it is a superior landlord. Shared owners’ leases are usually with the housing association, which may not own the freehold.
 
 ### Survey method
 `#survey-method`
@@ -556,9 +600,39 @@ A financial year, which runs from 1 April to 31 March. 2023/24 means April 2023 
 
 ## Links
 
-One line per question mark: `words in the article > anchor`. The first place the words appear gets
-the mark. To pick a particular place, give more of the sentence and put [square brackets] round the
-word that should get it. Add `> heading` to put a mark on a section heading.
+One line per underlined term: `words in the article > anchor`. The first place the words appear gets
+the underline. To pick a particular place, give more of the sentence and put [square brackets] round the
+words to underline. Add `> heading` to put a mark on a section heading.
+
+### leasehold-bill-second-reading
+
+```
+Commonhold and Leasehold Reform Bill > commonhold-bill
+[convert an existing building] to commonhold > commonhold-conversion
+leaseholders > leaseholder
+[divide the House] > division
+service charge > service-charge
+statutory instruments > statutory-instrument
+reserve funds > sinking-fund
+asset management plans > asset-management-plan
+commonhold > commonhold
+pre-legislative scrutiny > committees
+major works > major-works
+consulting leaseholders > section-20
+take away an [agent]'s licence > managing-agent
+this Parliament > this-parliament
+social housing > social-housing
+social landlords > social-housing
+mixed-use buildings > mixed-use
+buying the freehold > collective-enfranchisement
+shared owners > shared-ownership
+2024 Act > 2024-act
+extending their lease > lease-extension
+direct landlord > direct-landlord
+Public Bill Committee > committees
+[amendments] ministers table > amendment
+PCA > pca
+```
 
 ### g15-three-years-of-promises
 
@@ -656,7 +730,7 @@ observational > association
 ```
 leaseholder > leaseholder
 contractor > contractor
-consulting leaseholders under section 20 > section-20
+consulting leaseholders under [section 20] > section-20
 Landlord and Tenant Act 1985 > landlord-and-tenant-act
 charity > charity
 tenant satisfaction measures > tsm
@@ -664,7 +738,7 @@ shared owners > shared-ownership
 sector medians > median
 Regulator of Social Housing > regulator
 perception measures > perception-measures
-service charge information the law entitles me to > section-21
+[service charge information] the law entitles me to > section-21
 Housing Ombudsman > housing-ombudsman
 summons > summons
 Thames Magistrates' Court > magistrates-court
@@ -673,7 +747,7 @@ mixed-tenure development > mixed-tenure
 certified response > certified-summary
 private prosecutor > private-prosecution
 formal complaint > stage-1-complaint
-first-stage complaints within the Ombudsman's timescales > complaint-handling-code
+[first-stage complaints] within the Ombudsman's timescales > complaint-handling-code
 ```
 
 ### designed-to-cost

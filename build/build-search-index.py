@@ -23,6 +23,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 ORDER = [
+    "leasehold-bill-second-reading.html",
     "g15-three-years-of-promises.html",
     "tenant-satisfaction-surveys.html",
     "peabody-lift-leverage.html",
@@ -81,9 +82,12 @@ def build(root: Path):
         # "By David Wood - Published 16 August 2026" -> "Published 16 August 2026"
         date = byline.split("\u00b7", 1)[1].strip() if "\u00b7" in byline else byline
 
-        # the play buttons of the listening box are not article text
-        for box in article.select("nav.listen, a.gloss"):
+        # the listening box and the glossary note are not article text; marked terms are
+        for box in article.select("nav.listen, p.gloss-note"):
             box.decompose()
+        for term in article.select("a.gloss"):
+            term.unwrap()
+        article.smooth()
 
         full = text_of(article)
 

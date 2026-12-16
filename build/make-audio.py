@@ -12,7 +12,8 @@ Usage (from the repo root; the voice software lives in ..\\pca-audio):
 
 The voice is Kokoro, which runs on this PC: nothing is sent anywhere. Sections
 are the article's h2 headings, plus an introduction (headline and standfirst).
-Tables, charts, footnotes under tables and the methodology appendix are not read.
+Tables, charts, footnotes under tables, sources and the methodology appendix are not read.
+A <div class="takeaways"> anywhere in the article is moved into the box, under the sections.
 Run this again after editing the article: only changed sections are recorded.
 Fix a mispronounced word by adding it to SAY below.
 
@@ -53,6 +54,8 @@ ANSWER_LEAD = "Notting Hill Genesis replied."
 INTRO_NOTE = "This is a computer generated reading from the Peabody Complaints Archive."
 
 SKIP_TAGS = {"table", "figure", "details", "nav", "script", "style", "svg"}
+# "Key takeaways", written in the article and moved into the box. Not read aloud.
+TAKEAWAYS = re.compile(r' *<div class="takeaways">.*?</div>\n', re.S)
 READ_TAGS = {"h1", "h2", "h3", "h4", "p", "li"}
 
 
@@ -68,7 +71,6 @@ class Article(HTMLParser):
         self.current = None       # [kind, parts, id]
         self.jump_at = None       # where an in-page link starts, if it opens a paragraph
         self.jump_text = None
-        self.gloss = False        # inside a glossary "?" link
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -78,7 +80,7 @@ class Article(HTMLParser):
             return
         if not self.inside or self.done:
             return
-        if tag == "section" and "appendix" in cls:
+        if tag == "section" and {"appendix", "notes", "further"} & set(cls):
             self.done = True
             return
         if tag in SKIP_TAGS:
@@ -87,24 +89,18 @@ class Article(HTMLParser):
                 blocks[-1] = (blocks[-1][0], blocks[-1][1] + " The table is on the page.")
             self.skip += 1
             return
-        if tag == "a" and "gloss" in cls:          # the glossary's "?" marks
-            self.gloss = True
-            return
         if tag == "a" and self.current and (a.get("href") or "").startswith("#"):
             if not "".join(self.current[1]).strip():
                 self.jump_at = len(self.current[1])
             return
         if self.skip or tag not in READ_TAGS:
             return
-        if {"table-note", "byline", "updated"} & set(cls):
+        if {"table-note", "byline", "updated", "gloss-note"} & set(cls):
             return
         kind = next((c for c in ("q", "note", "pca-note") if c in cls), tag)
         self.current = [kind, [], a.get("id")]
 
     def handle_endtag(self, tag):
-        if tag == "a" and self.gloss:
-            self.gloss = False
-            return
         if tag == "a" and self.current and self.jump_at is not None:
             self.jump_text = "".join(self.current[1][self.jump_at:]).strip()
             self.jump_at = None
@@ -128,7 +124,7 @@ class Article(HTMLParser):
         self.sections[-1]["blocks"].append((kind, text))
 
     def handle_data(self, data):
-        if self.current and not self.skip and not self.done and not self.gloss:
+        if self.current and not self.skip and not self.done:
             self.current[1].append(data)
 
 
@@ -213,6 +209,9 @@ CSS = """    /* listen:css */
     nav.listen audio { display: block; width: 100%; margin: 10px 0 0; }
     nav.listen .now { margin: 6px 0 0; font-size: 14px; color: var(--muted); min-height: 1.4em; }
     nav.listen ol { margin: 4px 0 0; padding-left: 26px; }
+    nav.listen .takeaways { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); }
+    nav.listen .takeaways-head { margin: 0 0 6px; font-weight: 700; }
+    nav.listen .takeaways ul { margin: 0; padding-left: 20px; }
     article.post nav.listen li { margin: 0 0 6px; }
     nav.listen li a.sec { text-decoration: none; margin-right: 8px; }
     nav.listen li a.sec:hover { text-decoration: underline; }
@@ -329,6 +328,11 @@ def write_page(path, box):
     nl = "\r\n" if "\r\n" in s else "\n"
     s = s.replace("\r\n", "\n")
 
+    found = TAKEAWAYS.search(s)
+    if found:                     # keep them inside the box, below the sections
+        s = TAKEAWAYS.sub("", s, count=1)
+        box = box.replace("      </nav>\n", found[0] + "      </nav>\n")
+
     marked = re.compile(r" *<!-- listen:start.*?<!-- listen:end -->\n", re.S)
     contents = re.compile(r' *<details class="contents">.*?</details>\n', re.S)
     for pattern in (marked, contents):
@@ -369,7 +373,7 @@ def main():
     slug = page.stem
 
     parser = Article()
-    parser.feed(page.read_text(encoding="utf-8"))
+    parser.feed(TAKEAWAYS.sub("", page.read_text(encoding="utf-8").replace("\r\n", "\n")))
     sections = parser.sections
     narration(sections)
 

@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
 """
-Build "Say that again?", the plain English glossary, and put a question mark next
-to defined terms in articles.
+Build "Say that again?", the plain English glossary, and give defined terms in
+articles a dotted underline that links to it.
 
 Usage:  python build/build-glossary.py [repo_root]
 
 Reads build/glossary.md (entries and link rules) and writes:
   - pages/glossary.html, using pages/about.html for the header, menu and footer;
-  - a small "?" link after the first use of each listed phrase in each article.
+  - a link on the first use of each listed phrase in each article, and one line above
+    the text saying what the dotted underline means.
 
 The standfirst never gets a mark: it kills the flow of the opening.
 
-Idempotent: old question marks are removed and put back from the current rules,
+Idempotent: old marks are removed and put back from the current rules,
 so edit build/glossary.md and run it again. A rule that matches nothing is
 reported, not guessed at.
 
@@ -28,18 +29,31 @@ DESCRIPTION = ("Housing words and abbreviations from our articles, explained in 
                "service charges, leasehold, complaints, shared ownership and more.")
 URL = "https://peabodytrust.co.uk/pages/glossary.html"
 
-GLOSS = re.compile(r'<a class="gloss" href="[^"]*"[^>]*>\?</a>')
+# A marked term, or (first run after the change) one of the old "?" links.
+GLOSS = re.compile(r'<a class="gloss" href="[^"]*"[^>]*>(.*?)</a>', re.S)
+NOTE = re.compile(r'\n+[ \t]*<p class="gloss-note">.*?</p>', re.S)
+NOTE_HTML = ('<p class="gloss-note">Words with a dotted underline are explained in '
+             '<a href="../pages/glossary.html">Say that again?</a></p>')
+IN_ORDER_OF_PREFERENCE = (
+    r'\n([ \t]*)<!-- listen:end -->',
+    r'\n([ \t]*)<details class="contents">.*?</details>',
+    r'\n([ \t]*)<(?:p|div) class="standfirst[^"]*">.*?</(?:p|div)>',
+    r'\n([ \t]*)<(?:p|div) class="byline[^"]*">.*?</(?:p|div)>',
+)
 
 ARTICLE_CSS = """    /* gloss:css */
     article.post a.gloss {
-      position: relative; top: -0.45em; display: inline; margin-left: 2px;
-      font: 700 11px/1 system-ui, -apple-system, Arial, sans-serif; font-style: normal;
-      padding: 1px 4.5px 2px; border-radius: 999px; letter-spacing: 0;
-      background: var(--accent); color: #fff; text-decoration: none; text-transform: none;
+      color: inherit; text-decoration-line: underline; text-decoration-style: dotted;
+      text-decoration-color: #767676; text-decoration-thickness: 2px; text-underline-offset: 4px;
     }
-    article.post a.gloss::before { content: ""; position: absolute; inset: -6px -4px; }
-    article.post a.gloss:hover { background: var(--ink); }
-    @media print { article.post a.gloss { display: none; } }
+    article.post a.gloss:hover { color: var(--accent); text-decoration-color: var(--accent); }
+    article.post p.gloss-note {
+      font: 14px/1.5 system-ui, -apple-system, Arial, sans-serif; color: var(--muted); margin: 0 0 22px;
+    }
+    @media print {
+      article.post a.gloss { text-decoration: none; }
+      article.post p.gloss-note { display: none; }
+    }
     /* gloss:css-end */
 """
 
@@ -90,12 +104,20 @@ def inline(text):
 
 
 def cross_references(paragraph, anchor):
-    """Turn "(see Commencement)" into a link."""
-    targets = {"see Commencement": "commencement", "see Section 20 consultation": "section-20"}
+    """Turn "see Commencement" and the like into links."""
+    targets = {
+        "see Commencement": "commencement",
+        "see Section 20 consultation": "section-20",
+        "See Sinking fund (reserve fund)": "sinking-fund",
+        "See Collective enfranchisement": "collective-enfranchisement",
+        "See Regulations": "regulations",
+        "See Bill, Act and Royal Assent": "bill",
+        "and Parliamentary committees and statements": "committees",
+    }
     for words, target in targets.items():
         if target != anchor:
-            label = words[4:]
-            paragraph = paragraph.replace(words, f'see <a href="#{target}">{label}</a>')
+            lead, label = words.split(" ", 1)
+            paragraph = paragraph.replace(words, f'{lead} <a href="#{target}">{label}</a>')
     return paragraph
 
 
@@ -111,7 +133,7 @@ def build_page(root, updated, entries):
     out = [f'    <main id="content">',
            f'      <h2>{html.escape(TITLE, quote=False)}</h2>',
            f'      <p class="meta">Last updated: {updated}</p>', '',
-           '      <p>Words and abbreviations from our articles, explained in plain English. If a question mark '
+           '      <p>Words and abbreviations from our articles, explained in plain English. If an underlined word '
            'in an article brought you here, use your browser&rsquo;s Back button to return to your place.</p>', '',
            f'      <p class="letters">{letters}</p>', '']
     for anchor, name, paras in entries:
@@ -137,7 +159,7 @@ def build_page(root, updated, entries):
     path.write_text(page, encoding="utf-8", newline="\n")
 
 
-# ---------------------------------------------------------- question marks ----
+# ------------------------------------------------------------------ marks ----
 
 TOKEN = re.compile(r"(<!--.*?-->|<[^>]*>)", re.S)
 ENTITY = re.compile(r"&(#x?[0-9a-fA-F]+|\w+);|.", re.S)
@@ -174,10 +196,6 @@ def blocks_of(source):
                     if stack[i][0] == tag:
                         del stack[i:]
                         break
-                if tag == "a" and current:
-                    for char in current["chars"]:
-                        if char[2] == "open-link":
-                            char[2] = position          # the mark goes after the link
                 if tag in BLOCKS:
                     current = None
             continue
@@ -185,7 +203,7 @@ def blocks_of(source):
             continue
         tags = [t for t, _ in stack]
         classes = {c for _, cls in stack for c in cls}
-        if NEVER & set(tags) or {"byline", "contents", "listen", "standfirst", "updated"} & classes:
+        if NEVER & set(tags) or {"byline", "contents", "listen", "standfirst", "takeaways", "updated"} & classes:
             continue
         if not BLOCKS & set(tags):
             continue
@@ -206,62 +224,80 @@ def blocks_of(source):
     return blocks
 
 
-def find(blocks, words, heading, taken=()):
-    """(block, index of the last character) for the first use of the words.
+def find(source, blocks, words, heading, spans=()):
+    """(block, start, end) in the source for the first use of the words that can be underlined.
 
-    `taken` holds link positions that already have a mark: two marks after one
-    link would read "??", so a later use of the words is taken instead."""
+    A use inside a link cannot (links do not nest), nor one broken up by other tags or
+    overlapping a term already marked; the next use is taken instead."""
     target = re.search(r"\[(.+?)\]", words)
     before = words[:target.start()] if target else ""
     phrase = words.replace("[", "").replace("]", "")
-    mark_end = len(before) + len(target[1]) if target else len(phrase)
+    mark_start = len(before)
+    mark_end = mark_start + len(target[1]) if target else len(phrase)
     pattern = re.compile((r"(?<![\w])" if phrase[0].isalnum() else "") + re.escape(phrase)
                          + (r"(?=(?:s|'s)?(?![\w]))" if phrase[-1].isalnum() else ""))
     pool = [b for b in blocks if (b["kind"] == "h2") == heading]
     for b in sorted(pool, key=lambda b: b["rank"]):      # running text before tables and captions
         for m in pattern.finditer(b["text"]):
-            end = m.start() + mark_end
+            first, end = m.start() + mark_start, m.start() + mark_end
             tail = re.match(r"(?:'s|s)(?![\w])", b["text"][end:])
             last = end + (tail.end() if tail else 0) - 1
-            if b["chars"][last][2] not in taken:
-                return b, last
-    return None, None
+            start, stop = b["chars"][first][0], b["chars"][last][1]
+            if any(c[2] is not None for c in b["chars"][first:last + 1]):
+                continue
+            if "<" in source[start:stop] or any(start < e and s < stop for s, e in spans):
+                continue
+            return b, start, stop
+    return None, None, None
+
+
+def present(blocks, words, heading):
+    phrase = words.replace("[", "").replace("]", "")
+    return any(phrase in b["text"] for b in blocks if (b["kind"] == "h2") == heading)
 
 
 def mark_article(path, rules, names):
     with open(path, encoding="utf-8", newline="") as fh:
         source = fh.read()
     nl = "\r\n" if "\r\n" in source else "\n"
-    source = GLOSS.sub("", source.replace("\r\n", "\n"))
+    source = GLOSS.sub(lambda m: "" if m[1] == "?" else m[1], source.replace("\r\n", "\n"))
+    source = NOTE.sub("", source)
     source = re.sub(r" */\* gloss:css \*/.*?/\* gloss:css-end \*/\n", "", source, flags=re.S)
 
     blocks = blocks_of(source)
-    inserts, missing, stacked, skipped = {}, [], [], 0
+    marks, missing, unusable, skipped = [], [], [], 0
     for rule in rules:
         words, anchor = rule[0], rule[1]
         heading = len(rule) > 2 and rule[2] == "heading"
-        block, last = find(blocks, words, heading, taken={w for w in inserts if isinstance(w, int)})
+        block, start, stop = find(source, blocks, words, heading, [(s, e) for s, e, _ in marks])
         if not block:
-            (stacked if find(blocks, words, heading)[0] else missing).append(words)
+            (unusable if present(blocks, words, heading) else missing).append(words)
             continue
         if anchor in block["used"]:          # one mark per entry per paragraph
             skipped += 1
             continue
         block["used"].add(anchor)
-        _, end, link = block["chars"][last]
-        where = link if isinstance(link, int) else end
-        label = html.escape(f"What does this mean? {names[anchor]}")
-        mark = f'<a class="gloss" href="../pages/glossary.html#{anchor}" title="{label}" aria-label="{label}">?</a>'
-        if mark not in inserts.get(where, []):
-            inserts.setdefault(where, []).append(mark)
+        marks.append((start, stop, anchor))
 
-    for where in sorted(inserts, reverse=True):
-        source = source[:where] + "".join(inserts[where]) + source[where:]
+    for start, stop, anchor in sorted(marks, reverse=True):
+        label = html.escape(f"What does this mean? {names[anchor]}")
+        link = f'<a class="gloss" href="../pages/glossary.html#{anchor}" title="{label}">'
+        source = source[:start] + link + source[start:stop] + "</a>" + source[stop:]
+
+    if marks:                                # tell readers what the underline is for
+        for pattern in IN_ORDER_OF_PREFERENCE:       # just above the text, below any "In this article" box
+            after = re.search(pattern, source, re.S)
+            if after:
+                source = source[:after.end()] + "\n\n" + after[1] + NOTE_HTML + source[after.end():]
+                break
+        else:
+            raise SystemExit(f"{path.name}: nowhere to put the note about underlines")
+
     assert source.count("  </style>") == 1, path.name
     source = source.replace("  </style>", ARTICLE_CSS + "  </style>", 1)
     with open(path, "w", encoding="utf-8", newline="") as fh:
         fh.write(source.replace("\n", nl))
-    return sum(len(v) for v in inserts.values()), skipped, missing, stacked
+    return len(marks), skipped, missing, unusable
 
 
 def main():
@@ -271,13 +307,13 @@ def main():
     print(f"pages/glossary.html: {len(entries)} entries")
     names = {anchor: name.replace("**", "") for anchor, name, _ in entries}
     for slug, rules in links.items():
-        marks, skipped, missing, stacked = mark_article(root / "posts" / f"{slug}.html", rules, names)
+        marks, skipped, missing, unusable = mark_article(root / "posts" / f"{slug}.html", rules, names)
         note = f", {skipped} left out (same entry already marked in that paragraph)" if skipped else ""
-        print(f"  {slug:36s} {marks:3d} question marks{note}")
+        print(f"  {slug:36s} {marks:3d} terms underlined{note}")
         for words in missing:
             print(f"      NOT FOUND: {words}")
-        for words in stacked:
-            print(f"      left out, its only use is inside a link that already has a mark: {words}")
+        for words in unusable:
+            print(f"      left out, only used inside a link or an already marked term: {words}")
 
 
 if __name__ == "__main__":

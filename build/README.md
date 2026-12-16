@@ -649,8 +649,9 @@ software and model are not in the repository: they live beside it, in `../pca-au
 
 ## 14. "Say that again?" (the glossary)
 
-`pages/glossary.html` and the small "?" marks in articles are both generated from
-`build/glossary.md`. Do not edit the page or the marks by hand.
+`pages/glossary.html` and the dotted underlines in articles are both generated from
+`build/glossary.md`. Do not edit the page or the underlines by hand. (Until 16 December 2026 the
+marks were small "?" links; the editor found them obtrusive.)
 
     python build/build-glossary.py .
 
@@ -658,10 +659,11 @@ software and model are not in the repository: they live beside it, in `../pca-au
 - **To add one**, add `### Name`, then `` `#anchor` `` on the next line, then the text.
   An anchor is part of a published link: once live, do not change it.
 - **To mark a phrase in an article**, add a line under "Links": `words > anchor`. The first
-  use after the standfirst gets the mark, once per entry in any paragraph. The script reports anything it cannot find.
+  use after the standfirst is underlined, once per entry in any paragraph. A use inside another link
+  cannot be, so the next one is taken. The script reports anything it cannot find or place.
 - **A new article** needs its own `### slug` block under "Links".
 - The menu link is added by `add-contents-box.py`. The recordings (section 13) and the
-  search index ignore the marks.
+  search index read the underlined words as normal text.
 - Check facts before adding them, especially dates when a law takes effect.
 
 ## 15. Article format on trial (from December 2026)
@@ -670,9 +672,11 @@ The editor is trying out four rules, on **new articles only**. Do not apply them
 articles while this is a trial. (The audio and marks already on some of them stay.)
 
 1. **Listening:** a computer-read version, section by section (section 13).
-2. **Plain English:** "?" marks linking to "Say that again?", none in the standfirst (section 14).
+2. **Plain English:** dotted underlines linking to "Say that again?", none in the standfirst (section 14).
 3. **Length:** consider splitting an article of more than 2,000 words into two or more, each
    ending with a "Continue reading" link to the next. Published URLs never change (section 10),
    and a criticised party's response must stay easy to reach from the part that criticises it.
 4. **Key takeaways:** a very short list inside the "In this article" box, below the section
-   headings and their play buttons.
+   headings and their play buttons. Write it as `<div class="takeaways">` with a
+   `<p class="takeaways-head">` and a `<ul>` after the standfirst; `make-audio.py` moves it
+   into the box and does not read it aloud. No question marks.

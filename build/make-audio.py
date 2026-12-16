@@ -43,6 +43,9 @@ SAY = {
     "REIs": "R E Is",
     "REI": "R E I",
     "A2Dominion": "A two Dominion",
+    "RSH": "R S H",
+    "SMS": "S M S",
+    "SNG": "S N G",
 }
 
 # Said before a paragraph that answers a question put to a landlord.

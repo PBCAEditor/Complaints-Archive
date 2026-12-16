@@ -627,7 +627,7 @@ the live page's date in the source line.
 ## 13. Listening to articles
 
 An article can have a "Listen" box in place of "In this article": play buttons for each
-section and "Play all". So far only `g15-three-years-of-promises` has one.
+section and "Play all". So far `g15-three-years-of-promises` and `tenant-satisfaction-surveys` have one.
 
 The recordings are made on the editor's PC by `build/make-audio.py`, using the free
 Kokoro voice model (voice `bf_lily`). Nothing is sent to any outside service. The voice

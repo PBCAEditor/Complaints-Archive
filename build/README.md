@@ -636,6 +636,10 @@ software and model are not in the repository: they live beside it, in `../pca-au
     ..\pca-audio\env\Scripts\python.exe build\make-audio.py posts\SLUG.html --voice bf_lily
 
 - One MP3 per section, in `audio/SLUG/`, with `manifest.json` recording what was said.
+- **Short pieces** (a few minutes): add `--play-all-only` for a single recording and just a
+  "Play all" button, with no section list (the editor's choice for
+  `leasehold-bill-second-reading`, about 4 minutes). Later runs keep that; `--sections`
+  switches back.
 - Run it again after any edit to the article. Only changed sections are recorded again.
 - `--text` prints what will be read without recording. Check it first: tables, charts and
   the methodology appendix are skipped, and odd words can be fixed in `SAY` in the script.
@@ -677,6 +681,6 @@ articles while this is a trial. (The audio and marks already on some of them sta
    ending with a "Continue reading" link to the next. Published URLs never change (section 10),
    and a criticised party's response must stay easy to reach from the part that criticises it.
 4. **Key takeaways:** a very short list inside the "In this article" box, below the section
-   headings and their play buttons. Write it as `<div class="takeaways">` with a
+   headings and their play buttons (or below "Play all" on a short piece). Write it as `<div class="takeaways">` with a
    `<p class="takeaways-head">` and a `<ul>` after the standfirst; `make-audio.py` moves it
    into the box and does not read it aloud. No question marks.

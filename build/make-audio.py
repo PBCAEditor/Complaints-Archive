@@ -9,6 +9,8 @@ Usage (from the repo root; the voice software lives in ..\\pca-audio):
   --text            print what will be read, and change nothing
   --sample          record only the opening, into ..\\pca-audio\\out, and change nothing
   --force           record every section again, even if its words have not changed
+  --play-all-only   for short pieces: one recording and a "Play all" button, no section list.
+                    Remembered for later runs; --sections goes back to the section list.
 
 The voice is Kokoro, which runs on this PC: nothing is sent anywhere. Sections
 are the article's h2 headings, plus an introduction (headline and standfirst).
@@ -52,6 +54,7 @@ SAY = {
 # Said before a paragraph that answers a question put to a landlord.
 ANSWER_LEAD = "Notting Hill Genesis replied."
 INTRO_NOTE = "This is a computer generated reading from the Peabody Complaints Archive."
+WHOLE = "whole-article"      # file name of the single recording (--play-all-only)
 
 SKIP_TAGS = {"table", "figure", "details", "nav", "script", "style", "svg"}
 # "Key takeaways", written in the article and moved into the box. Not read aloud.
@@ -295,19 +298,51 @@ SCRIPT = """  <script id="listen-script">
   </script>
 """
 
+# For a short piece: one recording, one button. The player is visible without scripts.
+SCRIPT_WHOLE = """  <script id="listen-script">
+    /* Play button. Our own code: no outside requests, no cookies, no storage. */
+    (function () {
+      var box = document.querySelector('nav.listen');
+      if (!box) return;
+      var audio = box.querySelector('audio');
+      var all = box.querySelector('.play-all');
+
+      function paint() {
+        all.textContent = !audio.paused && !audio.ended ? '\\u275A\\u275A Pause' : '\\u25B6\\uFE0E Play all';
+      }
+
+      all.addEventListener('click', function () {
+        audio.hidden = false;
+        if (audio.paused) audio.play(); else audio.pause();
+      });
+      audio.addEventListener('play', paint);
+      audio.addEventListener('pause', paint);
+      audio.addEventListener('ended', paint);
+
+      audio.hidden = true;
+      all.hidden = false;
+      paint();
+    })();
+  </script>
+"""
+
 
 def clock(seconds):
     return f"{int(seconds) // 60}:{int(seconds) % 60:02d}"
 
 
-def build_box(sections, slug):
-    total = round(sum(s["seconds"] for s in sections) / 60)
+def build_box(sections, slug, whole=None):
+    total = round((whole or sum(s["seconds"] for s in sections)) / 60)
     lines = ['      <!-- listen:start (written by build/make-audio.py) -->',
              '      <nav class="listen" aria-labelledby="listen-heading">',
              '        <p class="listen-head" id="listen-heading">In this article</p>',
              f'        <p class="listen-about">Listen to it: about {total} minutes, read by a computer-generated voice.</p>',
-             '        <button type="button" class="play-all" hidden>&#9654;&#65038; Play all</button>',
-             '        <audio controls preload="none" hidden></audio>',
+             '        <button type="button" class="play-all" hidden>&#9654;&#65038; Play all</button>']
+    if whole:
+        lines += [f'        <audio controls preload="none" src="../audio/{slug}/{WHOLE}.mp3"></audio>',
+                  '      </nav>', '      <!-- listen:end -->']
+        return "\n".join(lines) + "\n"
+    lines += ['        <audio controls preload="none" hidden></audio>',
              '        <p class="now" aria-live="polite"></p>',
              '        <ol>']
     for n, s in enumerate(sections, 1):
@@ -322,7 +357,7 @@ def build_box(sections, slug):
     return "\n".join(lines) + "\n"
 
 
-def write_page(path, box):
+def write_page(path, box, player=SCRIPT):
     with open(path, encoding="utf-8", newline="") as fh:
         s = fh.read()
     nl = "\r\n" if "\r\n" in s else "\n"
@@ -352,9 +387,9 @@ def write_page(path, box):
         s = s.replace("  </style>", CSS + "  </style>", 1)
     script = re.compile(r' *<script id="listen-script">.*?</script>\n', re.S)
     if script.search(s):
-        s = script.sub(lambda m: SCRIPT, s)
+        s = script.sub(lambda m: player, s)
     else:
-        s = s.replace("</body>", SCRIPT + "</body>", 1)
+        s = s.replace("</body>", player + "</body>", 1)
 
     with open(path, "w", encoding="utf-8", newline="") as fh:
         fh.write(s.replace("\n", nl))
@@ -368,6 +403,9 @@ def main():
     ap.add_argument("--text", action="store_true")
     ap.add_argument("--sample", action="store_true")
     ap.add_argument("--force", action="store_true")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--play-all-only", action="store_true")
+    mode.add_argument("--sections", action="store_true")
     args = ap.parse_args()
     page = Path(args.article).resolve()
     slug = page.stem
@@ -396,7 +434,13 @@ def main():
     manifest_path = folder / "manifest.json"
     old = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
     recorder, manifest = None, {}
-    for n, s in enumerate(sections, 1):
+    whole = args.play_all_only or (WHOLE in old and not args.sections)
+    if whole:                                   # everything in one recording
+        parts = [{"id": WHOLE, "title": "Whole article",
+                  "spoken": [block for s in sections for block in s["spoken"]]}]
+    else:
+        parts = sections
+    for n, s in enumerate(parts, 1):
         key = json.dumps([args.voice, args.speed, s["spoken"]], ensure_ascii=False)
         digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
         mp3 = folder / f"{s['id']}.mp3"
@@ -418,10 +462,11 @@ def main():
             print(f"  removed old recording {mp3.name}")
 
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    write_page(page, build_box(sections, slug))
+    write_page(page, build_box(sections, slug, parts[0]["seconds"] if whole else None),
+               SCRIPT_WHOLE if whole else SCRIPT)
     size = sum(f.stat().st_size for f in folder.glob("*.mp3"))
-    total = sum(s["seconds"] for s in sections)
-    print(f"\n{len(sections)} sections, {clock(total)}, {size / 1e6:.1f} MB. Box written to {page.name}.")
+    total = sum(s["seconds"] for s in parts)
+    print(f"\n{len(parts)} recording(s), {clock(total)}, {size / 1e6:.1f} MB. Box written to {page.name}.")
 
 
 if __name__ == "__main__":

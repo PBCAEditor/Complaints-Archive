@@ -352,18 +352,7 @@
         <p class="listen-head" id="listen-heading">In this article</p>
         <p class="listen-about">Listen to it: about 4 minutes, read by a computer-generated voice.</p>
         <button type="button" class="play-all" hidden>&#9654;&#65038; Play all</button>
-        <audio controls preload="none" hidden></audio>
-        <p class="now" aria-live="polite"></p>
-        <ol>
-          <li><a class="sec" href="#content">Introduction</a> <a class="play" href="../audio/leasehold-bill-second-reading/introduction.mp3" aria-label="Play section 1: Introduction"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 0:43</a></li>
-          <li><a class="sec" href="#will-service-charges-be-capped">Will service charges be capped?</a> <a class="play" href="../audio/leasehold-bill-second-reading/will-service-charges-be-capped.mp3" aria-label="Play section 2: Will service charges be capped?"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 0:38</a></li>
-          <li><a class="sec" href="#what-about-huge-one-off-bills">What about huge one-off bills?</a> <a class="play" href="../audio/leasehold-bill-second-reading/what-about-huge-one-off-bills.mp3" aria-label="Play section 3: What about huge one-off bills?"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 0:26</a></li>
-          <li><a class="sec" href="#why-did-firstport-keep-coming-up">Why did FirstPort keep coming up?</a> <a class="play" href="../audio/leasehold-bill-second-reading/why-did-firstport-keep-coming-up.mp3" aria-label="Play section 4: Why did FirstPort keep coming up?"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 0:42</a></li>
-          <li><a class="sec" href="#when-will-managing-agents-be-regulated">When will managing agents be regulated?</a> <a class="play" href="../audio/leasehold-bill-second-reading/when-will-managing-agents-be-regulated.mp3" aria-label="Play section 5: When will managing agents be regulated?"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 0:26</a></li>
-          <li><a class="sec" href="#will-housing-associations-face-the-same-scrutiny">Will housing associations face the same scrutiny?</a> <a class="play" href="../audio/leasehold-bill-second-reading/will-housing-associations-face-the-same-scrutiny.mp3" aria-label="Play section 6: Will housing associations face the same scrutiny?"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 0:26</a></li>
-          <li><a class="sec" href="#can-existing-leaseholders-and-shared-owners-get-out">Can existing leaseholders and shared owners get out?</a> <a class="play" href="../audio/leasehold-bill-second-reading/can-existing-leaseholders-and-shared-owners-get-out.mp3" aria-label="Play section 7: Can existing leaseholders and shared owners get out?"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 0:34</a></li>
-          <li><a class="sec" href="#what-happens-next">What happens next?</a> <a class="play" href="../audio/leasehold-bill-second-reading/what-happens-next.mp3" aria-label="Play section 8: What happens next?"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 0:21</a></li>
-        </ol>
+        <audio controls preload="none" src="../audio/leasehold-bill-second-reading/whole-article.mp3"></audio>
       <div class="takeaways">
         <p class="takeaways-head">Key takeaways</p>
         <ul>
@@ -463,67 +452,26 @@
     });
   </script>
   <script id="listen-script">
-    /* Section player. Our own code: no outside requests, no cookies, no storage. */
+    /* Play button. Our own code: no outside requests, no cookies, no storage. */
     (function () {
       var box = document.querySelector('nav.listen');
       if (!box) return;
       var audio = box.querySelector('audio');
       var all = box.querySelector('.play-all');
-      var now = box.querySelector('.now');
-      var plays = [].slice.call(box.querySelectorAll('a.play'));
-      var current = -1;
-      var runAll = false;
-
-      function title(i) { return plays[i].parentNode.querySelector('.sec').textContent; }
 
       function paint() {
-        var playing = !audio.paused && !audio.ended;
-        plays.forEach(function (a, i) {
-          var on = i === current && playing;
-          a.querySelector('.icon').textContent = on ? '\u275A\u275A' : '\u25B6\uFE0E';
-          a.querySelector('.word').textContent = on ? 'Pause' : 'Play';
-          a.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' section ' + (i + 1) + ': ' + title(i));
-          a.parentNode.classList.toggle('current', i === current);
-        });
-        all.textContent = runAll && playing ? '\u275A\u275A Pause' : '\u25B6\uFE0E Play all';
+        all.textContent = !audio.paused && !audio.ended ? '\u275A\u275A Pause' : '\u25B6\uFE0E Play all';
       }
-
-      function start(i) {
-        current = i;
-        audio.src = plays[i].getAttribute('href');
-        audio.hidden = false;
-        now.textContent = 'Section ' + (i + 1) + ' of ' + plays.length + ': ' + title(i);
-        var p = audio.play();
-        if (p) p.catch(function () { paint(); });
-        paint();
-      }
-
-      function toggle() { if (audio.paused) audio.play(); else audio.pause(); }
-
-      plays.forEach(function (a, i) {
-        a.addEventListener('click', function (e) {
-          e.preventDefault();
-          if (i === current && !audio.ended) { toggle(); return; }
-          runAll = false;
-          start(i);
-        });
-      });
 
       all.addEventListener('click', function () {
-        var finished = audio.ended && current === plays.length - 1;
-        if (runAll && current >= 0 && !finished) { toggle(); return; }
-        runAll = true;
-        start(0);
+        audio.hidden = false;
+        if (audio.paused) audio.play(); else audio.pause();
       });
-
       audio.addEventListener('play', paint);
       audio.addEventListener('pause', paint);
-      audio.addEventListener('ended', function () {
-        if (runAll && current + 1 < plays.length) { start(current + 1); return; }
-        runAll = false;
-        paint();
-      });
+      audio.addEventListener('ended', paint);
 
+      audio.hidden = true;
       all.hidden = false;
       paint();
     })();

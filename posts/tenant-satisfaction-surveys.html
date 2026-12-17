@@ -349,6 +349,9 @@
     nav.listen audio { display: block; width: 100%; margin: 10px 0 0; }
     nav.listen .now { margin: 6px 0 0; font-size: 14px; color: var(--muted); min-height: 1.4em; }
     nav.listen ol { margin: 4px 0 0; padding-left: 26px; }
+    nav.listen .takeaways { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); }
+    nav.listen .takeaways-head { margin: 0 0 6px; font-weight: 700; }
+    nav.listen .takeaways ul { margin: 0; padding-left: 20px; }
     article.post nav.listen li { margin: 0 0 6px; }
     nav.listen li a.sec { text-decoration: none; margin-right: 8px; }
     nav.listen li a.sec:hover { text-decoration: underline; }
@@ -649,7 +652,7 @@
     });
   </script>
   <script id="listen-script">
-    /* Section player. Our own code: no outside requests, no cookies, no storage. */
+    /* Section player. Our own code: no cookies, no storage, nothing sent before a press of play. */
     (function () {
       var box = document.querySelector('nav.listen');
       if (!box) return;
@@ -659,6 +662,18 @@
       var plays = [].slice.call(box.querySelectorAll('a.play'));
       var current = -1;
       var runAll = false;
+      var slug = location.pathname.split('/').pop().replace('.html', '');
+      var begun = false;
+
+      /* GoatCounter, the site's cookie-free statistics, counts a press of play.
+         Nothing is sent before then, and nothing that identifies anyone. */
+      function count(path, title) {
+        try {
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: path + '/' + slug, title: title, event: true });
+          }
+        } catch (e) {}
+      }
 
       function title(i) { return plays[i].parentNode.querySelector('.sec').textContent; }
 
@@ -691,6 +706,7 @@
           e.preventDefault();
           if (i === current && !audio.ended) { toggle(); return; }
           runAll = false;
+          count('listen-section/' + (i + 1), 'Listen: section');
           start(i);
         });
       });
@@ -702,10 +718,14 @@
         start(0);
       });
 
-      audio.addEventListener('play', paint);
+      audio.addEventListener('play', function () {
+        if (!begun) { begun = true; count('listen-start', 'Listen: started'); }
+        paint();
+      });
       audio.addEventListener('pause', paint);
       audio.addEventListener('ended', function () {
         if (runAll && current + 1 < plays.length) { start(current + 1); return; }
+        if (runAll) count('listen-end', 'Listen: played to the end');
         runAll = false;
         paint();
       });

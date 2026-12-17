@@ -231,7 +231,7 @@ CSS = """    /* listen:css */
 """
 
 SCRIPT = """  <script id="listen-script">
-    /* Section player. Our own code: no outside requests, no cookies, no storage. */
+    /* Section player. Our own code: no cookies, no storage, nothing sent before a press of play. */
     (function () {
       var box = document.querySelector('nav.listen');
       if (!box) return;
@@ -241,6 +241,18 @@ SCRIPT = """  <script id="listen-script">
       var plays = [].slice.call(box.querySelectorAll('a.play'));
       var current = -1;
       var runAll = false;
+      var slug = location.pathname.split('/').pop().replace('.html', '');
+      var begun = false;
+
+      /* GoatCounter, the site's cookie-free statistics, counts a press of play.
+         Nothing is sent before then, and nothing that identifies anyone. */
+      function count(path, title) {
+        try {
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: path + '/' + slug, title: title, event: true });
+          }
+        } catch (e) {}
+      }
 
       function title(i) { return plays[i].parentNode.querySelector('.sec').textContent; }
 
@@ -273,6 +285,7 @@ SCRIPT = """  <script id="listen-script">
           e.preventDefault();
           if (i === current && !audio.ended) { toggle(); return; }
           runAll = false;
+          count('listen-section/' + (i + 1), 'Listen: section');
           start(i);
         });
       });
@@ -284,10 +297,14 @@ SCRIPT = """  <script id="listen-script">
         start(0);
       });
 
-      audio.addEventListener('play', paint);
+      audio.addEventListener('play', function () {
+        if (!begun) { begun = true; count('listen-start', 'Listen: started'); }
+        paint();
+      });
       audio.addEventListener('pause', paint);
       audio.addEventListener('ended', function () {
         if (runAll && current + 1 < plays.length) { start(current + 1); return; }
+        if (runAll) count('listen-end', 'Listen: played to the end');
         runAll = false;
         paint();
       });
@@ -300,12 +317,24 @@ SCRIPT = """  <script id="listen-script">
 
 # For a short piece: one recording, one button. The player is visible without scripts.
 SCRIPT_WHOLE = """  <script id="listen-script">
-    /* Play button. Our own code: no outside requests, no cookies, no storage. */
+    /* Play button. Our own code: no cookies, no storage, nothing sent before a press of play. */
     (function () {
       var box = document.querySelector('nav.listen');
       if (!box) return;
       var audio = box.querySelector('audio');
       var all = box.querySelector('.play-all');
+      var slug = location.pathname.split('/').pop().replace('.html', '');
+      var begun = false;
+
+      /* GoatCounter, the site's cookie-free statistics, counts a press of play.
+         Nothing is sent before then, and nothing that identifies anyone. */
+      function count(path, title) {
+        try {
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: path + '/' + slug, title: title, event: true });
+          }
+        } catch (e) {}
+      }
 
       function paint() {
         all.textContent = !audio.paused && !audio.ended ? '\\u275A\\u275A Pause' : '\\u25B6\\uFE0E Play all';
@@ -315,9 +344,12 @@ SCRIPT_WHOLE = """  <script id="listen-script">
         audio.hidden = false;
         if (audio.paused) audio.play(); else audio.pause();
       });
-      audio.addEventListener('play', paint);
+      audio.addEventListener('play', function () {
+        if (!begun) { begun = true; count('listen-start', 'Listen: started'); }
+        paint();
+      });
       audio.addEventListener('pause', paint);
-      audio.addEventListener('ended', paint);
+      audio.addEventListener('ended', function () { count('listen-end', 'Listen: played to the end'); paint(); });
 
       audio.hidden = true;
       all.hidden = false;

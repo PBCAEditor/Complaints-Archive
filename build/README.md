@@ -644,7 +644,15 @@ software and model are not in the repository: they live beside it, in `../pca-au
 - `--text` prints what will be read without recording. Check it first: tables, charts and
   the methodology appendix are skipped, and odd words can be fixed in `SAY` in the script.
 - The script writes the box, its styles and its small player script into the page. The
-  player uses no outside requests, cookies or storage (section 10).
+  player uses no cookies or storage and makes no request until a reader presses play
+  (section 10).
+- **Counting.** Pressing play sends GoatCounter, the one analytics service the site
+  uses, an event named for the article: `listen-start/SLUG` (once per visit),
+  `listen-end/SLUG` (Play all, or the single recording, reached the end) and, for
+  articles with sections, `listen-section/N/SLUG`. They appear in GoatCounter's
+  dashboard in the list of pages, with event paths. Visits from the editor's own
+  browser are not counted if GoatCounter's "ignore my own visits" is on. The privacy
+  notice says so ("Website analytics"); keep the two in step.
 - `add-contents-box.py` leaves a page with a listening box alone, so if a heading is added,
   removed or renamed, run `make-audio.py` again to update the box.
 - To set up on a new PC: Python 3.13, `pip install kokoro-onnx lameenc` in a virtual

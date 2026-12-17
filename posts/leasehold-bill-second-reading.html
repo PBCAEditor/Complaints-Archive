@@ -452,12 +452,24 @@
     });
   </script>
   <script id="listen-script">
-    /* Play button. Our own code: no outside requests, no cookies, no storage. */
+    /* Play button. Our own code: no cookies, no storage, nothing sent before a press of play. */
     (function () {
       var box = document.querySelector('nav.listen');
       if (!box) return;
       var audio = box.querySelector('audio');
       var all = box.querySelector('.play-all');
+      var slug = location.pathname.split('/').pop().replace('.html', '');
+      var begun = false;
+
+      /* GoatCounter, the site's cookie-free statistics, counts a press of play.
+         Nothing is sent before then, and nothing that identifies anyone. */
+      function count(path, title) {
+        try {
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: path + '/' + slug, title: title, event: true });
+          }
+        } catch (e) {}
+      }
 
       function paint() {
         all.textContent = !audio.paused && !audio.ended ? '\u275A\u275A Pause' : '\u25B6\uFE0E Play all';
@@ -467,9 +479,12 @@
         audio.hidden = false;
         if (audio.paused) audio.play(); else audio.pause();
       });
-      audio.addEventListener('play', paint);
+      audio.addEventListener('play', function () {
+        if (!begun) { begun = true; count('listen-start', 'Listen: started'); }
+        paint();
+      });
       audio.addEventListener('pause', paint);
-      audio.addEventListener('ended', paint);
+      audio.addEventListener('ended', function () { count('listen-end', 'Listen: played to the end'); paint(); });
 
       audio.hidden = true;
       all.hidden = false;

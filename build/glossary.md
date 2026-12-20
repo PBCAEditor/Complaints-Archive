@@ -310,11 +310,11 @@ Large repair or improvement jobs on a building, such as a new roof or lift. If a
 
 ### Maladministration
 `#maladministration`
-The Housing Ombudsman's finding that a landlord got something wrong, for example by causing long delays, not following its own policies or not keeping a resident informed. A landlord's "maladministration rate" is the share of the Ombudsman's decisions about it where it found a failing.
+The Housing Ombudsman's finding that a landlord got something wrong in handling a resident's complaint, such as long delays or not keeping the resident informed. The Ombudsman uses a scale. No maladministration means the landlord acted reasonably. Reasonable redress means it got something wrong but put it right itself. Service failure is a minor failing that did not significantly affect the outcome. Maladministration is a failing that harmed the resident. Severe maladministration is the most serious, where failings had a significant impact on the resident. A landlord's "maladministration rate" is the share of the Ombudsman's decisions about it where it found a failing.
 
 ### Managing agent
 `#managing-agent`
-A company a landlord pays to run a building day to day: arranging cleaning and repairs, and collecting service charges.
+A company a landlord or freeholder pays to run a building day to day, such as arranging repairs and collecting service charges. There is no statutory regulator of managing agents in England, although they must belong to a government-approved redress scheme. The government has committed to legislate in this Parliament for independent regulation, but it is not in the Commonhold and Leasehold Reform Bill. Managing agents are not registered providers, so the Regulator of Social Housing has no say over them. See Registered provider and Right to manage (RTM).
 
 ### Margin of error
 `#margin-of-error`
@@ -416,6 +416,10 @@ By law, a service charge can only be recovered if the cost was reasonably incurr
 `#recoverable-costs`
 Costs a landlord is allowed to pass on to residents through the service charge, under the lease or tenancy.
 
+### Registered provider
+`#registered-provider`
+A landlord registered with the Regulator of Social Housing. Most housing associations are registered providers, and so are councils that own social housing; some for-profit landlords are registered too. Registration is what brings a landlord under the regulator's standards. Managing agents and private landlords are not registered providers, so the regulator has no say over them. See Housing association.
+
 ### Regression to the mean
 `#regression-to-the-mean`
 When something starts unusually low or high, it tends to move back towards average next time, even if nothing has changed. A landlord with an unusually bad year may look as if it has improved simply because the next year is more normal.
@@ -427,6 +431,10 @@ Detailed rules made by a minister under powers in an Act, without a full new Act
 ### Regulator of Social Housing
 `#regulator`
 The government body that sets standards for social landlords in England and checks that they meet them. It collects and publishes the Tenant Satisfaction Measures.
+
+### Regulatory judgement and grades
+`#regulatory-judgement`
+The Regulator of Social Housing's published assessment of a large landlord, one with 1,000 or more homes. It grades three things: governance (G), how well the landlord is run; viability (V), its financial health; and consumer standards (C), how it treats tenants, including safety, repairs and complaints. Each grade runs from 1 to 4. Grades 1 and 2 mean the landlord meets the regulator's requirements, with 2 meaning some improvement is needed. Grades 3 and 4 mean it does not, with 4 meaning the regulator is using its enforcement powers. See Consumer standards and Regulator of Social Housing.
 
 ### Remediation Effectiveness Index (REI)
 `#rei`
@@ -858,4 +866,44 @@ to [commence] them > commencement
 select committee > committees
 Under the [regulations] > regulations
 short lease > lease-extension
+```
+
+### roundup-2026-12-20
+
+```
+PCA > pca
+Commonhold and Leasehold Reform Bill > commonhold-bill
+second reading > second-reading
+[without a vote] > division
+service charges > service-charge
+managing agents > managing-agent
+commonhold > commonhold
+reserve funds > sinking-fund
+asset management plans > asset-management-plan
+major works > major-works
+[dispensing with it] > section-20
+2024 Act > 2024-act
+shared owners > shared-ownership
+extending their lease > lease-extension
+direct landlord > direct-landlord
+this Parliament > this-parliament
+housing associations > housing-association
+[conversion thresholds] > commonhold-conversion
+mixed-use blocks > mixed-use
+Public Bill Committee > committees
+Hansard > hansard
+registered provider > registered-provider
+Regulator of Social Housing > regulator
+the [tribunal] and the right to manage > first-tier-tribunal
+right to manage > right-to-manage
+council homes > social-housing
+tenant satisfaction > tsm
+SHAC > shac
+L&Q > lq
+anti-social behaviour > anti-social-behaviour
+[C2 grade] > regulatory-judgement
+Housing Ombudsman > housing-ombudsman
+maladministration > maladministration
+risk assessment > risk-assessment
+G15 > g15
 ```

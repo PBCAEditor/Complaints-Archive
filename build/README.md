@@ -469,15 +469,23 @@ into an article, where Peabody is offered a chance to respond before publication
   November 2026", dated by publication day. The name promises no frequency.
 - Aim for weekly, published on a Sunday. The coverage window is Monday to Sunday of
   the week of publication; an item belongs to the week its **source** was
-  published, not the week it was found. A skipped week is not announced or
+  published (or the week a change it reports takes effect), not the week it was found. A skipped week is not announced or
   apologised for. The next issue covers its own week and may carry one or two items
   from the gap if they are still current.
 - Issues are `roundup/YYYY-MM-DD.html`. **The date is the slug and is permanent
   once published (rule 8).** `roundup/index.html` lists them newest first and is
   generated. The homepage links only the latest issue.
 - Series social card: `images/roundup-card.jpg` (1200x630, no EXIF), used by every
-  issue. No header image, drop caps or pull quotes; the repeated item structure is
-  the design. No outlet photographs.
+  issue.
+- **Header image:** every issue carries the same standard illustration,
+  `images/roundup-header.jpg` (1200x675 JPEG, no EXIF), between the byline and the
+  standfirst; its alt text and styles are in `build/roundup-template.html`. The editor
+  chose it on 20 December 2026 and it was added to every earlier issue at once; do not
+  swap it per issue. No drop caps or pull quotes; the repeated item structure is the
+  design. No outlet photographs.
+- **Listening and glossary:** each issue gets one "Play all" recording (issues are short, so
+  no section list; source lines are not read) and dotted glossary underlines (sections 13
+  and 14). There is no key takeaways box, which the editor has not asked for on issues.
 - Each issue is added to `feed.xml` and the search index, like an article.
 - "Roundup" is in the top navigation on every page (added by `add-contents-box.py`). With no issues yet, `build-roundup-index.py` builds an empty index ("No issues have been published yet") so that link never points at a missing page.
 
@@ -611,7 +619,12 @@ the live page's date in the source line.
 5. Save every source to the Wayback Machine (the editor does this; Claude can check
    the snapshots exist) and mark paywalls.
 6. `new-roundup.py`, fill it, run the registration commands above and
-   `check-site.py`; fix every BLOCK and decide each CHECK.
+   `check-site.py`; fix every BLOCK and decide each CHECK. Check each claim and quote
+   against its source, not just that the link works: on 20 December 2026 the copy had a
+   lift out "for three months" (Hansard: six) and "scuffles" that no source reported.
+   Before the registration commands, add the issue's `### roundup-YYYY-MM-DD` block to
+   `build/glossary.md`, run `build-glossary.py .`, then
+   `make-audio.py roundup/YYYY-MM-DD.html --play-all-only` (sections 13 and 14).
 7. Commit, check the live page, then create the email in Buttondown (section 11):
    the editor sends it, as with articles.
 
@@ -628,6 +641,7 @@ the live page's date in the source line.
 
 An article can have a "Listen" box in place of "In this article": play buttons for each
 section and "Play all". So far `g15-three-years-of-promises` and `tenant-satisfaction-surveys` have one.
+Housing news roundup issues have the single-recording form (`--play-all-only`, below).
 
 The recordings are made on the editor's PC by `build/make-audio.py`, using the free
 Kokoro voice model (voice `bf_lily`). Nothing is sent to any outside service. The voice
@@ -673,7 +687,8 @@ marks were small "?" links; the editor found them obtrusive.)
 - **To mark a phrase in an article**, add a line under "Links": `words > anchor`. The first
   use after the standfirst is underlined, once per entry in any paragraph. A use inside another link
   cannot be, so the next one is taken. The script reports anything it cannot find or place.
-- **A new article** needs its own `### slug` block under "Links".
+- **A new article** needs its own `### slug` block under "Links". A roundup issue's block is
+  `### roundup-YYYY-MM-DD` (the file `roundup/YYYY-MM-DD.html`).
 - The menu link is added by `add-contents-box.py`. The recordings (section 13) and the
   search index read the underlined words as normal text.
 - Check facts before adding them, especially dates when a law takes effect.

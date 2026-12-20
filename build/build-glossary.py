@@ -113,6 +113,11 @@ def cross_references(paragraph, anchor):
         "See Regulations": "regulations",
         "See Bill, Act and Royal Assent": "bill",
         "and Parliamentary committees and statements": "committees",
+        "See Consumer standards": "consumer-standards",
+        "and Regulator of Social Housing": "regulator",
+        "See Housing association": "housing-association",
+        "See Registered provider": "registered-provider",
+        "and Right to manage (RTM)": "right-to-manage",
     }
     for words, target in targets.items():
         if target != anchor:
@@ -307,7 +312,10 @@ def main():
     print(f"pages/glossary.html: {len(entries)} entries")
     names = {anchor: name.replace("**", "") for anchor, name, _ in entries}
     for slug, rules in links.items():
-        marks, skipped, missing, unusable = mark_article(root / "posts" / f"{slug}.html", rules, names)
+        # "roundup-2026-12-20" in glossary.md means roundup/2026-12-20.html
+        page = (root / "roundup" / f"{slug[len('roundup-'):]}.html" if slug.startswith("roundup-")
+                else root / "posts" / f"{slug}.html")
+        marks, skipped, missing, unusable = mark_article(page, rules, names)
         note = f", {skipped} left out (same entry already marked in that paragraph)" if skipped else ""
         print(f"  {slug:36s} {marks:3d} terms underlined{note}")
         for words in missing:

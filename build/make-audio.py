@@ -14,7 +14,7 @@ Usage (from the repo root; the voice software lives in ..\\pca-audio):
 
 The voice is Kokoro, which runs on this PC: nothing is sent anywhere. Sections
 are the article's h2 headings, plus an introduction (headline and standfirst).
-Tables, charts, footnotes under tables, sources and the methodology appendix are not read.
+Tables, charts, footnotes under tables, source lines (p.source, in roundup issues) and the methodology appendix are not read.
 A <div class="takeaways"> anywhere in the article is moved into the box, under the sections.
 Run this again after editing the article: only changed sections are recorded.
 Fix a mispronounced word by adding it to SAY below.
@@ -72,6 +72,7 @@ class Article(HTMLParser):
         self.done = False
         self.skip = 0
         self.current = None       # [kind, parts, id]
+        self.section_id = None    # id of the enclosing <section>, for headings without one (roundup issues)
         self.jump_at = None       # where an in-page link starts, if it opens a paragraph
         self.jump_text = None
 
@@ -86,6 +87,8 @@ class Article(HTMLParser):
         if tag == "section" and {"appendix", "notes", "further"} & set(cls):
             self.done = True
             return
+        if tag == "section" and a.get("id"):
+            self.section_id = a["id"]
         if tag in SKIP_TAGS:
             blocks = self.sections[-1]["blocks"]
             if tag == "table" and not self.skip and blocks and blocks[-1][1].endswith(":"):
@@ -98,7 +101,7 @@ class Article(HTMLParser):
             return
         if self.skip or tag not in READ_TAGS:
             return
-        if {"table-note", "byline", "updated", "gloss-note"} & set(cls):
+        if {"table-note", "byline", "updated", "gloss-note", "source"} & set(cls):
             return
         kind = next((c for c in ("q", "note", "pca-note") if c in cls), tag)
         self.current = [kind, [], a.get("id")]
@@ -121,6 +124,7 @@ class Article(HTMLParser):
         if not text or text == jump:      # empty, or only a "jump to" link
             return
         if kind == "h2":
+            ident = ident or self.section_id
             if not ident:
                 sys.exit(f"Heading has no id (run add-contents-box.py first): {text}")
             self.sections.append({"id": ident, "title": text, "blocks": []})

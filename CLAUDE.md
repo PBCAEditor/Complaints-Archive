@@ -73,8 +73,10 @@ A weekly feature at `/roundup/`: three to ten stories, each with first-person co
 bylined to David Wood. Start an issue with `python build/new-roundup.py YYYY-MM-DD`; the file
 name is the slug and is permanent. People are named by role only (no one on
 `build/roundup-lists/public-figures.txt` unless the editor adds them), the building is never
-named or linked, and quotes stay under 25 words. Verify every source link and quote yourself;
-the editor saves the Wayback copies. Register with `build-search-index.py`, `build-feed.py`
+named or linked, and quotes stay under 25 words. Every issue carries the standard header image
+(`images/roundup-header.jpg`), a single "Play all" recording and glossary underlines (build/README.md
+sections 12 to 14). Verify every source link, quote and figure yourself against its source (the
+copy has had wrong figures); the editor saves the Wayback copies. Register with `build-search-index.py`, `build-feed.py`
 and `build-roundup-index.py`, then `check-site.py`. Staff names stay in the gitignored
 `check-rules.local.json`, never in a roundup list file.
 

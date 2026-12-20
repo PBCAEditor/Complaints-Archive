@@ -164,6 +164,16 @@
     }
     section.emailupdates button:hover { text-decoration: underline; }
     @media print { section.emailupdates { display: none !important; } }
+
+    /* Article header image */
+    img.post-header-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin: 0 0 26px;
+    }
+    @media print { img.post-header-image { display: none; } }
   </style>
   <script data-goatcounter="https://pbcaeditor.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -219,6 +229,8 @@
     <article class="post roundup" id="content">
       <h1>Housing news roundup, [[DATE_LONG]]</h1>
       <p class="byline">By David Wood &middot; <time datetime="[[DATE_ISO]]">Published [[DATE_LONG]]</time></p>
+
+      <img class="post-header-image" src="../images/roundup-header.jpg" width="1200" height="675" alt="Illustration: a busy London street in a printed, comic-book style. A man in a red scarf, seen from behind, takes a newspaper from a smiling vendor in a flat cap at a kiosk with a red awning, beside an Underground sign. Pictures of a tower block and a terrace of brick houses are clipped to the kiosk. Behind him pedestrians walk past, a cyclist waits at the lights and a red double-decker bus passes.">
 
       <p class="standfirst">[[STANDFIRST]]</p>
 

@@ -442,7 +442,8 @@ live and checked:
    summary, then the article's full `https://peabodytrust.co.uk/posts/<slug>.html`
    link. Do not paste the article in. Do not state anything the article does not.
 3. Send a test to the editor's own address and read it on a phone.
-4. Send. Claude can draft step 2 from the article on request.
+4. Send. The editor has templates set up in Buttondown and does all of this; Claude does not
+   offer or write email text.
 
 **Requests from subscribers.** Unsubscribing is the link in every email. To delete
 an address entirely, remove the subscriber in Buttondown's dashboard. Any other
@@ -625,8 +626,7 @@ the live page's date in the source line.
    Before the registration commands, add the issue's `### roundup-YYYY-MM-DD` block to
    `build/glossary.md`, run `build-glossary.py .`, then
    `make-audio.py roundup/YYYY-MM-DD.html --play-all-only` (sections 13 and 14).
-7. Commit, check the live page, then create the email in Buttondown (section 11):
-   the editor sends it, as with articles.
+7. Commit and check the live page. The editor sends the Buttondown email (section 11).
 
 ### Open decisions (as of 26 November 2026)
 

@@ -56,8 +56,6 @@ Never delete `CNAME`, `.nojekyll` or the `google*.html` verification file.
    then stop the server.
 7. Show the editor the changes and any claims you could not verify. **Commit and push only
    after the editor says to.** Afterwards confirm the live page, image and feed.
-8. Offer a draft email update for the editor to paste into Buttondown (build/README.md
-   section 11). You cannot log in to it or send it; the editor does that.
 
 Updates to an existing article are not corrections. Add the `<p class="updated">` line
 under the byline, set `article:modified_time` and JSON-LD `dateModified`, add a

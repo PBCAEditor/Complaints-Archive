@@ -5,9 +5,27 @@
   <link href="https://peabodytrust.co.uk/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://peabodytrust.co.uk/" rel="alternate" type="text/html"/>
   <id>https://peabodytrust.co.uk/</id>
-  <updated>2026-12-20T00:00:00Z</updated>
+  <updated>2026-12-27T00:00:00Z</updated>
   <author><name>David Wood</name></author>
   <rights>This site is independent of Peabody Trust and is not affiliated with, endorsed by, or operated by Peabody Trust.</rights>
+  <entry>
+    <title>The five stories you read most in 2026</title>
+    <link href="https://peabodytrust.co.uk/posts/most-read-2026.html" rel="alternate" type="text/html"/>
+    <id>https://peabodytrust.co.uk/posts/most-read-2026.html</id>
+    <author><name>David Wood</name></author>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary type="text">The five articles you read most this year, one honourable mention, and three I wish more people had seen.</summary>
+  </entry>
+  <entry>
+    <title>Housing news roundup: 2026 in review, and what changes in 2027</title>
+    <link href="https://peabodytrust.co.uk/roundup/2026-12-27.html" rel="alternate" type="text/html"/>
+    <id>https://peabodytrust.co.uk/roundup/2026-12-27.html</id>
+    <author><name>David Wood</name></author>
+    <published>2026-12-27T00:00:00Z</published>
+    <updated>2026-12-27T00:00:00Z</updated>
+    <summary type="text">This is the usual roundup, but for the whole year: seven stories from 2026, each with a short comment from the resident’s side, then the important dates for 2027. The one to remember is 1 April (no joking -Ed).</summary>
+  </entry>
   <entry>
     <title>Housing news roundup, 20 December 2026</title>
     <link href="https://peabodytrust.co.uk/roundup/2026-12-20.html" rel="alternate" type="text/html"/>

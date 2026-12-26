@@ -15,6 +15,8 @@ Usage (from the repo root; the voice software lives in ..\\pca-audio):
 The voice is Kokoro, which runs on this PC: nothing is sent anywhere. Sections
 are the article's h2 headings, plus an introduction (headline and standfirst).
 Tables, charts, footnotes under tables, source lines (p.source, in roundup issues) and the methodology appendix are not read.
+A table with class "read-aloud" (a list of dates, say) is the exception: each row is read as a sentence,
+"first cell. second cell. Affects: third cell."
 A <div class="takeaways"> anywhere in the article is moved into the box, under the sections.
 Run this again after editing the article: only changed sections are recorded.
 Fix a mispronounced word by adding it to SAY below.
@@ -75,6 +77,7 @@ class Article(HTMLParser):
         self.section_id = None    # id of the enclosing <section>, for headings without one (roundup issues)
         self.jump_at = None       # where an in-page link starts, if it opens a paragraph
         self.jump_text = None
+        self.rows = None          # cells of the current row, inside a read-aloud table
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -89,6 +92,15 @@ class Article(HTMLParser):
             return
         if tag == "section" and a.get("id"):
             self.section_id = a["id"]
+        if tag == "table" and "read-aloud" in cls and not self.skip:
+            self.rows = []
+            return
+        if self.rows is not None:
+            if tag == "tr":
+                self.rows = []
+            elif tag == "td":
+                self.rows.append("")
+            return
         if tag in SKIP_TAGS:
             blocks = self.sections[-1]["blocks"]
             if tag == "table" and not self.skip and blocks and blocks[-1][1].endswith(":"):
@@ -107,6 +119,15 @@ class Article(HTMLParser):
         self.current = [kind, [], a.get("id")]
 
     def handle_endtag(self, tag):
+        if self.rows is not None:
+            if tag == "tr" and self.rows:
+                cells = [" ".join(c.split()).rstrip(".") for c in self.rows]
+                cells[-1] = f"Affects: {cells[-1]}"
+                self.sections[-1]["blocks"].append(("p", ". ".join(cells) + "."))
+                self.rows = []
+            if tag == "table":
+                self.rows = None
+            return
         if tag == "a" and self.current and self.jump_at is not None:
             self.jump_text = "".join(self.current[1][self.jump_at:]).strip()
             self.jump_at = None
@@ -131,13 +152,16 @@ class Article(HTMLParser):
         self.sections[-1]["blocks"].append((kind, text))
 
     def handle_data(self, data):
+        if self.rows:
+            self.rows[-1] += data
         if self.current and not self.skip and not self.done:
             self.current[1].append(data)
 
 
 def speakable(text):
-    text = re.sub(r"£\s?([\d,]+(?:\.\d+)?)(\s?(?:million|billion))?",
-                  lambda m: f"{m.group(1)}{m.group(2) or ''} pounds", text)
+    # the amount must not swallow a comma that follows it, and £1 is "1 pound"
+    text = re.sub(r"£\s?(\d+(?:,\d{3})*(?:\.\d+)?)(\s?(?:million|billion))?",
+                  lambda m: f"{m[1]}{m[2] or ''} {'pound' if m[1] == '1' and not m[2] else 'pounds'}", text)
     # financial years: "2023/24" is said "2023 24", and the short "2024/5" as "2024 25"
     text = re.sub(r"\b(20\d\d)/(\d\d?)\b",
                   lambda m: f"{m[1]} {m[2] if len(m[2]) == 2 else m[1][2] + m[2]}", text)
@@ -412,8 +436,9 @@ def write_page(path, box, player=SCRIPT):
             break
     else:
         sf = re.search(r' *<p class="standfirst[^"]*">.*?</p>\n', s, re.S)
+        sf = sf or re.search(r' *<p class="byline">.*?</p>\n', s, re.S)
         if not sf:
-            sys.exit("Could not find where to put the box (no contents box or standfirst).")
+            sys.exit("Could not find where to put the box (no contents box, standfirst or byline).")
         s = s[:sf.end()] + box + s[sf.end():]
 
     css = re.compile(r" */\* listen:css \*/.*?/\* listen:css-end \*/\n", re.S)

@@ -8,6 +8,10 @@ Updated: December 2026
 
 ## Entries
 
+### Administration charge
+`#administration-charge`
+A fee a landlord charges one leaseholder, rather than the whole building, for example for giving permission to sublet or for paying late. From November 2027, landlords must publish a list of these charges.
+
 ### Affordability check (mortgages)
 `#affordability-check`
 Before lending, a mortgage lender must check that you can keep up your payments, including if interest rates rise. The service charge is counted as one of your costs.
@@ -43,6 +47,10 @@ A long-term plan for a building that sets out which parts will need repairing or
 ### Association (not the same as cause)
 `#association`
 When two things tend to happen together. It does not prove that one causes the other. For example, ice cream sales and sunburn rise together, but ice cream does not cause sunburn: hot weather causes both. Research that only looks at existing data ("observational") can show an association but not a cause.
+
+### Awaab's Law
+`#awaabs-law`
+Rules that set social landlords fixed deadlines for dealing with dangerous problems in the home. They are named after Awaab Ishak, a two-year-old who died in 2020 after living with damp and mould. They began in October 2025 with emergencies and damp and mould, and were widened to more hazards on 30 November 2026. A third stage is expected in 2027. See Emergency repair.
 
 ### Benchmark
 `#benchmark`
@@ -284,6 +292,10 @@ A law passed in 2024 to change leasehold, for example by making it cheaper to ex
 `#leaseholder`
 Someone who owns a home on a lease for a fixed number of years, while the landlord owns the building and the land. Leaseholders usually pay a service charge to the landlord. Shared owners are leaseholders too.
 
+### LinkedIn lunatic
+`#linkedin-lunatic`
+A person who interprets every mundane life event as a profound lesson in leadership, entrepreneurship or sales. Typically found turning a missed train, a divorce or a trip to Tesco into a 14-paragraph motivational essay about resilience, disruptive thinking and personal growth. Probably pays for the premium package and charges it to their expenses.
+
 ### Litigation costs
 `#litigation-costs`
 A landlord's legal costs from a court or tribunal case. Some leases let landlords pass these on to leaseholders; new rules from April 2027 limit this.
@@ -454,6 +466,10 @@ Someone who rents their home from a landlord and does not own any share of it. I
 `#repairing-obligations`
 Who is responsible for repairing what, as set out in a lease or tenancy. In social rented homes, the landlord usually repairs the structure; leaseholders usually repair inside their own home.
 
+### Report stage
+`#report-stage`
+The stage after a committee has gone through a Bill. The whole House can debate it again and vote on more changes. See Second reading and Amendment (to a Bill).
+
 ### Representative sample
 `#representative-sample`
 A group of survey respondents that reflects the whole population, for example with the right mix of ages and types of home. If some groups are over- or under-represented, the result can be skewed.
@@ -586,9 +602,17 @@ A set of 22 measures that every social landlord in England has had to collect an
 `#tenure`
 The terms on which you live in your home: for example renting, shared ownership or owning on a lease.
 
+### Unite Community
+`#unite-community`
+The part of the Unite trade union for people who are not in paid work, such as students, carers and retired people. It campaigns on local issues, including housing.
+
 ### Value for money
 `#value-for-money`
 Getting the best result for the money spent, over the whole life of something, not just the cheapest price.
+
+### Victim surcharge
+`#victim-surcharge`
+An extra sum a court adds when it sentences someone, on top of any fine. It helps pay for services for victims of crime in general. It does not go to the person who brought the case.
 
 ### Weighting
 `#weighting`
@@ -906,4 +930,61 @@ Housing Ombudsman > housing-ombudsman
 maladministration > maladministration
 risk assessment > risk-assessment
 G15 > g15
+```
+
+### most-read-2026
+
+```
+published by the [housing associations] > housing-association
+That kind of [LinkedIn-lunatic] > linkedin-lunatic
+or any of the other [G15] > g15
+ranked landlords by [Housing Ombudsman] > housing-ombudsman
+reports and [regulator grades] > regulatory-judgement
+excuse, to provide [service charge information] > section-21
+£1,000, plus a £400 [surcharge] > victim-surcharge
+on through the [service charge] > service-charge
+The law asks for an [accountant's certificate] > certified-summary
+in a library and [owns 30% of her flat] > shared-ownership
+the Ombudsman, the [Tribunal] > first-tier-tribunal
+the Tribunal and the [magistrates' court] > magistrates-court
+of a talk I gave to [Unite Community] > unite-community
+from a Peabody [leaseholder] > leaseholder
+75 of 92 findings [went against the landlord] > maladministration
+we could compare [scored better] > tsm
+better with renters [by telephone than online] > survey-method
+taxpayers, through [housing benefit] > housing-benefit
+the cost of a cheap [specification] > specification
+```
+
+### roundup-2026-12-27
+
+```
+guilty at Thames [Magistrates' Court] > magistrates-court
+excuse, to provide [service charge information] > section-21
+£1,000, plus a £400 [surcharge] > victim-surcharge
+The [Commonhold and Leasehold Reform Bill] > commonhold-bill
+and passed its [second reading] > second-reading
+a vote. It would cap [ground rents] > ground-rent
+£250 a year and make [commonhold] > commonhold
+If you already own a [leasehold flat] > leaseholder
+bill is probably the [service charge] > service-charge
+published review of [shared ownership] > shared-ownership
+Bill becoming law. A [Commons committee] > committees
+already under way on [staircasing] > staircasing
+resales, [buy-backs] > buyback
+Since 30 November, [social landlords] > social-housing
+in England have had [fixed deadlines] > awaabs-law
+The [Housing Ombudsman] > housing-ombudsman
+71%. Findings of [severe maladministration] > maladministration
+112 councils with a [consumer grade] > regulatory-judgement
+confirmed that [social rents] > social-rent
+the usual limit of [inflation plus 1%] > cpi
+the Commons for its [report stage] > report-stage
+to recover their [legal costs] > litigation-costs
+information under [STAIRs] > stair
+Insurance commissions > insurance-commission
+and a list of [administration charges] > administration-charge
+section 25 of the [Landlord and Tenant Act 1985] > landlord-and-tenant-act
+In its place, a [tribunal] > first-tier-tribunal
+Whether [managing agents] > managing-agent
 ```

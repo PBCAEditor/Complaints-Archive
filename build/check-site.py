@@ -591,13 +591,16 @@ def check_roundup_issue(soup, raw, rel, day, bad, ignore, allow, paywalled):
         # this site's own pages count only if there is nothing else
         main = next((a for a in external
                      if "peabodytrust.co.uk" not in urlparse(a["href"]).netloc.lower()),
-                    external[0] if external else None)
+                    external[0] if external else
+                     next((a for a in links if a["href"].startswith("../")), None))
         if not (src and main and DATE_RE.search(src.get_text(" ")) and "," in src.get_text()):
             bad("CHECK", rel, f"{label}: source line needs outlet, date and link "
                               "(e.g. \"Inside Housing, 24 November 2026\")")
         elif src:
             host = urlparse(main["href"]).netloc.lower().removeprefix("www.")
-            if not any(is_archive_host(urlparse(a["href"]).netloc.lower()) for a in links):
+            # this site's own pages need no archived copy (build/README.md section 12)
+            if host not in ("", "peabodytrust.co.uk") \
+                    and not any(is_archive_host(urlparse(a["href"]).netloc.lower()) for a in links):
                 bad("CHECK", rel, f"{label}: no archived copy of the source ({host})")
             if any(host == p or host.endswith("." + p) for p in paywalled) \
                     and "(paywalled)" not in src.get_text():

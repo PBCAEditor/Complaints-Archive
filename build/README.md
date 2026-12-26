@@ -650,6 +650,9 @@ software and model are not in the repository: they live beside it, in `../pca-au
     ..\pca-audio\env\Scripts\python.exe build\make-audio.py posts\SLUG.html --voice bf_lily
 
 - One MP3 per section, in `audio/SLUG/`, with `manifest.json` recording what was said.
+- **Tables are not read**, except one with `class="read-aloud"` (the list of 2027 dates in
+  the 27 December 2026 roundup): each row is read as a sentence, ending "Affects: ..." from the
+  last column. Use it only for three-column tables of that shape.
 - **Short pieces** (a few minutes): add `--play-all-only` for a single recording and just a
   "Play all" button, with no section list (the editor's choice for
   `leasehold-bill-second-reading`, about 4 minutes). Later runs keep that; `--sections`

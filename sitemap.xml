@@ -38,7 +38,11 @@
   </url>
   <url>
     <loc>https://peabodytrust.co.uk/roundup/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://peabodytrust.co.uk/roundup/2026-12-27.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://peabodytrust.co.uk/roundup/2026-12-20.html</loc>
@@ -183,5 +187,9 @@
   <url>
     <loc>https://peabodytrust.co.uk/pages/disclaimer.html</loc>
     <lastmod>2026-09-04</lastmod>
+  </url>
+  <url>
+    <loc>https://peabodytrust.co.uk/posts/most-read-2026.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>

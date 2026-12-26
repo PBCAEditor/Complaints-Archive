@@ -118,6 +118,9 @@ def cross_references(paragraph, anchor):
         "See Housing association": "housing-association",
         "See Registered provider": "registered-provider",
         "and Right to manage (RTM)": "right-to-manage",
+        "See Emergency repair": "emergency-repair",
+        "See Second reading": "second-reading",
+        "and Amendment (to a Bill)": "amendment",
     }
     for words, target in targets.items():
         if target != anchor:

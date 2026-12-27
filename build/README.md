@@ -476,8 +476,11 @@ into an article, where Peabody is offered a chance to respond before publication
 - Issues are `roundup/YYYY-MM-DD.html`. **The date is the slug and is permanent
   once published (rule 8).** `roundup/index.html` lists them newest first and is
   generated. The homepage links only the latest issue.
-- Series social card: `images/roundup-card.jpg` (1200x630, no EXIF), used by every
-  issue.
+- **Link previews** (Facebook, X, WhatsApp): every issue and `roundup/index.html` use the
+  header image below for `og:image` and `twitter:image`, so a shared link shows the
+  illustration. The template sets this. The old plain text card,
+  `images/roundup-card.jpg`, is no longer used; it is kept so that previews saved by
+  social sites still load, and `check-site.py` lists it as orphaned.
 - **Header image:** every issue carries the same standard illustration,
   `images/roundup-header.jpg` (1200x675 JPEG, no EXIF), between the byline and the
   standfirst; its alt text and styles are in `build/roundup-template.html`. The editor

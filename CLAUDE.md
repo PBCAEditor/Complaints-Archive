@@ -90,6 +90,9 @@ never be put in the repo or left in the repo folder. The method that has worked:
 4. Use the entry pattern: heading with id, `<p class="meta">`, intro, an `<h4>` per document,
    a `<figure class="doc">` with a long alt text, then "What it establishes." and
    "Redactions." paragraphs. State only what the redaction actually did; do not invent reasons.
+5. So that links land on the right document: give each `<h4>` an id too, add a line to the
+   "Documents on this page" list at the top, set `width` and `height` on every image, and in
+   articles link to the entry's `#id`, never to the bare evidence page.
 
 Any exception to the staff-name rule is the editor's explicit, per-document decision.
 

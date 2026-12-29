@@ -713,3 +713,16 @@ articles while this is a trial. (The audio and marks already on some of them sta
    headings and their play buttons (or below "Play all" on a short piece). Write it as `<div class="takeaways">` with a
    `<p class="takeaways-head">` and a `<ul>` after the standfirst; `make-audio.py` moves it
    into the box and does not read it aloud. No question marks.
+
+## 16. Data downloads
+
+- Data files live in `data/`. A package offered to readers gets its own page there, for
+  example `data/hos-determinations-2021-2026.html`. **Both addresses are permanent once
+  published** (rule 8), and people citing the data should be given the page, not the file.
+- **Counting downloads:** GoatCounter only counts from a web page. Put
+  `data-goatcounter-click="download/<name>"` and a `data-goatcounter-title` on the download
+  link; the count appears in GoatCounter as an event under that path. A link straight to the
+  file is not counted, and nor is a visitor who blocks GoatCounter.
+- **`check-site.py` does not look inside a `.zip`.** Before publishing or replacing one,
+  unpack it somewhere outside the repository and check every file, spreadsheets included,
+  for the building name, postcodes, staff names, email addresses and author properties.

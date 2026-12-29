@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data behind “Protecting the service” &middot; Peabody Complaints Archive</title>
+  <meta name="description" content="Data and analysis tables on Housing Ombudsman Service determinations, 2021 to August 2026, behind David Wood's response on the Ombudsman's business plan and fees.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/atom+xml" title="Peabody Complaints Archive - new articles" href="/feed.xml">
+  <link rel="canonical" href="https://peabodytrust.co.uk/data/hos-determinations-2021-2026.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Peabody Complaints Archive">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Data behind “Protecting the service”">
+  <meta property="og:description" content="Data and analysis tables on Housing Ombudsman Service determinations, 2021 to August 2026, behind David Wood's response on the Ombudsman's business plan and fees.">
+  <meta property="og:url" content="https://peabodytrust.co.uk/data/hos-determinations-2021-2026.html">
+  <meta property="og:image" content="https://peabodytrust.co.uk/images/share-default.jpg">
+  <meta property="og:image:alt" content="Peabody Complaints Archive: an independent, resident-run archive of housing complaints and disputes.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Data behind “Protecting the service”">
+  <meta name="twitter:description" content="Data and analysis tables on Housing Ombudsman Service determinations, 2021 to August 2026, behind David Wood's response on the Ombudsman's business plan and fees.">
+  <meta name="twitter:image:alt" content="Peabody Complaints Archive: an independent, resident-run archive of housing complaints and disputes.">
+  <meta name="twitter:image" content="https://peabodytrust.co.uk/images/share-default.jpg">
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --muted: #5c5c5c;
+      --rule: #e2e2e2;
+      --accent: #0b6b6f;
+      --banner-bg: #fff4e5;
+      --banner-ink: #7a4b00;
+      --banner-rule: #e6b566;
+      --maxw: 680px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 18px/1.65 Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: #fdfdfc;
+    }
+    .disclaimer {
+      background: var(--banner-bg);
+      color: var(--banner-ink);
+      border-bottom: 1px solid var(--banner-rule);
+      font: 14px/1.5 system-ui, -apple-system, Arial, sans-serif;
+      text-align: center;
+      padding: 10px 16px;
+    }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+    header.site { padding: 40px 0 18px; border-bottom: 1px solid var(--rule); }
+    header.site h1 { font-size: 26px; line-height: 1.2; margin: 0; }
+    header.site h1 a { color: var(--ink); text-decoration: none; }
+    header.site .independent {
+      display: block; margin: 4px 0 0;
+      font: 11px/1.4 system-ui, -apple-system, Arial, sans-serif;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+    }
+    nav.site {
+      font: 15px/1.5 system-ui, -apple-system, Arial, sans-serif;
+      padding: 14px 0; border-bottom: 1px solid var(--rule);
+    }
+    nav.site a { color: var(--accent); text-decoration: none; margin-right: 16px; }
+    nav.site a:hover { text-decoration: underline; }
+    main { padding: 30px 0 20px; }
+    main h2 { font-size: 27px; line-height: 1.25; margin: 0 0 8px; }
+    main h3 {
+      font: 600 16px/1.4 system-ui, -apple-system, Arial, sans-serif;
+      margin: 26px 0 4px; color: var(--ink);
+    }
+    main p, main li { margin: 0 0 14px; }
+    main ul { padding-left: 22px; }
+    main li { margin-bottom: 6px; }
+    .updated {
+      font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif;
+      color: var(--muted); margin: 0 0 24px;
+    }
+    a { color: var(--accent); }
+    footer.site {
+      font: 14px/1.6 system-ui, -apple-system, Arial, sans-serif;
+      color: var(--muted);
+      padding: 26px 0 60px; border-top: 1px solid var(--rule); margin-top: 24px;
+    }
+    footer.site p { margin: 0 0 10px; }
+    footer.site a { color: var(--accent); }
+
+    /* Skip link and visible focus */
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--accent); color: #fff;
+      padding: 10px 16px; z-index: 100;
+      font: 15px/1.4 system-ui, -apple-system, Arial, sans-serif;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 0; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Print: strip site furniture, keep the evidence */
+    @media print {
+      body { background: #fff; color: #000; font-size: 11.5pt; }
+      .wrap { max-width: none; padding: 0; }
+      nav.site, .share, .backlink, .skip-link,
+      .search-wrap, #search-status, #search-results { display: none !important; }
+      .disclaimer {
+        background: none !important; color: #000 !important;
+        border: 1pt solid #000; padding: 6pt 8pt; margin: 0 0 12pt;
+        font-size: 9.5pt;
+      }
+      header.site { border: 0; padding: 0 0 6pt; }
+      header.site h1, header.site h1 a { color: #000 !important; font-size: 13pt; }
+      footer.site { border-top: 1pt solid #000; font-size: 9pt; color: #000; }
+      a { color: #000; text-decoration: underline; }
+      article.post a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8.5pt; }
+      img.post-header-image { display: none; }
+      .pullquote { border-color: #000; }
+      h1, h2, h3 { page-break-after: avoid; }
+      p, blockquote, li { orphans: 3; widows: 3; }
+      article.post { page-break-before: avoid; }
+    }
+    main h3 { font-size: 17px; }
+    .download {
+      display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+      font: 600 17px/1.3 system-ui, -apple-system, Arial, sans-serif;
+      padding: 14px 22px; border-radius: 4px;
+    }
+    .download:hover { text-decoration: underline; }
+    .file-note {
+      font: 14px/1.5 system-ui, -apple-system, Arial, sans-serif; color: var(--muted);
+      margin: 8px 0 0;
+    }
+    code { font-size: 15px; overflow-wrap: anywhere; }
+  </style>
+  <script data-goatcounter="https://pbcaeditor.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <div class="disclaimer">
+    This is an independent site. It is <strong>not affiliated with, endorsed by, or operated by Peabody Trust</strong>.
+  </div>
+
+  <div class="wrap">
+    <header class="site">
+      <h1><a href="/">Peabody Complaints Archive</a></h1>
+      <span class="independent">Independent resident archive</span>
+    </header>
+
+    <nav class="site">
+      <a href="/">Home</a>
+      <a href="../roundup/">Roundup</a>
+      <a href="../pages/glossary.html">Say that again?</a>
+      <a href="../resources/">Support &amp; resources</a>
+      <a href="../pages/about.html">About</a>
+      <a href="../pages/editorial-policy.html">Editorial policy</a>
+      <a href="../evidence/">Evidence</a>
+      <a href="../pages/corrections.html">Corrections</a>
+      <a href="../pages/contact.html">Contact</a>
+    </nav>
+
+    <main id="content">
+      <h2>Data behind “Protecting the service”</h2>
+      <p class="meta">Housing Ombudsman Service determinations, 2021 to August 2026 &middot; prepared by David Wood, December 2026</p>
+
+      <p>This is the data and analysis behind &ldquo;Protecting the service&rdquo;, a response to the Housing Ombudsman Service (HOS) engagement on its Business Plan 2027-28 and future membership fees.</p>
+
+      <p>
+        <a class="download" href="./hos-determinations-2021-2026-data.zip" download
+           data-goatcounter-click="download/hos-determinations-2021-2026"
+           data-goatcounter-title="Download: HOS determinations data">Download the data</a>
+      </p>
+      <p class="file-note">ZIP file, 1.1 MB (about 12 MB when unpacked). On Windows, right-click the downloaded file and choose &ldquo;Extract All&rdquo;.</p>
+
+      <h3>What is in the package</h3>
+      <ul>
+        <li><code>data/determinations.csv</code>: one row per published determination (18,013 rows), with landlord, decision date and type, key complaint dates, intervals in calendar days and counts of findings.</li>
+        <li><code>data/findings.csv</code>: one row per finding taken from those determinations (40,704 rows), with its type, outcome and whether the landlord was found at fault.</li>
+        <li><code>data/dictionary.csv</code>: what every column in those two files means.</li>
+        <li><code>tables/report-tables.xlsx</code>: every table and chart in the report, sheets T01 to T19, and the funding model, sheets M01 to M07, with an index. The same sheets are also provided as CSV files.</li>
+        <li><code>README.txt</code> and <code>LICENCE.txt</code>: methods, limits and terms of reuse.</li>
+      </ul>
+
+      <h3>Where the data comes from</h3>
+      <p>Every decision the HOS published on its website from 2021 to 28 August 2026 was collected, as the site stood on 27 December 2026: 18,196 reports. Dates, findings, orders and amounts were taken from the published text by script. All figures use the 18,013 eligible determinations; the other 183 were left out because the decision date could not be fixed to an exact day. Each row links to the decision on the HOS website, so any figure can be checked. Data about landlords comes from the Regulator of Social Housing.</p>
+
+      <h3>Limits</h3>
+      <ul>
+        <li>The extraction is automated and provisional. Three reviewers checked 24 randomly chosen cases against the published text; that improves accuracy but does not validate every field in every report.</li>
+        <li>Published determinations equal 36% to 66% of those the HOS reports each quarter since 2024/25.</li>
+        <li>The package does not contain the text of any decision.</li>
+      </ul>
+
+      <h3>Licence and how to cite</h3>
+      <p>The data and analysis are licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0</a>. Regulator of Social Housing data is used under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">Open Government Licence v3.0</a>. Figures taken from HOS publications, and the decision texts the data links to, remain the HOS&rsquo;s. <code>LICENCE.txt</code> in the package sets out which is which.</p>
+      <p>Please cite as: Wood, D. (2026). <em>Data behind &ldquo;Protecting the service&rdquo;: Housing Ombudsman Service determinations, 2021 to August 2026.</em></p>
+
+      <h3>Questions and corrections</h3>
+      <p>If you find a figure that does not match the published decision, please give the case reference. See <a href="../pages/corrections.html">corrections and right of reply</a>.</p>
+    </main>
+
+    <footer class="site">
+      <p>This site is written and run by leaseholders and residents, including members of the Residents' Association. It is independent of Peabody Trust and is not operated by or on behalf of Peabody Trust.</p>
+      <p><a href="https://buttondown.com/pbcaeditor" target="_blank" rel="noopener noreferrer">Email updates</a> &middot; <a href="../feed.xml">RSS feed</a> &middot; <a href="https://www.facebook.com/groups/1720504339678501" target="_blank" rel="noopener noreferrer">Facebook group</a> &middot; <a href="https://x.com/HCAhousing" target="_blank" rel="noopener noreferrer">X</a> &middot; <a href="../pages/privacy.html">Privacy</a> &middot; <a href="../pages/terms.html">Terms of use</a> &middot; <a href="../pages/disclaimer.html">Legal disclaimer</a></p>
+    </footer>
+  </div>
+
+</body>
+</html>

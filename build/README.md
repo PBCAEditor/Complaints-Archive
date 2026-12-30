@@ -322,6 +322,12 @@ and data.
 
 **Guest authors.** Always named, whichever category the piece falls into.
 
+**Header images.** (December 2026, new articles only.) A piece bylined to the Peabody
+Complaints Archive carries an illustration **without** Lee Solder. A piece bylined to David
+Wood features him. Mr Solder is a personification of the average leaseholder, **not** the
+editor: never describe or caption him as David Wood. Header images are 1200x675 JPEG with
+no EXIF.
+
 **Disclosures.** The editor's standing interests are declared once, at
 `/pages/about.html#interests` (December 2026). Do not repeat them under articles. An
 article carries a `p.disclosure` only for an interest particular to its subject. When a

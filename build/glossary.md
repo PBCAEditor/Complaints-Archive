@@ -630,6 +630,46 @@ Monday to Friday, not counting bank holidays. 10 working days is two calendar we
 `#year-notation`
 A financial year, which runs from 1 April to 31 March. 2023/24 means April 2023 to March 2024.
 
+### Determination (Housing Ombudsman)
+`#determination`
+The Housing Ombudsman's formal decision on a complaint it has investigated. It sets out what the Ombudsman found on each part of the complaint and any orders the landlord must carry out. Our articles often call these decisions. The Ombudsman publishes many of them, but not all.
+
+### Finding (Housing Ombudsman)
+`#finding`
+The Ombudsman's conclusion on one part of a complaint. A determination usually makes a finding on the substance of the complaint, such as a repair or a leak, and a separate finding on how the landlord handled the complaint. A finding "on the merits" is about the complaint itself, rather than about whether the Ombudsman can look at it.
+
+### Adverse finding
+`#adverse-finding`
+A finding against the landlord: maladministration, severe maladministration or service failure. A finding of no maladministration, or that the landlord had already offered reasonable redress, is not an adverse finding. See Maladministration.
+
+### Reasonable redress
+`#reasonable-redress`
+A finding that the landlord got something wrong but had already offered enough to put it right before the complaint reached the Ombudsman, so no order is needed on that point. It counts as no fault.
+
+### Order (Housing Ombudsman)
+`#order`
+An instruction in a determination that the landlord must carry out by a set date, such as paying compensation, apologising or doing repairs. Orders are legally binding. The Ombudsman can also make recommendations, which landlords do not have to follow.
+
+### Complaint handling failure order
+`#chfo`
+An order the Ombudsman can issue when a landlord does not follow the Complaint Handling Code or does not give the Ombudsman evidence it asks for. For some failures, such as missing the annual self-assessment submission, it may issue a Complaint Handling Failure Notice instead.
+
+### Referral (to the Housing Ombudsman)
+`#referral`
+Asking the Ombudsman to investigate a complaint once the landlord's complaints procedure has ended. The Ombudsman first checks that it can look at the complaint, and if so the case is accepted for investigation.
+
+### Jurisdiction (Housing Ombudsman)
+`#jurisdiction`
+The kinds of complaint the Ombudsman is allowed to decide. Some fall outside it: disputes over the level of a service charge, for example, go to the First-tier Tribunal (Property Chamber). See First-tier Tribunal.
+
+### Memorandum of understanding
+`#memorandum-of-understanding`
+A written agreement between two public bodies setting out how they work together and share information. The Housing Ombudsman and the Regulator of Social Housing have one.
+
+### Subject access request
+`#subject-access-request`
+A request to an organisation for a copy of the personal information it holds about you, a right under UK data protection law. It is usually free, and the organisation normally has one month to reply.
+
 ## Links
 
 One line per underlined term: `words in the article > anchor`. The first place the words appear gets
@@ -987,4 +1027,34 @@ and a list of [administration charges] > administration-charge
 section 25 of the [Landlord and Tenant Act 1985] > landlord-and-tenant-act
 In its place, a [tribunal] > first-tier-tribunal
 Whether [managing agents] > managing-agent
+```
+
+### ombudsman-waiting-times
+
+```
+[The Housing Ombudsman] is the final arbiter > housing-ombudsman
+that [social landlords] > social-housing
+which hold [40,704 findings] > finding
+In 2021 the [median] wait > median
+escalates straight away to [stage 2] > stage-2-complaint
+23% of [stage 1] responses > stage-1-complaint
+every [extension] > extension
+aims to [determine] 80% > determination
+in [2025/26] > year-notation
+[Referrals] for formal investigation > referral
+Since April 2024 the [Regulator of Social Housing] > regulator
+affects a [grade] > regulatory-judgement
+meets the [consumer standards] > consumer-standards
+when it finds severe [maladministration] > maladministration
+made no [adverse finding] > adverse-finding
+had already offered [reasonable redress] > reasonable-redress
+the [tenant satisfaction measures] they report > tsm
+in the landlord's [returns] > return
+[15 working days] > working-days
+count an extended response as [on time] > on-time
+[carry out its orders] > order
+[complaint handling failure order] > chfo
+[subject access request] > subject-access-request
+[outside its jurisdiction] > jurisdiction
+about the [representativeness] > representative-sample
 ```

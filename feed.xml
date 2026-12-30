@@ -5,9 +5,18 @@
   <link href="https://peabodytrust.co.uk/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://peabodytrust.co.uk/" rel="alternate" type="text/html"/>
   <id>https://peabodytrust.co.uk/</id>
-  <updated>2026-12-27T00:00:00Z</updated>
+  <updated>2026-12-30T00:00:00Z</updated>
   <author><name>David Wood</name></author>
   <rights>This site is independent of Peabody Trust and is not affiliated with, endorsed by, or operated by Peabody Trust.</rights>
+  <entry>
+    <title>Residents now wait 678 days for a Housing Ombudsman decision</title>
+    <link href="https://peabodytrust.co.uk/posts/ombudsman-waiting-times.html" rel="alternate" type="text/html"/>
+    <id>https://peabodytrust.co.uk/posts/ombudsman-waiting-times.html</id>
+    <author><name>Peabody Complaints Archive</name></author>
+    <published>2026-12-30T00:00:00Z</published>
+    <updated>2026-12-30T00:00:00Z</updated>
+    <summary type="text">We analysed 18,013 decisions the Housing Ombudsman published from 2021 to August 2026. The median wait from complaint to decision has risen from 378 days to 678.</summary>
+  </entry>
   <entry>
     <title>The five stories you read most in 2026</title>
     <link href="https://peabodytrust.co.uk/posts/most-read-2026.html" rel="alternate" type="text/html"/>

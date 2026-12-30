@@ -116,6 +116,8 @@ def cross_references(paragraph, anchor):
         "See Consumer standards": "consumer-standards",
         "and Regulator of Social Housing": "regulator",
         "See Housing association": "housing-association",
+        "See Maladministration": "maladministration",
+        "See First-tier Tribunal": "first-tier-tribunal",
         "See Registered provider": "registered-provider",
         "and Right to manage (RTM)": "right-to-manage",
         "See Emergency repair": "emergency-repair",

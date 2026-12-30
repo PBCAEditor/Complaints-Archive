@@ -1,0 +1,34 @@
+{
+  "introduction": {
+    "hash": "468d0719828a57738477ea859d95156e30257e2495ef0da3ba432af424ba7140",
+    "seconds": 62.8
+  },
+  "how-long-the-wait-has-become": {
+    "hash": "9e06d0385e641605abfcc728a5c93bc3ae1f5c37158f239c5862974b3579b187",
+    "seconds": 123.6
+  },
+  "a-queue-that-grows-every-year": {
+    "hash": "be3697425f64e6d4de9b6b7d2bda25b488a74e7634ff7c36c33a2b1b1c0acf2d",
+    "seconds": 71.1
+  },
+  "escalating-still-works": {
+    "hash": "16af6c514de7f7acac1f104de4e00aae19ff4086f6fa2dfd731465b6b90d15a7",
+    "seconds": 113.3
+  },
+  "waiting-for-answers-the-dates-could-give": {
+    "hash": "977f6dc9234b7b96f38195b9fecd2275e50708c879021560a81021f7ffa0b8b1",
+    "seconds": 117.8
+  },
+  "extensions-nobody-checks": {
+    "hash": "30cea997e5ff032a10c5150d39e5e8d93849396c3f68f676b40d8ec7f6dd848d",
+    "seconds": 114.8
+  },
+  "who-checks-that-orders-are-carried-out": {
+    "hash": "66389808ecad5a25a09bf98f5fae0fef46a808d4d06305796808f066add0b08c",
+    "seconds": 85.4
+  },
+  "what-residents-can-do": {
+    "hash": "97bbd55778b3dd058cbf5d85785d743ad18ee163446dbdedfb560af67e4208e6",
+    "seconds": 79.4
+  }
+}

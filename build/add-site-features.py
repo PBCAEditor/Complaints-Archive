@@ -30,6 +30,7 @@ AUTHOR = "David Wood"
 # month-precision (YYYY-MM) so nothing more exact is asserted than the
 # article itself claims.
 POST_DATES = {
+    "ombudsman-waiting-times.html": "2026-12-30",
     "most-read-2026.html": "2026-12-27",
     "leasehold-bill-second-reading.html": "2026-12-16",
     "g15-three-years-of-promises.html": "2026-12-15",
@@ -56,6 +57,7 @@ POST_DATES = {
 }
 
 POST_IMAGES = {
+    "ombudsman-waiting-times.html": "images/ombudsman-waiting-times-header.jpg",
     "most-read-2026.html": "images/most-read-2026-header.jpg",
     "designed-to-cost.html": "images/designed-to-cost-header.jpg",
     "peabody-lift-leverage.html": "images/peabody-lift-leverage-header.jpg",

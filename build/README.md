@@ -322,7 +322,7 @@ and data.
 
 **Guest authors.** Always named, whichever category the piece falls into.
 
-**Header images.** (December 2026, new articles only.) A piece bylined to the Peabody
+**Header images.** (December 2026.) A piece bylined to the Peabody
 Complaints Archive carries an illustration **without** Lee Solder. A piece bylined to David
 Wood features him. Mr Solder is a personification of the average leaseholder, **not** the
 editor: never describe or caption him as David Wood. Header images are 1200x675 JPEG with

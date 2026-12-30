@@ -147,7 +147,7 @@ def build(root: Path):
                + "\n        </ol>\n      </details>\n\n")
 
         # order: title, byline, update, header image, standfirst, contents, body
-        img = re.search(r'(      <img src="\.\./images/[^"]+"[^>]*class="post-header-image">\n)', s)
+        img = re.search(r'(      <img src="\.\./images/[^"]+"[^>]*class="post-header-image"[^>]*>\n)', s)
         sf = re.search(r'(      <p class="standfirst">.*?</p>\n)', s, re.S)
         if img and sf and img.start(1) > sf.start(1):
             # image currently sits after the standfirst: move it above

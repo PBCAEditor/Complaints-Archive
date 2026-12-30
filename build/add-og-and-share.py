@@ -23,6 +23,11 @@ DEFAULT_IMG = "images/share-default.jpg"
 
 # Articles that have their own header image; others fall back to DEFAULT_IMG.
 POST_IMAGES = {
+    "g15-three-years-of-promises.html": "images/three-years-of-promises-header.jpg",
+    "worst-housing-association.html": "images/worst-housing-association-header.jpg",
+    "shared-ownership-incentives.html": "images/shared-ownership-incentives-header.jpg",
+    "mould-maggots-and-mismanagement.html": "images/mould-maggots-and-mismanagement-header.jpg",
+    "tenant-satisfaction-surveys.html": "images/tenant-satisfaction-surveys-header.jpg",
     "ombudsman-waiting-times.html": "images/ombudsman-waiting-times-header.jpg",
     "most-read-2026.html": "images/most-read-2026-header.jpg",
     "designed-to-cost.html": "images/designed-to-cost-header.jpg",

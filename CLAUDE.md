@@ -49,8 +49,9 @@ Never delete `CNAME`, `.nojekyll` or the `google*.html` verification file.
    `add-site-features.py` if it has its own header image (1200x675 JPEG, no EXIF);
    `POST_UPDATED` in `build-feed.py` for substantive updates; `sitemap.xml`; and the
    article list in `index.html`.
-4. Regenerate: `build-search-index.py .`, `build-feed.py .`, `add-contents-box.py .`
-   (run from the repo root). Re-running the scripts must leave the article unchanged.
+4. Regenerate: `build-search-index.py .`, `build-feed.py .`, `add-contents-box.py .`, then
+   `add-side-column.py .` last (run from the repo root; give a new article its "Read next"
+   list first). Re-running the scripts must leave the article unchanged.
 5. Run `python build/check-site.py .` (expect 0 blocking; the `build/` items are CHECKs).
 6. Preview locally with `python -m http.server 8765 --bind 127.0.0.1`, look at the page,
    then stop the server.

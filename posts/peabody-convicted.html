@@ -301,6 +301,108 @@
     }
     section.emailupdates button:hover { text-decoration: underline; }
     @media print { section.emailupdates { display: none !important; } }
+    /* listen:css */
+    article.post nav.listen {
+      margin: 26px 0 30px; padding: 14px 0 12px;
+      border-top: 2px solid var(--accent); border-bottom: 1px solid var(--rule);
+      font: 16px/1.5 system-ui, -apple-system, Arial, sans-serif;
+    }
+    nav.listen .listen-head {
+      font: 600 13px/1.3 system-ui, -apple-system, Arial, sans-serif; margin: 0 0 10px;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
+    }
+    nav.listen .listen-about { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+    nav.listen .play-all {
+      font: 600 16px/1.3 system-ui, -apple-system, Arial, sans-serif; cursor: pointer;
+      padding: 8px 18px; border: 0; border-radius: 5px; background: var(--accent); color: #fff;
+    }
+    nav.listen .play-all[hidden], nav.listen audio[hidden] { display: none; }
+    nav.listen audio { display: block; width: 100%; margin: 10px 0 0; }
+    nav.listen .now { margin: 6px 0 0; font-size: 14px; color: var(--muted); min-height: 1.4em; }
+    nav.listen ol { margin: 4px 0 0; padding-left: 26px; }
+    nav.listen .takeaways { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); }
+    nav.listen .takeaways-head { margin: 0 0 6px; font-weight: 700; }
+    nav.listen .takeaways ul { margin: 0; padding-left: 20px; }
+    article.post nav.listen li { margin: 0 0 6px; }
+    nav.listen li a.sec { text-decoration: none; margin-right: 8px; }
+    nav.listen li a.sec:hover { text-decoration: underline; }
+    nav.listen li.current a.sec { font-weight: 700; }
+    nav.listen a.play {
+      display: inline-block; white-space: nowrap; text-decoration: none;
+      font-size: 13px; line-height: 1.4; padding: 2px 10px;
+      border: 1px solid var(--accent); border-radius: 999px; color: var(--accent);
+    }
+    nav.listen a.play:hover, nav.listen li.current a.play { background: var(--accent); color: #fff; }
+    nav.listen a.play::after { content: none; }
+    @media print { article.post nav.listen { display: none; } }
+    /* listen:css-end */
+    /* rail:css */
+    .with-rail { position: relative; }
+    .rail { display: none; }
+    .rail-head, .read-next-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+    .rail ul, .read-next ul { list-style: none; margin: 0; padding: 0; }
+    .rail li { margin: 0; }
+    .rail a, .read-next a { text-decoration: none; }
+    .rail a:hover, .rail a:focus-visible, .read-next a:hover { text-decoration: underline; }
+    .rail a::after, .read-next a::after { content: none; }
+    .rail-block { border-top: 2px solid var(--rule); padding-top: 12px; margin-bottom: 22px; }
+    .rail .toc li { display: flex; align-items: center; gap: 6px; }
+    .rail .toc li a { flex: 1; display: block; padding: 4px 0 4px 10px; border-left: 3px solid transparent; color: var(--muted); }
+    .rail .toc li a[aria-current="true"] { border-left-color: var(--accent); color: var(--accent); font-weight: 600; }
+    .rail .toc button { flex: none; min-width: 58px; height: 24px; margin: 0; padding: 0 7px; border-radius: 12px;
+      border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer;
+      font: 11px/1 system-ui, -apple-system, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+    .rail .toc button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+    .rail .playrow { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+    .rail .toc .playrow button { min-width: 0; height: auto; border-radius: 4px; padding: 8px 14px;
+      font: 600 13px/1.2 system-ui, -apple-system, Arial, sans-serif; background: var(--accent); color: #fff; }
+    .rail .playrow span { font-size: 13px; color: var(--muted); }
+    .rail audio { display: block; width: 100%; height: 36px; margin: 0 0 8px; }
+    .rail audio[hidden] { display: none; }
+    .rail .gloss-side { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+    .rail .next li { padding: 5px 0; }
+    .rail form { display: flex; gap: 6px; }
+    .rail input { box-sizing: border-box; flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid #b9b9b9;
+      border-radius: 4px; font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
+    .rail form button { padding: 7px 10px; border: 0; border-radius: 4px; cursor: pointer; background: var(--accent);
+      color: #fff; font: 600 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
+    .rail .small { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 8px 0 0; }
+    .read-next { border-top: 2px solid var(--accent); padding-top: 14px; margin: 30px 0 0;
+      font: 16px/1.45 system-ui, -apple-system, Arial, sans-serif; }
+    .read-next li { margin: 0 0 10px; }
+    nav.listen details.listen-sections { margin: 12px 0 0; }
+    nav.listen details.listen-sections summary { cursor: pointer; color: var(--accent); padding: 4px 0; }
+    .pause-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: 12px;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #fff; border-top: 2px solid var(--accent);
+      font: 14px/1.35 system-ui, -apple-system, Arial, sans-serif; }
+    .pause-bar[hidden] { display: none; }
+    .pause-bar button { flex: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: 15px;
+      border: 0; background: var(--accent); color: #fff; }
+    .pause-bar button.close { background: transparent; color: var(--muted); font-size: 22px; }
+    .pause-bar .what { flex: 1; min-width: 0; }
+    .pause-bar .what span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pause-bar .time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    body.has-pause-bar { padding-bottom: 68px; }
+    @media (min-width: 1240px) {
+      .rail { display: block; position: absolute; top: 34px; bottom: 0; left: calc(100% + 40px); width: 240px; }
+      .rail-inner { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto;
+        font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
+      nav.listen.in-rail .listen-head, nav.listen.in-rail .listen-about, nav.listen.in-rail .play-all,
+      nav.listen.in-rail .now, nav.listen.in-rail details.listen-sections,
+      nav.listen.in-rail.no-takeaways { display: none; }
+      .pause-bar { display: none; }
+      body.has-pause-bar { padding-bottom: 0; }
+    }
+    @media (min-width: 1320px) { .rail { width: 270px; } }
+    @media (max-height: 760px) {
+      .rail-block { padding-top: 8px; margin-bottom: 12px; }
+      .rail .toc li a { padding-top: 2px; padding-bottom: 2px; }
+      .rail .toc button { height: 22px; }
+    }
+    .rail .dropped { display: none; }
+    @media print { .rail, .read-next, .pause-bar { display: none !important; } }
+    /* rail:css-end */
   </style>
   <script data-goatcounter="https://pbcaeditor.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
@@ -358,23 +460,32 @@
       <a href="../pages/contact.html">Contact</a>
     </nav>
 
+    <!-- rail:open --><div class="with-rail">
     <article class="post" id="content">
       <h1>Peabody Broke the Law. A Resident Had to Prosecute It.</h1>
       <p class="byline">By David Wood &middot; <time datetime="2026-08-16">Published 16 August 2026</time></p>
       <p class="updated">Substantively updated <time datetime="2026-10-09">9 October 2026</time>: Peabody's review of 4 November 2025, quoted below, is now published, in redacted form, in the <a href="../evidence/#independent-review">evidence log</a>. Previously updated <time datetime="2026-09-04">4 September 2026</time>: restructured, Rushanara Ali MP's response to our request for comment incorporated into the article, and a closing section on what would give the law teeth.</p>
       <img src="../images/conviction-header.jpg" alt="Peabody Complaints Archive: report on Peabody's section 25 conviction" class="post-header-image">
       <p class="standfirst">After nearly two years of unanswered requests, failed complaints and inaccurate assurances to an MP, a leaseholder took one of England's largest housing associations to court. Peabody pleaded guilty. Some of the information is still missing.</p>
-      <details class="contents">
-        <summary>In this article</summary>
+      <!-- listen:start (written by build/make-audio.py) -->
+      <nav class="listen" aria-labelledby="listen-heading">
+        <p class="listen-head" id="listen-heading">In this article</p>
+        <p class="listen-about">Listen to it: about 13 minutes.</p>
+        <button type="button" class="play-all" hidden>&#9654;&#65038; Play all</button>
+        <audio controls preload="none" hidden></audio>
+        <p class="now" aria-live="polite"></p>
         <ol>
-          <li><a href="#peabody-told-an-mp-it-had-followed-the-law-this-was-not-true">Peabody told an MP it had followed the law. This was not true.</a></li>
-          <li><a href="#the-council-did-nothing-then-the-court-got-the-law-wrong">The council did nothing. Then the court got the law wrong.</a></li>
-          <li><a href="#the-information-peabody-was-legally-required-to-provide">The information Peabody was legally required to provide</a></li>
-          <li><a href="#peabody-created-the-evidence-against-itself">Peabody created the evidence against itself</a></li>
-          <li><a href="#a-fine-small-enough-to-ignore">A fine small enough to ignore</a></li>
-          <li><a href="#will-the-housing-sector-look-the-other-way">Will the housing sector look the other way?</a></li>
+          <li><a class="sec" href="#content">Introduction</a> <a class="play" href="../audio/peabody-convicted/introduction.mp3" aria-label="Play section 1: Introduction"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 1:29</a></li>
+          <li><a class="sec" href="#peabody-told-an-mp-it-had-followed-the-law-this-was-not-true">Peabody told an MP it had followed the law. This was not true.</a> <a class="play" href="../audio/peabody-convicted/peabody-told-an-mp-it-had-followed-the-law-this-was-not-true.mp3" aria-label="Play section 2: Peabody told an MP it had followed the law. This was not true."><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 2:13</a></li>
+          <li><a class="sec" href="#the-council-did-nothing-then-the-court-got-the-law-wrong">The council did nothing. Then the court got the law wrong.</a> <a class="play" href="../audio/peabody-convicted/the-council-did-nothing-then-the-court-got-the-law-wrong.mp3" aria-label="Play section 3: The council did nothing. Then the court got the law wrong."><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 1:04</a></li>
+          <li><a class="sec" href="#the-information-peabody-was-legally-required-to-provide">The information Peabody was legally required to provide</a> <a class="play" href="../audio/peabody-convicted/the-information-peabody-was-legally-required-to-provide.mp3" aria-label="Play section 4: The information Peabody was legally required to provide"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 1:18</a></li>
+          <li><a class="sec" href="#peabody-created-the-evidence-against-itself">Peabody created the evidence against itself</a> <a class="play" href="../audio/peabody-convicted/peabody-created-the-evidence-against-itself.mp3" aria-label="Play section 5: Peabody created the evidence against itself"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 1:18</a></li>
+          <li><a class="sec" href="#a-fine-small-enough-to-ignore">A fine small enough to ignore</a> <a class="play" href="../audio/peabody-convicted/a-fine-small-enough-to-ignore.mp3" aria-label="Play section 6: A fine small enough to ignore"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 1:13</a></li>
+          <li><a class="sec" href="#will-the-housing-sector-look-the-other-way">Will the housing sector look the other way?</a> <a class="play" href="../audio/peabody-convicted/will-the-housing-sector-look-the-other-way.mp3" aria-label="Play section 7: Will the housing sector look the other way?"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 2:34</a></li>
+          <li><a class="sec" href="#proposals-heading">Four changes that would give the law teeth</a> <a class="play" href="../audio/peabody-convicted/proposals-heading.mp3" aria-label="Play section 8: Four changes that would give the law teeth"><span class="icon" aria-hidden="true">&#9654;&#65038;</span> <span class="word">Play</span> 1:19</a></li>
         </ol>
-      </details>
+      </nav>
+      <!-- listen:end -->
 
       <p class="lead">On 11 August 2026, one of England's largest housing associations admitted breaking the law.</p>
       <p>Peabody pleaded guilty at Thames Magistrates' Court to failing, without reasonable excuse, to provide legally required service-charge information. It was fined &pound;1,000, plus a &pound;400 victim surcharge.</p>
@@ -446,7 +557,36 @@
         </ol>
       </section>
     </article>
+    <!-- rail:start -->
+    <aside class="rail" aria-label="Article guide">
+      <div class="rail-inner">
+        <div class="rail-block toc">
+          <p class="rail-head">In this article</p>
+          <ul><li><a href="#peabody-told-an-mp-it-had-followed-the-law-this-was-not-true">Peabody told an MP it had followed the law. This was not true.</a></li><li><a href="#the-council-did-nothing-then-the-court-got-the-law-wrong">The council did nothing. Then the court got the law wrong.</a></li><li><a href="#the-information-peabody-was-legally-required-to-provide">The information Peabody was legally required to provide</a></li><li><a href="#peabody-created-the-evidence-against-itself">Peabody created the evidence against itself</a></li><li><a href="#a-fine-small-enough-to-ignore">A fine small enough to ignore</a></li><li><a href="#will-the-housing-sector-look-the-other-way">Will the housing sector look the other way?</a></li><li><a href="#proposals-heading">Four changes that would give the law teeth</a></li></ul>
+        </div>
+        <div class="rail-block next">
+          <p class="rail-head">Read next</p>
+          <ul><li><a href="mission-almost-impossible.html">Mission (Almost) Impossible: The Librarian Taking Her Landlord to Criminal Court</a></li><li><a href="service-charge-abuse.html">Service Charge Abuse: Getting Answers and Organising Residents</a></li><li><a href="does-it-cost-4000-to-ask-peabody.html">Does It Cost &pound;4,000 to Ask Peabody What You Are Paying For?</a></li></ul>
+        </div>
+        <div class="rail-block signup-block">
+          <p class="rail-head">New articles by email</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/pbcaeditor" method="post" target="_blank">
+            <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Your email address">
+            <button type="submit">Subscribe</button>
+          </form>
+          <p class="small">Sign-up is run by Buttondown. See the <a href="../pages/privacy.html#email-updates">privacy notice</a>.</p>
+        </div>
+      </div>
+    </aside>
+    </div>
+    <!-- rail:end -->
 
+    <!-- readnext:start -->
+    <nav class="read-next" aria-label="Read next">
+      <p class="read-next-head">Read next</p>
+      <ul><li><a href="mission-almost-impossible.html">Mission (Almost) Impossible: The Librarian Taking Her Landlord to Criminal Court</a></li><li><a href="service-charge-abuse.html">Service Charge Abuse: Getting Answers and Organising Residents</a></li><li><a href="does-it-cost-4000-to-ask-peabody.html">Does It Cost &pound;4,000 to Ask Peabody What You Are Paying For?</a></li></ul>
+    </nav>
+    <!-- readnext:end -->
     <section class="emailupdates" aria-labelledby="email-updates-heading">
       <h2 id="email-updates-heading">New articles by email</h2>
       <p>Get a short email when a new article is published. Sign-up is run by Buttondown, a US email service: when you press Subscribe, your address is sent to Buttondown, which emails you to confirm it. Every email has an unsubscribe link, and your address is used for nothing else. See the <a href="../pages/privacy.html#email-updates">privacy notice</a>.</p>
@@ -499,6 +639,239 @@
           window.prompt('Copy this link:', url);
         }
       });
+    });
+  </script>
+  <script id="listen-script">
+    /* Section player. Our own code: no cookies, no storage, nothing sent before a press of play. */
+    (function () {
+      var box = document.querySelector('nav.listen');
+      if (!box) return;
+      var audio = box.querySelector('audio');
+      var all = box.querySelector('.play-all');
+      var now = box.querySelector('.now');
+      var plays = [].slice.call(box.querySelectorAll('a.play'));
+      var current = -1;
+      var runAll = false;
+      var slug = location.pathname.split('/').pop().replace('.html', '');
+      var begun = false;
+
+      /* GoatCounter, the site's cookie-free statistics, counts a press of play.
+         Nothing is sent before then, and nothing that identifies anyone. */
+      function count(path, title) {
+        try {
+          if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: path + '/' + slug, title: title, event: true });
+          }
+        } catch (e) {}
+      }
+
+      function title(i) { return plays[i].parentNode.querySelector('.sec').textContent; }
+
+      function paint() {
+        var playing = !audio.paused && !audio.ended;
+        plays.forEach(function (a, i) {
+          var on = i === current && playing;
+          a.querySelector('.icon').textContent = on ? '\u275A\u275A' : '\u25B6\uFE0E';
+          a.querySelector('.word').textContent = on ? 'Pause' : 'Play';
+          a.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' section ' + (i + 1) + ': ' + title(i));
+          a.parentNode.classList.toggle('current', i === current);
+        });
+        all.textContent = runAll && playing ? '\u275A\u275A Pause' : '\u25B6\uFE0E Play all';
+      }
+
+      function start(i) {
+        current = i;
+        audio.src = plays[i].getAttribute('href');
+        audio.hidden = false;
+        now.textContent = 'Section ' + (i + 1) + ' of ' + plays.length + ': ' + title(i);
+        var p = audio.play();
+        if (p) p.catch(function () { paint(); });
+        paint();
+      }
+
+      function toggle() { if (audio.paused) audio.play(); else audio.pause(); }
+
+      plays.forEach(function (a, i) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (i === current && !audio.ended) { toggle(); return; }
+          runAll = false;
+          count('listen-section/' + (i + 1), 'Listen: section');
+          start(i);
+        });
+      });
+
+      all.addEventListener('click', function () {
+        var finished = audio.ended && current === plays.length - 1;
+        if (runAll && current >= 0 && !finished) { toggle(); return; }
+        runAll = true;
+        start(0);
+      });
+
+      audio.addEventListener('play', function () {
+        if (!begun) { begun = true; count('listen-start', 'Listen: started'); }
+        paint();
+      });
+      audio.addEventListener('pause', paint);
+      audio.addEventListener('ended', function () {
+        if (runAll && current + 1 < plays.length) { start(current + 1); return; }
+        if (runAll) count('listen-end', 'Listen: played to the end');
+        runAll = false;
+        paint();
+      });
+
+      all.hidden = false;
+      paint();
+    })();
+  </script>
+  <script id="rail-script">
+    /* Side column: no cookies, no storage, no requests of its own. */
+    document.addEventListener('DOMContentLoaded', function () {
+      var list = document.querySelector('.rail .toc ul');
+      var links = list ? [].slice.call(list.querySelectorAll('a')) : [];
+      function mark() {
+        var current = null;
+        links.forEach(function (a) {
+          var h = document.getElementById(a.hash.slice(1));
+          if (h && h.getBoundingClientRect().top < 140) current = a;
+        });
+        links.forEach(function (a) {
+          if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+      }
+      addEventListener('scroll', mark, { passive: true });
+      mark();
+
+      /* If the column is taller than the window, leave out the sign-up box, then
+         "Read next". Both are also at the foot of the article. */
+      var inner = document.querySelector('.rail-inner');
+      function fit() {
+        var spare = [inner.querySelector('.signup-block'), inner.querySelector('.next')].filter(Boolean);
+        spare.forEach(function (b) { b.classList.remove('dropped'); });
+        spare.forEach(function (b) {
+          if (inner.scrollHeight > inner.clientHeight) b.classList.add('dropped');
+        });
+      }
+      addEventListener('resize', fit);
+      fit();
+
+      var box = document.querySelector('nav.listen');
+      var ol = box && box.querySelector('ol');
+      var toc = document.querySelector('.rail .toc');
+      if (!box || !inner) return;
+      var audio = box.querySelector('audio'), all = box.querySelector('.play-all'), now = box.querySelector('.now');
+
+      /* The side buttons press the ones in the listening box, so there is one player
+         and the listening counts stay as they were. */
+      var pairs = [];
+      function makeButton(source) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.addEventListener('click', function () { source.click(); });
+        pairs.push([b, source]);
+        return b;
+      }
+      [].slice.call(ol ? ol.querySelectorAll('li') : []).forEach(function (row) {
+        var sec = row.querySelector('.sec'), play = row.querySelector('a.play');
+        var link = links.filter(function (a) { return a.hash === sec.hash; })[0];
+        if (!link) {
+          var li = document.createElement('li');
+          link = document.createElement('a');
+          link.href = sec.getAttribute('href');
+          link.textContent = sec.textContent;
+          li.appendChild(link);
+          list.insertBefore(li, list.firstChild);
+          links.unshift(link);
+        }
+        if (play) link.parentNode.appendChild(makeButton(play));
+      });
+
+      var playRow = document.createElement('div');
+      playRow.className = 'playrow';
+      playRow.appendChild(makeButton(all));
+      var length = document.createElement('span');
+      length.textContent = box.querySelector('.listen-about').textContent.replace('Listen to it: about', 'About');
+      playRow.appendChild(length);
+      toc.insertBefore(playRow, list);
+
+      function sync() {
+        pairs.forEach(function (p) {
+          var b = p[0], source = p[1], text, label, on;
+          if (source === all) {
+            text = source.textContent;
+            on = text.indexOf('Pause') !== -1;
+            label = on ? 'Pause' : 'Play all';
+          } else {
+            var time = (source.textContent.match(/\d+:\d\d/) || [''])[0];
+            text = source.querySelector('.icon').textContent + ' ' + time;
+            label = source.getAttribute('aria-label') + ', ' + time;
+            on = label.indexOf('Pause') === 0;
+          }
+          if (b.textContent !== text) b.textContent = text;
+          b.setAttribute('aria-label', label);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      new MutationObserver(sync).observe(box, { subtree: true, childList: true, attributes: true, characterData: true });
+      sync();
+
+      /* Phones: the section list folds away, "Play all" stays in view. */
+      if (ol) {
+        var fold = document.createElement('details');
+        fold.className = 'listen-sections';
+        var summary = document.createElement('summary');
+        summary.textContent = 'Choose a section';
+        ol.parentNode.insertBefore(fold, ol);
+        fold.appendChild(summary);
+        fold.appendChild(ol);
+      }
+
+      /* One audio element: it moves into the side column when there is one. */
+      box.classList.add('in-rail');
+      if (!box.querySelector('.takeaways')) box.classList.add('no-takeaways');
+      var wide = matchMedia('(min-width: 1240px)');
+      var home = document.createComment('player');
+      audio.parentNode.insertBefore(home, audio);
+      function place() {
+        if (wide.matches) toc.insertBefore(audio, list);
+        else box.insertBefore(audio, home.nextSibling);
+        fit();
+      }
+      wide.addEventListener('change', place);
+      place();
+
+      /* A pause bar at the foot of a narrow screen, only after a press of play
+         and only while the main player is out of view. */
+      var bar = document.createElement('div');
+      bar.className = 'pause-bar';
+      bar.hidden = true;
+      bar.setAttribute('role', 'region');
+      bar.setAttribute('aria-label', 'Audio player');
+      bar.innerHTML = '<button type="button" class="toggle"></button><div class="what"><span class="name"></span>' +
+        '<span class="time"></span></div><button type="button" class="close" aria-label="Stop and close">\u00d7</button>';
+      document.body.appendChild(bar);
+      var toggle = bar.querySelector('.toggle'), started = false, inView = false;
+      function clock(s) {
+        if (!isFinite(s)) return '0:00';
+        return Math.floor(s / 60) + ':' + ('0' + Math.floor(s % 60)).slice(-2);
+      }
+      function show() {
+        var on = started && !inView;
+        bar.hidden = !on;
+        document.body.classList.toggle('has-pause-bar', on);
+        toggle.textContent = audio.paused ? '\u25B6\uFE0E' : '\u275A\u275A';
+        toggle.setAttribute('aria-label', audio.paused ? 'Play' : 'Pause');
+        bar.querySelector('.name').textContent = now ? now.textContent : 'Listening to this article';
+        bar.querySelector('.time').textContent = clock(audio.currentTime) + ' / ' + clock(audio.duration);
+      }
+      toggle.addEventListener('click', function () { if (audio.paused) audio.play(); else audio.pause(); });
+      bar.querySelector('.close').addEventListener('click', function () { audio.pause(); started = false; show(); });
+      audio.addEventListener('play', function () { started = true; show(); fit(); });
+      ['pause', 'timeupdate', 'loadedmetadata'].forEach(function (n) { audio.addEventListener(n, show); });
+      audio.addEventListener('ended', function () {
+        setTimeout(function () { if (audio.paused) { started = false; show(); } }, 300);
+      });
+      new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; show(); }).observe(audio);
     });
   </script>
 </body>

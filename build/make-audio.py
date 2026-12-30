@@ -113,7 +113,7 @@ class Article(HTMLParser):
             return
         if self.skip or tag not in READ_TAGS:
             return
-        if {"table-note", "byline", "updated", "gloss-note", "source"} & set(cls):
+        if {"table-note", "byline", "updated", "gloss-note", "source", "related"} & set(cls):
             return
         kind = next((c for c in ("q", "note", "pca-note") if c in cls), tag)
         self.current = [kind, [], a.get("id")]
@@ -396,7 +396,7 @@ def build_box(sections, slug, whole=None):
     lines = ['      <!-- listen:start (written by build/make-audio.py) -->',
              '      <nav class="listen" aria-labelledby="listen-heading">',
              '        <p class="listen-head" id="listen-heading">In this article</p>',
-             f'        <p class="listen-about">Listen to it: about {total} minutes, read by a computer-generated voice.</p>',
+             f'        <p class="listen-about">Listen to it: about {total} minutes.</p>',
              '        <button type="button" class="play-all" hidden>&#9654;&#65038; Play all</button>']
     if whole:
         lines += [f'        <audio controls preload="none" src="../audio/{slug}/{WHOLE}.mp3"></audio>',

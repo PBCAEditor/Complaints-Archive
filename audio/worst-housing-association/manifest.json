@@ -1,0 +1,42 @@
+{
+  "introduction": {
+    "hash": "a6d76011073409a327363e553baf98e05232c332613c8dec3fb488113c4773fc",
+    "seconds": 75.2
+  },
+  "the-raw-ombudsman-count": {
+    "hash": "f0a78400bd57468adac061c74acc1e1b3621041b1a3e070d24be99905cee3db5",
+    "seconds": 60.2
+  },
+  "count-the-homes": {
+    "hash": "3e7bd830598698ee48f88ea281a50b9b6a754a5624d673c0086bd5a803024a0d",
+    "seconds": 76.3
+  },
+  "ask-the-regulator": {
+    "hash": "a0153697a00813d0803a2f16157245d8d89ac91d6da68a7331a7f14060e2acaa",
+    "seconds": 94.8
+  },
+  "where-the-results-converge": {
+    "hash": "30cd2b5713c078243032c45ce7cbd0c0090ac53825e7ded7a23879e0fa01032b",
+    "seconds": 33.4
+  },
+  "notting-hill-genesis": {
+    "hash": "d131c584da7f8d181dacd78555a4de6b21dd2d1b5d913abf24bfb76b790de17c",
+    "seconds": 38.7
+  },
+  "octavia-housing": {
+    "hash": "9e92dd9440ff54173a8418435a8c9806c0377adaa2ccabe47d9ee80e508426fd",
+    "seconds": 30.0
+  },
+  "peabody": {
+    "hash": "24b4e069c6545a5027abf47905b8465affe6d15b6c0ce8e9a4ebbf9ec70462b6",
+    "seconds": 46.2
+  },
+  "three-c3-providers-not-identified-by-the-ombudsman-top-fives": {
+    "hash": "82608100fc66925780b08d06c688a68eb7abf12b8698a648a15f18399a5f5479",
+    "seconds": 31.2
+  },
+  "so-which-is-englands-worst-housing-association": {
+    "hash": "6497c741d69e8d1973fcc0c0dd199258bc0ab3b553772339951bd4f06c868539",
+    "seconds": 105.6
+  }
+}

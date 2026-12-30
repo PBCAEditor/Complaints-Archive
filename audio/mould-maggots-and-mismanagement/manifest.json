@@ -1,0 +1,34 @@
+{
+  "introduction": {
+    "hash": "58d0a655b02f522fc25e2beba5afb42507825026e28155d23a8674bdf6cb565b",
+    "seconds": 102.5
+  },
+  "mariams-story": {
+    "hash": "abd9cc52bfe86e04d251f144c6b8072eaac3b6aa7d8be53377158a98085c71c5",
+    "seconds": 142.5
+  },
+  "what-the-wider-data-shows-repairs": {
+    "hash": "c36a22e060fae9dd4d60a113ee6f4912a3fdf85cc7de5a0a5c2e08c51f7802ae",
+    "seconds": 81.0
+  },
+  "esters-story": {
+    "hash": "d7f8ba9f69b2b87fe369e12933e9e25c5f5970baeed7d94893373e022e73c284",
+    "seconds": 112.6
+  },
+  "what-the-wider-data-shows-antisocial-behaviour": {
+    "hash": "146d245ee239f5b0c163628f8dfa50489f3caaa121721f1a26e3a2a3488dba40",
+    "seconds": 72.3
+  },
+  "susans-story": {
+    "hash": "acd7dadb4a4086b2dee6ffee0b5e190af8daaf2d05c3ef5593af0eeaa097bf37",
+    "seconds": 120.8
+  },
+  "what-the-wider-data-shows-complaint-handling": {
+    "hash": "5e2c04c2c0ada373a3bb597785a7a452d790bf7b36d9dcc892207f58e668b7db",
+    "seconds": 105.6
+  },
+  "conclusion": {
+    "hash": "9a42bed53fb17be8b23e8fa1598ff7840f631b53aa7ce6208b4cb25d9cee9c89",
+    "seconds": 94.0
+  }
+}

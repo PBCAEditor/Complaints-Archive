@@ -103,7 +103,8 @@ file** — typing `resources/index.html` makes the folder. There is no separate
 5. Add its `<loc>` to `sitemap.xml`.
 6. Add an entry to the article list on `index.html`.
 7. Regenerate: `python3 build-search-index.py .`, `python3 build-feed.py .` and
-   `python3 add-contents-box.py .`
+   `python3 add-contents-box.py .`. Then give the article its "Read next" list and run
+   `add-side-column.py` (section 17).
 8. Run the site check (§5).
 9. Upload the article, plus `index.html`, `sitemap.xml`, `feed.xml` and
    `search-index.json`.
@@ -130,6 +131,7 @@ They need Python 3 and the packages in `requirements.txt`:
 | `add-og-and-share.py` | Adds Open Graph, Twitter and canonical tags, and the share row, to pages that lack them | New page added |
 | `add-site-features.py` | Adds favicon and feed links, print styles, skip link, `<time>` and JSON-LD | New page added |
 | `add-contents-box.py` | Adds an "In this article" box to posts with 5+ sections, the sign-up box to the end of every post, the "Email updates", "RSS feed", "Facebook group" and "X" links to every footer (plain links, never embeds), and the "Roundup" link to every navigation bar | New article or page added |
+| `add-side-column.py` | Writes the side column, the "Read next" lists, side play buttons and the phone pause bar into articles (§17) | Last, after any of the article scripts |
 | `new-roundup.py` | Starts a Housing news roundup issue from `roundup-template.html` (§12) | Each week's issue |
 | `build-roundup-index.py` | Rebuilds `/roundup/` and the homepage "Latest roundup" pointer, and keeps the roundup entries in `sitemap.xml` (§12) | Each issue added |
 | `check-site.py` | Pre-publication checks (§5), including the roundup rules (§12) | Before every upload |
@@ -649,7 +651,8 @@ the live page's date in the source line.
 ## 13. Listening to articles
 
 An article can have a "Listen" box in place of "In this article": play buttons for each
-section and "Play all". So far `g15-three-years-of-promises` and `tenant-satisfaction-surveys` have one.
+section and "Play all". Besides new articles, the stories in the 2026 most-read piece have one
+(December 2026). Other older articles do not.
 Housing news roundup issues have the single-recording form (`--play-all-only`, below).
 
 The recordings are made on the editor's PC by `build/make-audio.py`, using the free
@@ -708,7 +711,8 @@ marks were small "?" links; the editor found them obtrusive.)
 ## 15. Article format on trial (from December 2026)
 
 The editor is trying out four rules, on **new articles only**. Do not apply them to older
-articles while this is a trial. (The audio and marks already on some of them stay.)
+articles while this is a trial, except audio where the editor asks for it. (The audio and marks
+already on some of them stay.)
 
 1. **Listening:** a computer-read version, section by section (section 13).
 2. **Plain English:** dotted underlines linking to "Say that again?", none in the standfirst (section 14).
@@ -732,3 +736,25 @@ articles while this is a trial. (The audio and marks already on some of them sta
 - **`check-site.py` does not look inside a `.zip`.** Before publishing or replacing one,
   unpack it somewhere outside the repository and check every file, spreadsheets included,
   for the building name, postcodes, staff names, email addresses and author properties.
+
+## 17. The side column and "Read next" (December 2026)
+
+`python build/add-side-column.py .` writes these into every article except the two pieces of
+written evidence and the open letter (`PLAIN` in the script):
+
+- **Wide screens (1240px and up):** a column in the right margin with the section links, the
+  player and play buttons on narrated articles, the dotted-underline note, "Read next" and a
+  sign-up box. The "In this article" box under the standfirst is hidden there; key takeaways
+  stay. On short windows the sign-up box, then "Read next", drop out of the column (both are
+  still at the foot of the article).
+- **Narrower screens:** no column. The listening box keeps "Play all", with the sections folded
+  under "Choose a section", and a pause bar appears at the foot of the screen after a press of
+  play.
+- **Read next:** three links, chosen by the editor, in `READ_NEXT`. For a new article, propose
+  its three and which older lists it should join, and let the editor decide. Every article
+  should be recommended by at least one other. The most-read piece has no list.
+
+Do not edit the marked blocks in a page by hand; change the script and run it again. It runs
+last, because it reads the headings, listening box and glossary note the other scripts write.
+The column sits beside the `<article>`, not inside it, so search, narration and the glossary
+ignore it.

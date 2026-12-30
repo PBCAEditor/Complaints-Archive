@@ -127,6 +127,7 @@ They need Python 3 and the packages in `requirements.txt`:
 | `build-feed.py` | Rebuilds `feed.xml`, newest first, and the article links on `404.html` (the popular ones are `POPULAR` in the script) | Any article added, or a date changed |
 | `build-guide-page.py` | Builds `/resources/requesting/index.html`, `guide.html` and `s21-guide.txt` from the guide sources | Guide text or version changed |
 | `build-prosecution-pages.py` | Builds the four section 25 guide pages and the `/resources/` hub | Prosecution text, or the hub copy, changed |
+| `build-awaabs-page.py` | Builds `/resources/awaabs-law/` from `awaabs-law.md` (§6) | Text changed, or the three-monthly check |
 | `split-prosecution-docs.py` | Cuts the editor's Word masters into the `.docx` downloads (section 6) | A master Word file changed |
 | `add-og-and-share.py` | Adds Open Graph, Twitter and canonical tags, and the share row, to pages that lack them | New page added |
 | `add-site-features.py` | Adds favicon and feed links, print styles, skip link, `<time>` and JSON-LD | New page added |
@@ -236,6 +237,15 @@ URL. Change the two markdown files in the same sitting.
 `build-prosecution-pages.py`). The AI-prompt page that used to be `/resources/` is now
 `/resources/requesting/`. `guide.html`, `s21-guide.txt` and `s21-guide.md` did not move,
 because prompts in circulation point at them.
+
+### The Awaab's Law page
+
+`/resources/awaabs-law/` (December 2026, permanent URL). Page text is `build/awaabs-law.md`, built by
+`python build/build-awaabs-page.py .` (needs `markdown`), then `add-contents-box.py`. Edit the markdown,
+never the generated page. **Recheck the phone numbers and links every three months** (next due March
+2027), and when the third phase of the law starts, then change the "Last checked" line. Glossary
+underlines are the `GLOSS` list in the script, not `glossary.md`. A2Dominion and Peabody block
+automated requests, so check those two in a browser.
 
 ### The section 25 prosecution guides
 

@@ -400,6 +400,10 @@ The difference between two percentages. If satisfaction goes from 60% to 64%, it
 `#perception-measures`
 The Tenant Satisfaction Measures that come from asking residents what they think, as opposed to figures the landlord counts itself. They show how residents feel, not audited facts.
 
+### Pre-Action Protocol for Housing Conditions Claims
+`#pre-action-protocol`
+The steps you must follow before taking a landlord to court over disrepair or hazards. You write to the landlord setting out the problem and what you want, and give it time to respond, before you start a claim.
+
 ### Premium
 `#premium`
 The price paid to a freeholder to buy the freehold or extend a lease.

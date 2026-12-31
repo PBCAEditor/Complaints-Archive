@@ -116,6 +116,10 @@ Turning an existing leasehold building into commonhold. At present this needs th
 `#communal-areas`
 The parts of a building shared by residents, such as entrances, stairs, corridors, lifts, gardens and bin stores.
 
+### Compensation guidance (Housing Ombudsman)
+`#compensation-guidance`
+The Ombudsman’s published guidance on how much compensation it expects landlords to pay for different levels of failure. Its bands are a guide, not a limit, so a landlord can offer more to resolve a complaint.
+
 ### Complaint Handling Code
 `#complaint-handling-code`
 Rules set by the Housing Ombudsman for how social landlords must deal with complaints, including time limits. Since April 2024, landlords have been legally required to follow it.
@@ -127,6 +131,10 @@ A check on whether a housing provider followed the rules attached to its funding
 ### Component lifespan
 `#component-lifespan`
 How long a part of a building, such as a lift, roof, boiler or door-entry system, is expected to last before it needs replacing. Cheaper parts often need replacing sooner, and residents usually pay through the service charge.
+
+### Confidence interval
+`#confidence-interval`
+A range that shows how precise an estimate is. A 95% confidence interval of 4 to 32 percentage points means the true figure is very likely to lie somewhere in that range. A wide range means the estimate is uncertain, and a range that does not include zero means the difference is unlikely to be down to chance. See Margin of error.
 
 ### Consumer standards
 `#consumer-standards`
@@ -1061,4 +1069,37 @@ count an extended response as [on time] > on-time
 [subject access request] > subject-access-request
 [outside its jurisdiction] > jurisdiction
 about the [representativeness] > representative-sample
+```
+
+### ombudsman-repeat-landlords
+
+```
+[L&Q] > lq
+[Metropolitan Thames Valley] > mtvh
+[Notting Hill Genesis] > nhg
+influential [G15] > g15
+largest [housing associations] > housing-association
+[social homes] > social-housing
+found at fault on the [substance] > finding
+their [stage 2] responses > stage-2-complaint
+not an [adverse finding] > adverse-finding
+still found [reasonable redress] > reasonable-redress
+took more than [45 working days] > working-days
+current [Complaint Handling Code] > complaint-handling-code
+with every [extension] used > extension
+about [18 percentage points] > percentage-point
+the [median] was > median
+£50 at [stage 1] > stage-1-complaint
+escalation to the [Housing Ombudsman] > housing-ombudsman
+between [2023/24] and > year-notation
+response [counts as on time] > on-time
+give the [Regulator of Social Housing] > regulator
+([rank correlation] > correlation
+[renters'] stage 2 > renter
+[shared owners'] > shared-ownership
+[monetary compensation] > compensation-guidance
+[Awaab's Law] sets > awaabs-law
+wide [confidence interval] > confidence-interval
+Social Housing's [Tenant Satisfaction Measures] datasets > tsm
+[low-cost rental accommodation] > lcra
 ```

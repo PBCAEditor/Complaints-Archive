@@ -22,10 +22,11 @@ PLAIN = {"hclg-written-evidence", "social-housing-bill-evidence", "open-letter-h
 # Three links per article, chosen by the editor. An empty list means no "Read next".
 READ_NEXT = {
     # complaints and performance
-    "ombudsman-waiting-times": ["mould-maggots-and-mismanagement", "worst-housing-association", "g15-three-years-of-promises"],
-    "g15-three-years-of-promises": ["tenant-satisfaction-surveys", "ombudsman-waiting-times", "who-signed-the-letter"],
+    "ombudsman-repeat-landlords": ["ombudsman-waiting-times", "g15-three-years-of-promises", "tenant-satisfaction-surveys"],
+    "ombudsman-waiting-times": ["ombudsman-repeat-landlords", "mould-maggots-and-mismanagement", "worst-housing-association"],
+    "g15-three-years-of-promises": ["tenant-satisfaction-surveys", "ombudsman-repeat-landlords", "who-signed-the-letter"],
     "tenant-satisfaction-surveys": ["g15-three-years-of-promises", "ombudsman-waiting-times", "worst-housing-association"],
-    "worst-housing-association": ["mould-maggots-and-mismanagement", "g15-three-years-of-promises", "ombudsman-waiting-times"],
+    "worst-housing-association": ["mould-maggots-and-mismanagement", "g15-three-years-of-promises", "ombudsman-repeat-landlords"],
     "mould-maggots-and-mismanagement": ["ombudsman-waiting-times", "worst-housing-association", "peabody-lift-leverage"],
     "peabody-lift-leverage": ["mould-maggots-and-mismanagement", "peabody-convicted", "what-does-peabody-have-to-hide"],
     "who-signed-the-letter": ["g15-three-years-of-promises", "worst-housing-association", "tenant-satisfaction-surveys"],

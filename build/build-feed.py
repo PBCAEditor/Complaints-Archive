@@ -28,6 +28,7 @@ AUTHOR = "David Wood"
 
 # ISO date per article; YYYY-MM means month-precision on the page itself.
 POST_DATES = {
+    "ombudsman-repeat-landlords.html": "2027-01-01",
     "ombudsman-waiting-times.html": "2026-12-30",
     "most-read-2026.html": "2026-12-27",
     "leasehold-bill-second-reading.html": "2026-12-16",
@@ -59,6 +60,7 @@ POST_DATES = {
 # this so readers' feed software sees the revision; <published> keeps the
 # original date.
 POST_UPDATED = {
+    "ombudsman-waiting-times.html": "2027-01-01",
     "peabody-convicted.html": "2026-10-09",
     "three-closed-doors.html": "2026-09-01",
     "what-does-peabody-have-to-hide.html": "2026-10-09",

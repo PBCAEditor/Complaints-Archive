@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 696" width="560" height="696" role="img" aria-labelledby="t d" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+<title id="t">Stage 1 complaints answered on time, and how many needed an extension</title>
+<desc id="d">Stacked bar chart of stage 1 complaint handling, 2025/26. A2Dominion: 85% on time, 85% only by extending. Notting Hill Genesis: 91% on time, 70% only by extending. Southern Housing: 98% on time, 58% only by extending. Sanctuary: 95% on time, 44% only by extending. Clarion: 40% on time, 17% only by extending. Metropolitan Thames Valley: 92% on time, 15% only by extending. Peabody: 41% on time, 14% only by extending. L&amp;Q: 96% on time, 7% only by extending. Median landlord with 100 or more complaints: 93% on time, 11% only by extending.</desc>
+<rect x="0" y="0" width="560" height="696" fill="#ffffff"/>
+<text x="14" y="28" font-size="20" fill="#191919" text-anchor="start" font-weight="bold">Stage 1 complaints answered on time,</text>
+<text x="14" y="53" font-size="20" fill="#191919" text-anchor="start" font-weight="bold">and how many needed an extension</text>
+<text x="14" y="79" font-size="14.5" fill="#5c5c5c" text-anchor="start">Renters’ complaints, 2025/26</text>
+<rect x="14" y="96" width="16" height="16" fill="#008b9c"/>
+<text x="38" y="109" font-size="15" fill="#191919" text-anchor="start">On time without an extension</text>
+<rect x="14" y="120" width="16" height="16" fill="#c2631d"/>
+<text x="38" y="133" font-size="15" fill="#191919" text-anchor="start">On time only by extending</text>
+<rect x="300" y="96" width="16" height="16" fill="#dddcd8"/>
+<text x="324" y="109" font-size="15" fill="#191919" text-anchor="start">Not on time</text>
+<text x="14" y="167" font-size="15" fill="#191919" text-anchor="start">A2Dominion</text>
+<rect x="14" y="175" width="440" height="20" fill="#dddcd8"/>
+<rect x="14" y="175" width="374" height="20" fill="#c2631d"/>
+<text x="464" y="190" font-size="15" fill="#191919" text-anchor="start" font-weight="bold">85%</text>
+<text x="202" y="190" font-size="13.5" fill="#ffffff" text-anchor="middle" font-weight="bold">85%</text>
+<text x="14" y="219" font-size="15" fill="#191919" text-anchor="start">Notting Hill Genesis</text>
+<rect x="14" y="227" width="440" height="20" fill="#dddcd8"/>
+<rect x="14" y="227" width="92.4" height="20" fill="#008b9c"/>
+<rect x="108.4" y="227" width="306" height="20" fill="#c2631d"/>
+<text x="464" y="242" font-size="15" fill="#191919" text-anchor="start" font-weight="bold">91%</text>
+<text x="261.4" y="242" font-size="13.5" fill="#ffffff" text-anchor="middle" font-weight="bold">70%</text>
+<text x="14" y="271" font-size="15" fill="#191919" text-anchor="start">Southern Housing</text>
+<rect x="14" y="279" width="440" height="20" fill="#dddcd8"/>
+<rect x="14" y="279" width="176" height="20" fill="#008b9c"/>
+<rect x="192" y="279" width="253.2" height="20" fill="#c2631d"/>
+<text x="464" y="294" font-size="15" fill="#191919" text-anchor="start" font-weight="bold">98%</text>
+<text x="318.6" y="294" font-size="13.5" fill="#ffffff" text-anchor="middle" font-weight="bold">58%</text>
+<text x="14" y="323" font-size="15" fill="#191919" text-anchor="start">Sanctuary</text>
+<rect x="14" y="331" width="440" height="20" fill="#dddcd8"/>
+<rect x="14" y="331" width="224.4" height="20" fill="#008b9c"/>
+<rect x="240.4" y="331" width="191.6" height="20" fill="#c2631d"/>
+<text x="464" y="346" font-size="15" fill="#191919" text-anchor="start" font-weight="bold">95%</text>
+<text x="336.2" y="346" font-size="13.5" fill="#ffffff" text-anchor="middle" font-weight="bold">44%</text>
+<text x="14" y="375" font-size="15" fill="#191919" text-anchor="start">Clarion</text>
+<rect x="14" y="383" width="440" height="20" fill="#dddcd8"/>
+<rect x="14" y="383" width="101.2" height="20" fill="#008b9c"/>
+<rect x="117.2" y="383" width="72.8" height="20" fill="#c2631d"/>
+<text x="464" y="398" font-size="15" fill="#191919" text-anchor="start" font-weight="bold">40%</text>
+<text x="153.6" y="398" font-size="13.5" fill="#ffffff" text-anchor="middle" font-weight="bold">17%</text>
+<text x="14" y="427" font-size="15" fill="#191919" text-anchor="start">Metropolitan Thames Valley</text>
+<rect x="14" y="435" width="440" height="20" fill="#dddcd8"/>
+<rect x="14" y="435" width="338.8" height="20" fill="#008b9c"/>
+<rect x="354.8" y="435" width="64" height="20" fill="#c2631d"/>
+<text x="464" y="450" font-size="15" fill="#191919" text-anchor="start" font-weight="bold">92%</text>
+<text x="386.8" y="450" font-size="13.5" fill="#ffffff" text-anchor="middle" font-weight="bold">15%</text>
+<text x="14" y="479" font-size="15" fill="#191919" text-anchor="start">Peabody</text>
+<rect x="14" y="487" width="440" height="20" fill="#dddcd8"/>
+<rect x="14" y="487" width="118.8" height="20" fill="#008b9c"/>
+<rect x="134.8" y="487" width="59.6" height="20" fill="#c2631d"/>
+<text x="464" y="502" font-size="15" fill="#191919" text-anchor="start" font-weight="bold">41%</text>
+<text x="164.6" y="502" font-size="13.5" fill="#ffffff" text-anchor="middle" font-weight="bold">14%</text>
+<text x="14" y="531" font-size="15" fill="#191919" text-anchor="start">L&amp;Q</text>
+<rect x="14" y="539" width="440" height="20" fill="#dddcd8"/>
+<rect x="14" y="539" width="391.6" height="20" fill="#008b9c"/>
+<rect x="407.6" y="539" width="28.8" height="20" fill="#c2631d"/>
+<text x="464" y="554" font-size="15" fill="#191919" text-anchor="start" font-weight="bold">96%</text>
+<text x="14" y="593" font-size="15" fill="#191919" text-anchor="start" font-weight="bold">Median landlord (100 or more complaints)‡</text>
+<rect x="14" y="601" width="440" height="20" fill="#dddcd8"/>
+<rect x="14" y="601" width="360.8" height="20" fill="#008b9c"/>
+<rect x="376.8" y="601" width="46.4" height="20" fill="#c2631d"/>
+<text x="464" y="616" font-size="15" fill="#191919" text-anchor="start" font-weight="bold">93%</text>
+<text x="464" y="141" font-size="13" fill="#5c5c5c" text-anchor="start">On time</text>
+<text x="14" y="644" font-size="13" fill="#5c5c5c" text-anchor="start">White figures: on time only by extending. L&amp;Q 7%, median 11%.</text>
+<text x="14" y="663" font-size="13" fill="#5c5c5c" text-anchor="start">‡ The two medians are worked out separately.</text>
+<text x="14" y="682" font-size="13" fill="#5c5c5c" text-anchor="start">Source: Regulator of Social Housing, Tenant Satisfaction Measures 2025/26.</text>
+</svg>

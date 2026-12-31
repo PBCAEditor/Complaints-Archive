@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 674" width="560" height="674" role="img" aria-labelledby="t d" font-family="'Segoe UI', system-ui, -apple-system, Arial, sans-serif">
+<title id="t">Same faults on the substance, different findings on complaint handling</title>
+<desc id="d">Clustered bar chart comparing the six repeat landlords with other landlords. Decisions with an adverse finding on the substance: repeat six 71%, others 70%. Complaint-handling findings that are adverse: repeat six 58%, others 74%. Decisions with at least one finding of reasonable redress: repeat six 44%, others 24%. Stage 2 responses taking more than 45 working days: repeat six 30%, others 16%. Reasonable redress where stage 2 took 45 working days or less: repeat six 39%, others 16%. Reasonable redress where stage 2 took more than 45 working days: repeat six 47%, others 30%. The last three rows cover responses since April 2024.</desc>
+<rect x="0" y="0" width="560" height="674" fill="#ffffff"/>
+<text x="14" y="28" font-size="20" fill="#191919" text-anchor="start" font-weight="bold">Same faults on the substance, different</text>
+<text x="14" y="53" font-size="20" fill="#191919" text-anchor="start" font-weight="bold">findings on complaint handling</text>
+<text x="14" y="79" font-size="14.5" fill="#5c5c5c" text-anchor="start">Housing Ombudsman decisions published 2021 to August 2026</text>
+<rect x="14" y="96" width="16" height="16" fill="#008b9c"/>
+<text x="38" y="109" font-size="15" fill="#191919" text-anchor="start">Repeat six</text>
+<rect x="160" y="96" width="16" height="16" fill="#c2631d"/>
+<text x="184" y="109" font-size="15" fill="#191919" text-anchor="start">Other landlords</text>
+<text x="14" y="146" font-size="15" fill="#191919" text-anchor="start">Adverse finding on the substance</text>
+<rect x="14" y="155" width="417.125" height="18" fill="#008b9c"/>
+<text x="439.125" y="169" font-size="14.5" fill="#191919" text-anchor="start" font-weight="bold">71%</text>
+<rect x="14" y="175" width="411.25" height="18" fill="#c2631d"/>
+<text x="433.25" y="189" font-size="14.5" fill="#191919" text-anchor="start" font-weight="bold">70%</text>
+<line x1="14" x2="14" y1="153" y2="195" stroke="#8a8a8a" stroke-width="1"/>
+<text x="14" y="226" font-size="15" fill="#191919" text-anchor="start">Complaint-handling findings that are adverse</text>
+<rect x="14" y="235" width="340.75" height="18" fill="#008b9c"/>
+<text x="362.75" y="249" font-size="14.5" fill="#191919" text-anchor="start" font-weight="bold">58%</text>
+<rect x="14" y="255" width="434.75" height="18" fill="#c2631d"/>
+<text x="456.75" y="269" font-size="14.5" fill="#191919" text-anchor="start" font-weight="bold">74%</text>
+<line x1="14" x2="14" y1="233" y2="275" stroke="#8a8a8a" stroke-width="1"/>
+<text x="14" y="306" font-size="15" fill="#191919" text-anchor="start">At least one finding of reasonable redress</text>
+<rect x="14" y="315" width="258.5" height="18" fill="#008b9c"/>
+<text x="280.5" y="329" font-size="14.5" fill="#191919" text-anchor="start" font-weight="bold">44%</text>
+<rect x="14" y="335" width="141" height="18" fill="#c2631d"/>
+<text x="163" y="349" font-size="14.5" fill="#191919" text-anchor="start" font-weight="bold">24%</text>
+<line x1="14" x2="14" y1="313" y2="355" stroke="#8a8a8a" stroke-width="1"/>
+<text x="14" y="386" font-size="15" fill="#191919" text-anchor="start">Stage 2 took more than 45 working days*</text>
+<rect x="14" y="395" width="176.25" height="18" fill="#008b9c"/>
+<text x="198.25" y="409" font-size="14.5" fill="#191919" text-anchor="start" font-weight="bold">30%</text>
+<rect x="14" y="415" width="94" height="18" fill="#c2631d"/>
+<text x="116" y="429" font-size="14.5" fill="#191919" text-anchor="start" font-weight="bold">16%</text>
+<line x1="14" x2="14" y1="393" y2="435" stroke="#8a8a8a" stroke-width="1"/>
+<text x="14" y="466" font-size="15" fill="#191919" text-anchor="start">Reasonable redress, stage 2 within 45 working days*†</text>
+<rect x="14" y="475" width="229.125" height="18" fill="#008b9c"/>
+<text x="251.125" y="489" font-size="14.5" fill="#191919" text-anchor="start" font-weight="bold">39%</text>
+<rect x="14" y="495" width="94" height="18" fill="#c2631d"/>
+<text x="116" y="509" font-size="14.5" fill="#191919" text-anchor="start" font-weight="bold">16%</text>
+<line x1="14" x2="14" y1="473" y2="515" stroke="#8a8a8a" stroke-width="1"/>
+<text x="14" y="546" font-size="15" fill="#191919" text-anchor="start">Reasonable redress, stage 2 over 45 working days*†</text>
+<rect x="14" y="555" width="276.125" height="18" fill="#008b9c"/>
+<text x="298.125" y="569" font-size="14.5" fill="#191919" text-anchor="start" font-weight="bold">47%</text>
+<rect x="14" y="575" width="176.25" height="18" fill="#c2631d"/>
+<text x="198.25" y="589" font-size="14.5" fill="#191919" text-anchor="start" font-weight="bold">30%</text>
+<line x1="14" x2="14" y1="553" y2="595" stroke="#8a8a8a" stroke-width="1"/>
+<text x="14" y="622" font-size="13" fill="#5c5c5c" text-anchor="start">* Responses under the 2024 Complaint Handling Code, since April 2024.</text>
+<text x="14" y="641" font-size="13" fill="#5c5c5c" text-anchor="start">† Decisions with an explicit complaint-handling finding.</text>
+<text x="14" y="660" font-size="13" fill="#5c5c5c" text-anchor="start">Source: PCA analysis of published Housing Ombudsman decisions.</text>
+</svg>

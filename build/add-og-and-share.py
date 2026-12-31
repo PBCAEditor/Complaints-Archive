@@ -29,6 +29,7 @@ POST_IMAGES = {
     "mould-maggots-and-mismanagement.html": "images/mould-maggots-and-mismanagement-header.jpg",
     "tenant-satisfaction-surveys.html": "images/tenant-satisfaction-surveys-header.jpg",
     "ombudsman-waiting-times.html": "images/ombudsman-waiting-times-header.jpg",
+    "ombudsman-repeat-landlords.html": "images/ombudsman-repeat-landlords-header.jpg",
     "most-read-2026.html": "images/most-read-2026-header.jpg",
     "designed-to-cost.html": "images/designed-to-cost-header.jpg",
     "peabody-lift-leverage.html": "images/peabody-lift-leverage-header.jpg",

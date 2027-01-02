@@ -134,7 +134,6 @@ def cross_references(paragraph, anchor):
 
 def build_page(root, updated, entries):
     template = (root / "pages" / "about.html").read_text(encoding="utf-8").replace("\r\n", "\n")
-    assert 'glossary.html">Say that again?</a>' in template, "run build/add-contents-box.py first"
 
     first = {}
     for anchor, name, _ in entries:
@@ -163,7 +162,8 @@ def build_page(root, updated, entries):
     for attr in ('property="og:title"', 'name="twitter:title"'):
         page = re.sub(rf'<meta {attr} content="[^"]*">', f'<meta {attr} content="{PAGE_TITLE}">', page)
     page = page.replace("https://peabodytrust.co.uk/pages/about.html", URL)
-    page = page.replace('glossary.html">Say that again?</a>', 'glossary.html" aria-current="page">Say that again?</a>')
+    # the glossary lives under Support &amp; resources
+    page = page.replace('resources/">Support &amp; resources</a>', 'resources/" aria-current="page">Support &amp; resources</a>')
     page = page.replace("  </style>", PAGE_CSS + "  </style>", 1)
 
     path = root / "pages" / "glossary.html"

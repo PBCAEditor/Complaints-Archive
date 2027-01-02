@@ -634,10 +634,13 @@ def check_roundup_issue(soup, raw, rel, day, bad, ignore, allow, paywalled):
     # carry one. Where an item bears on the author's own situation, the commentary says so.
 
 
+MENU = ["Home", "Roundup", "Support & resources", "About", "Evidence", "Contact"]
+
+
 def html_files(root):
     out = []
     for pattern in ("index.html", "404.html", "pages/*.html", "posts/*.html",
-                    "roundup/*.html",
+                    "roundup/*.html", "collections/*.html",
                     "resources/*.html", "resources/*/*.html", "evidence/*.html"):
         out += sorted(root.glob(pattern))
     return [f for f in out if not f.name.startswith("google")]
@@ -694,7 +697,13 @@ def check_site(root: Path):
             bad("BLOCK", rel, "disclaimer banner missing (S9 rule 1)")
         if "goatcounter" not in raw:
             bad("BLOCK", rel, "GoatCounter snippet missing")
-        elif "/count-events.js" not in raw:
+        menu = soup.find("nav", class_="site")
+        if menu and [a.get_text(strip=True) for a in menu.find_all("a")] != MENU:
+            bad("CHECK", rel, "menu differs from the standard one: " + ", ".join(MENU))
+        foot = soup.find("footer")
+        if foot and not foot.find("a", href=re.compile(r"corrections\.html$")):
+            bad("CHECK", rel, "footer has no link to corrections and right of reply")
+        if "/count-events.js" not in raw:
             bad("CHECK", rel, "event counting script missing: run build/add-event-counts.py")
         if re.search(r"localStorage|sessionStorage|document\.cookie", raw):
             bad("BLOCK", rel, "browser storage used (S9 rule 6)")

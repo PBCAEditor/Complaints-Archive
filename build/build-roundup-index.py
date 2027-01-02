@@ -156,9 +156,9 @@ def update_homepage(root, latest):
     if START in s:
         new = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda m: block, s, count=1, flags=re.S)
     else:
-        m = re.search(r'^[ \t]*<p class="meta" id="resources-pointer".*?</p>[ \t]*\r?\n', s, re.S | re.M)
+        m = re.search(r'^[ \t]*<main id="content">[ \t]*\r?\n', s, re.M)
         if not m:
-            sys.exit("Could not find the resources-pointer line on the homepage to place the roundup pointer after.")
+            sys.exit("Could not find <main> on the homepage to place the roundup pointer in.")
         new = s[:m.end()] + nl + "      " + block + nl + s[m.end():]
     if new != s:
         write(path, new)

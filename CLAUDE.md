@@ -28,7 +28,8 @@ never be committed. Do not print its contents into chat or into any file.
 2. No building name, address or postcode; censored tribunal reference.
 3. Staff by job title.
 4. No ads, nothing for sale.
-5. Corrections and right of reply stays prominent.
+5. Corrections and right of reply stays prominent: every page footer links to it, and it is linked
+   from the About page (the editor moved it out of the menu, January 2027).
 6. No cookies, localStorage or sessionStorage. GoatCounter is the only external request a
    page makes on its own. The "Email updates" links and the homepage sign-up form send
    nothing to Buttondown until used; never use its iframe or script embeds
@@ -47,9 +48,9 @@ Never delete `CNAME`, `.nojekyll` or the `google*.html` verification file.
 3. Register the article: `ORDER` in `build-search-index.py`; `POST_DATES` in
    `build-feed.py` and `add-site-features.py`; `POST_IMAGES` in `add-og-and-share.py` and
    `add-site-features.py` if it has its own header image (1200x675 JPEG, no EXIF);
-   `POST_UPDATED` in `build-feed.py` for substantive updates; `sitemap.xml`; and the
-   article list in `index.html`.
-4. Regenerate: `build-search-index.py .`, `build-feed.py .`, `add-contents-box.py .`, then
+   `POST_UPDATED` in `build-feed.py` for substantive updates; `sitemap.xml`; the
+   article list in `index.html`; and at least one of `COLLECTIONS` in `build-home.py`.
+4. Regenerate: `build-search-index.py .`, `build-feed.py .`, `add-contents-box.py .`, `build-home.py .`, then
    `add-side-column.py .` last (run from the repo root; give a new article its "Read next"
    list first). Re-running the scripts must leave the article unchanged.
 5. Run `python build/check-site.py .` (expect 0 blocking; the `build/` items are CHECKs).
@@ -78,6 +79,14 @@ sections 12 to 14). Verify every source link, quote and figure yourself against 
 copy has had wrong figures); the editor saves the Wayback copies. Register with `build-search-index.py`, `build-feed.py`
 and `build-roundup-index.py`, then `check-site.py`. Staff names stay in the gitignored
 `check-rules.local.json`, never in a roundup list file.
+
+## Home page, menu and collections (build/README.md section 19)
+
+The menu is Home, Roundup, Support & resources, About, Evidence, Contact, and nothing else is added
+without the editor asking. The home page's side column and `/collections/` are written by
+`build-home.py`: never edit the marked blocks or those pages by hand. "Most read" is updated about
+monthly from a GoatCounter export the editor downloads (`build/most-read.py`); the export stays out
+of the repo. A collection's address is permanent once published.
 
 ## Evidence log and redaction
 

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://peabodytrust.co.uk/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://peabodytrust.co.uk/evidence/</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://peabodytrust.co.uk/resources/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://peabodytrust.co.uk/resources/awaabs-law/</loc>
@@ -158,7 +158,7 @@
   </url>
   <url>
     <loc>https://peabodytrust.co.uk/pages/about.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-02</lastmod>
   </url>
   <url>
     <loc>https://peabodytrust.co.uk/pages/editorial-policy.html</loc>
@@ -207,5 +207,21 @@
   <url>
     <loc>https://peabodytrust.co.uk/data/hos-determinations-2021-2026.html</loc>
     <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://peabodytrust.co.uk/collections/service-charges.html</loc>
+    <lastmod>2026-11-20</lastmod>
+  </url>
+  <url>
+    <loc>https://peabodytrust.co.uk/collections/complaints-and-performance.html</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://peabodytrust.co.uk/collections/leasehold-and-shared-ownership.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://peabodytrust.co.uk/collections/parliament-and-reform.html</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>

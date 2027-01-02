@@ -36,7 +36,7 @@ free and maintenance near zero.
 
 ```
 /                              repo root
-  index.html                   homepage: intro, pinned article, search, article list
+  index.html                   homepage: search, intro, article list, side column (section 19)
   404.html                     error page (root-absolute links, noindex)
   feed.xml                     Atom feed — generated
   sitemap.xml                  all page URLs
@@ -50,6 +50,7 @@ free and maintenance near zero.
                                repository root
 
   /images/                     header artwork, share card, verification block
+  /collections/                articles grouped by theme — generated (section 19)
   /pages/                      about, contact, corrections, corrections-log,
                                disclaimer, editorial-policy, privacy,
                                sending-evidence, terms
@@ -101,12 +102,13 @@ file** — typing `resources/index.html` makes the folder. There is no separate
    own header image, add it to `POST_IMAGES` in `add-og-and-share.py` and
    `add-site-features.py` too.
 5. Add its `<loc>` to `sitemap.xml`.
-6. Add an entry to the article list on `index.html`.
-7. Regenerate: `python3 build-search-index.py .`, `python3 build-feed.py .` and
-   `python3 add-contents-box.py .`. Then give the article its "Read next" list and run
+6. Add an entry to the article list on `index.html`, and add the article to at least one of
+   `COLLECTIONS` in `build-home.py`.
+7. Regenerate: `python3 build-search-index.py .`, `python3 build-feed.py .`,
+   `python3 add-contents-box.py .` and `python3 build-home.py .`. Then give the article its "Read next" list and run
    `add-side-column.py` (section 17).
 8. Run the site check (§5).
-9. Upload the article, plus `index.html`, `sitemap.xml`, `feed.xml` and
+9. Upload the article, plus `index.html`, `collections/`, `sitemap.xml`, `feed.xml` and
    `search-index.json`.
 10. Once the article is live, send the email update (§11).
 
@@ -132,6 +134,8 @@ They need Python 3 and the packages in `requirements.txt`:
 | `add-og-and-share.py` | Adds Open Graph, Twitter and canonical tags, and the share row, to pages that lack them | New page added |
 | `add-site-features.py` | Adds favicon and feed links, print styles, skip link, `<time>` and JSON-LD | New page added |
 | `add-contents-box.py` | Adds an "In this article" box to posts with 5+ sections, the sign-up box to the end of every post, the "Email updates", "RSS feed", "Facebook group" and "X" links to every footer (plain links, never embeds), and the "Roundup" link to every navigation bar | New article or page added |
+| `build-home.py` | Writes the home page's side column and jump buttons, the `/collections/` pages and their sitemap entries (§19) | New article, or the home page's styles, menu or footer changed |
+| `most-read.py` | Prints the most viewed articles in a month from a GoatCounter export (§19) | About monthly |
 | `add-side-column.py` | Writes the side column, the "Read next" lists, side play buttons and the phone pause bar into articles (§17) | Last, after any of the article scripts |
 | `new-roundup.py` | Starts a Housing news roundup issue from `roundup-template.html` (§12) | Each week's issue |
 | `build-roundup-index.py` | Rebuilds `/roundup/` and the homepage "Latest roundup" pointer, and keeps the roundup entries in `sitemap.xml` (§12) | Each issue added |
@@ -345,9 +349,8 @@ no EXIF.
 article carries a `p.disclosure` only for an interest particular to its subject. When a
 standing interest changes, update the About page.
 
-The initialism is defined once, in the "What this site is" section on the homepage:
-"The Peabody Complaints Archive (PCA) is written and run by leaseholders and
-residents". `check-site.py` flags any page other than the homepage that uses PCA
+The initialism is defined once, in the introduction on the homepage:
+"The Peabody Complaints Archive (PCA) documents complaints...". `check-site.py` flags any page other than the homepage that uses PCA
 without expanding it on first use. That is a CHECK rather than a BLOCK, because on
 an analysis piece the byline itself carries the full name.
 
@@ -408,7 +411,9 @@ editor, not a rule to be resolved here.
 3. Staff referred to by job title, not name, except senior figures acting
    publicly.
 4. No ads, nothing for sale, domain not for sale.
-5. Corrections and right of reply stays prominent.
+5. Corrections and right of reply stays prominent: every page footer links to it,
+   and it is linked from the About page. It is not in the menu (the editor's
+   decision, 2 January 2027). `check-site.py` checks the footer.
 6. No cookies, localStorage or sessionStorage. GoatCounter is the only external
    request any page makes on its own. The "Email updates" links and the homepage
    sign-up form send nothing to Buttondown until a reader clicks or presses
@@ -434,11 +439,10 @@ the site, with their "Powered by Buttondown" referral link removed (rule 4). Nev
 use their `<iframe>` option: it contacts Buttondown on every page load. "Email
 updates" is a plain link in every footer (added
 by `add-contents-box.py`, so new pages get it automatically) and in the box on the
-homepage (`section.emailupdates` in `index.html`). Neither makes any request to
+homepage (in the side column, written by `build-home.py`). Neither makes any request to
 Buttondown until a reader uses it. Keep it that way (rule 6). The
-homepage box sits under the intro while the list is new; once it is established,
-move it to the bottom of the page, above "Get in touch" (the editor's decision,
-26 November 2026).
+homepage form is the last block of the side column (the editor's decision,
+2 January 2027; section 19).
 
 **Settings that must stay as they are.** The privacy notice (`pages/privacy.html`,
 "Email updates") describes these, so if one changes, change the notice first.
@@ -714,8 +718,9 @@ marks were small "?" links; the editor found them obtrusive.)
   cannot be, so the next one is taken. The script reports anything it cannot find or place.
 - **A new article** needs its own `### slug` block under "Links". A roundup issue's block is
   `### roundup-YYYY-MM-DD` (the file `roundup/YYYY-MM-DD.html`).
-- The menu link is added by `add-contents-box.py`. The recordings (section 13) and the
-  search index read the underlined words as normal text.
+- The glossary is not in the menu; the Support & resources hub links to it, as do the
+  articles that use it. The recordings (section 13) and the search index read the
+  underlined words as normal text.
 - Check facts before adding them, especially dates when a law takes effect.
 
 ## 15. Article format on trial (from December 2026)
@@ -808,3 +813,30 @@ has the GoatCounter snippet loads it; after adding a page, run `python build/add
 - Contact and sign-up presses are deliberately not counted (editor's decision, 2 January 2027).
 - The privacy notice describes all of this. Update it before counting anything new.
 
+---
+
+## 19. Home page, menu and collections (January 2027)
+
+**Menu, on every page:** Home, Roundup, Support & resources, About, Evidence, Contact.
+Editorial policy, corrections and the corrections log are linked at the top of the About
+page; "Say that again?" is linked from the Support & resources hub. Copy an existing page
+for a new one and the menu comes with it; `check-site.py` flags any other menu.
+
+**Home page, top to bottom:** header, menu, search, a two-sentence introduction, the latest
+roundup, then the articles, newest first. No article is pinned.
+
+**Side column.** Collections, "Most read in ..." and the email sign-up. At 1240px and wider
+it sits in the right margin and follows the reader. Narrower than that, three buttons above
+the articles jump to the same three blocks, which appear after the fifth article.
+`build-home.py` writes it, between `<!-- home-...:start -->` and `<!-- home-...:end -->`
+marks and in a marked block of CSS. Change the script, not the marked parts.
+
+**Collections.** The list is `COLLECTIONS` in `build-home.py`. Each collection page takes
+its dates and summaries from the home page's article list and its header, menu and footer
+from `index.html`, so change the home page and re-run the script. An article can be in two
+collections; the script warns if one is in none. A collection's address is permanent.
+
+**Most read.** About once a month, download the export from GoatCounter (Settings, Export)
+and run `python build/most-read.py <the zip>`. Copy the top five into `MOST_READ`, set
+`MOST_READ_PERIOD` to the month, and run `build-home.py`. Keep the export out of the
+repository.

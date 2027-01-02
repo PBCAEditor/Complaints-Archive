@@ -694,6 +694,8 @@ def check_site(root: Path):
             bad("BLOCK", rel, "disclaimer banner missing (S9 rule 1)")
         if "goatcounter" not in raw:
             bad("BLOCK", rel, "GoatCounter snippet missing")
+        elif "/count-events.js" not in raw:
+            bad("CHECK", rel, "event counting script missing: run build/add-event-counts.py")
         if re.search(r"localStorage|sessionStorage|document\.cookie", raw):
             bad("BLOCK", rel, "browser storage used (S9 rule 6)")
 

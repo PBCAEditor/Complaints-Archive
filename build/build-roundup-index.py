@@ -118,7 +118,7 @@ def build_index(root, issues):
     head = re.sub(r'(<meta name="twitter:description" content=")[^"]*(">)', r"\g<1>" + esc(DESC) + r"\g<2>", head)
     assert "[[" not in head, "template placeholder left in the index head"
 
-    scripts = re.search(r'<script data-goatcounter.*?</script>', after_style, re.S).group(0)
+    scripts = re.search(r'<script data-goatcounter.*?</script>(?:\s*<script src="/count-events\.js" defer></script>)?', after_style, re.S).group(0)
     body_start = body_top[body_top.index("</head>"):]
     page = (
         head + style + "\n  " + scripts + "\n" + body_start +

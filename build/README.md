@@ -768,3 +768,26 @@ Do not edit the marked blocks in a page by hand; change the script and run it ag
 last, because it reads the headings, listening box and glossary note the other scripts write.
 The column sits beside the `<article>`, not inside it, so search, narration and the glossary
 ignore it.
+
+## 18. Event counts (January 2027)
+
+`count-events.js` at the top of the site counts a few things through GoatCounter. Every page that
+has the GoatCounter snippet loads it; after adding a page, run `python build/add-event-counts.py .`
+(`check-site.py` flags a page without it). No cookies, no storage, nothing typed by the reader.
+
+| Event name in GoatCounter | Counted when |
+|---|---|
+| `article-scroll-50/<article>` | A reader is halfway down an article |
+| `article-scroll-90/<article>` | A reader is near the end. The appendix of method and sources is not counted as text |
+| `related-article-click/<from>/<to>` | A "Read next" or related-article link is pressed |
+| `share-click/<route>/<article>` | A share button is pressed (facebook, whatsapp, linkedin or copy) |
+| `download-research/...` | A file download, or a link through to the evidence page or a data page |
+| `source-link-click/<page>/<website>` | A link to an outside source is pressed |
+
+- Scroll events count only after the page has been on screen for 15 seconds, once per visit to
+  the page. A share count means the button was pressed, not that anything was posted.
+- In GoatCounter, type the start of a name (for example `share-click/`) into the filter box.
+- The data download link keeps its own count (`download/...`, section 16).
+- Contact and sign-up presses are deliberately not counted (editor's decision, 2 January 2027).
+- The privacy notice describes all of this. Update it before counting anything new.
+

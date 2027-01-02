@@ -75,6 +75,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="twitter:image" content="https://peabodytrust.co.uk/images/share-default.jpg">
 <script data-goatcounter="https://pbcaeditor.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script src="/count-events.js" defer></script>
 </head>
 <body>
 

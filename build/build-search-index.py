@@ -86,7 +86,7 @@ def build(root: Path):
         date = byline.split("\u00b7", 1)[1].strip() if "\u00b7" in byline else byline
 
         # the listening box and the glossary note are not article text; marked terms are
-        for box in article.select("nav.listen, p.gloss-note"):
+        for box in article.select("nav.listen, nav.read-next, p.gloss-note"):
             box.decompose()
         for term in article.select("a.gloss"):
             term.unwrap()

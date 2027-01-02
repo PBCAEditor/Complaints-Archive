@@ -374,13 +374,13 @@
     /* rail:css */
     .with-rail { position: relative; }
     .rail { display: none; }
-    .rail-head, .read-next-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
+    .rail-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
       letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
-    .rail ul, .read-next ul { list-style: none; margin: 0; padding: 0; }
+    .rail ul { list-style: none; margin: 0; padding: 0; }
     .rail li { margin: 0; }
-    .rail a, .read-next a { text-decoration: none; }
-    .rail a:hover, .rail a:focus-visible, .read-next a:hover { text-decoration: underline; }
-    .rail a::after, .read-next a::after { content: none; }
+    .rail a { text-decoration: none; }
+    .rail a:hover, .rail a:focus-visible { text-decoration: underline; }
+    .rail a::after { content: none; }
     .rail-block { border-top: 2px solid var(--rule); padding-top: 12px; margin-bottom: 22px; }
     .rail .toc li { display: flex; align-items: center; gap: 6px; }
     .rail .toc li a { flex: 1; display: block; padding: 4px 0 4px 10px; border-left: 3px solid transparent; color: var(--muted); }
@@ -397,15 +397,30 @@
     .rail audio[hidden] { display: none; }
     .rail .gloss-side { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
     .rail .next li { padding: 5px 0; }
+    .rail .next a { display: flex; gap: 9px; align-items: flex-start; line-height: 1.35; }
+    .rail .next img { flex: none; width: 64px; height: 36px; margin-top: 2px; border-radius: 3px; }
     .rail form { display: flex; gap: 6px; }
     .rail input { box-sizing: border-box; flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid #b9b9b9;
       border-radius: 4px; font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
     .rail form button { padding: 7px 10px; border: 0; border-radius: 4px; cursor: pointer; background: var(--accent);
       color: #fff; font: 600 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
     .rail .small { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 8px 0 0; }
-    .read-next { border-top: 2px solid var(--accent); padding-top: 14px; margin: 30px 0 0;
-      font: 16px/1.45 system-ui, -apple-system, Arial, sans-serif; }
-    .read-next li { margin: 0 0 10px; }
+    article.post nav.read-next { font: 16px/1.4 system-ui, -apple-system, Arial, sans-serif; margin: 30px 0; }
+    article.post nav.read-next .read-next-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+    article.post nav.read-next ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    article.post nav.read-next li { margin: 0; }
+    article.post nav.read-next a { display: flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 600; }
+    article.post nav.read-next a::after { content: none; }
+    article.post nav.read-next a:hover span { text-decoration: underline; }
+    article.post nav.read-next img { flex: none; width: 128px; height: auto; margin: 0; border-radius: 4px; }
+    article.post nav.read-next.end { border-top: 2px solid var(--accent); padding-top: 14px; }
+    article.post nav.read-next.part { border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); padding: 14px 0; }
+    @media (min-width: 600px) {
+      article.post nav.read-next.end ul { grid-template-columns: repeat(3, 1fr); align-items: start; }
+      article.post nav.read-next.end a { display: block; }
+      article.post nav.read-next.end img { width: 100%; margin-bottom: 8px; }
+    }
     nav.listen details.listen-sections { margin: 12px 0 0; }
     nav.listen details.listen-sections summary { cursor: pointer; color: var(--accent); padding: 4px 0; }
     .pause-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: 12px;
@@ -423,6 +438,8 @@
       .rail { display: block; position: absolute; top: 34px; bottom: 0; left: calc(100% + 40px); width: 240px; }
       .rail-inner { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto;
         font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
+      .rail .toc ul { overflow-y: auto; }
+      article.post nav.read-next.part { display: none; }
       nav.listen.in-rail .listen-head, nav.listen.in-rail .listen-about, nav.listen.in-rail .play-all,
       nav.listen.in-rail .now, nav.listen.in-rail details.listen-sections,
       nav.listen.in-rail.no-takeaways { display: none; }
@@ -604,6 +621,12 @@
       </div>
       <p class="table-note">*After <a class="gloss" href="../pages/glossary.html#year-notation" title="What does this mean? Year notation (2023/24)">2023/24</a>, A2Dominion switched from surveying mostly by text message to surveying mostly by phone, which tends to produce higher scores. These are surveys, so small differences can be down to chance.</p>
       <p>The G15 lost ground in 26 of these 33 results. Seven of the 11 landlords lost ground on all three measures, only Hyde gained on all three, and none of them now matches the national average on any. Some landlords will always be losing ground on an average, so the fair question is whether the G15 does it more than others. It does. Other large <a class="gloss" href="../pages/glossary.html#housing-association" title="What does this mean? Housing association">housing associations</a> lost ground in 56% of their results, and <a class="gloss" href="../pages/glossary.html#council-landlord" title="What does this mean? London&#x27;s councils (as landlords)">London's councils</a> in 54%. For the G15 it was 79%. Neither size nor location seems to explain that on its own.</p>
+      <!-- readnext:start -->
+      <nav class="read-next part" aria-label="Related article">
+        <p class="read-next-head">Related article</p>
+        <ul><li><a href="tenant-satisfaction-surveys.html"><img src="../images/thumbs/tenant-satisfaction-surveys.jpg" alt="" width="480" height="270" loading="lazy"><span>Are housing associations manipulating their tenant satisfaction surveys?</span></a></li></ul>
+      </nav>
+      <!-- readnext:end -->
       <h2 id="anti-social-behaviour-southern-housing">Anti-social behaviour: Southern Housing</h2>
       <p>In early 2024, Southern Housing was confident about how it handled anti-social behaviour. It said it had the highest satisfaction among its peers, and <a href="https://web.archive.org/web/20260514193601/https://www.southernhousing.org.uk/latest-news/2024/blog-delivering-an-effective-asb-handling-service" target="_blank" rel="noopener noreferrer">set out how it would improve further</a>. A new procedure for settling problems between neighbours early would be live by the end of March 2024. A better <a class="gloss" href="../pages/glossary.html#case-management-system" title="What does this mean? Case management system">case management system</a> would follow by the end of the year.</p>
       <p>The timetable slipped. A <a href="https://www.governmentevents.co.uk/wp-content/uploads/2026/04/Colin-Lydon.pdf" target="_blank" rel="noopener noreferrer">conference presentation</a> Southern gave in 2026 shows that its specialist regional officers started in March 2025, and that the new procedures went live in June 2025, more than a year late. An improved case management system was still listed as a future challenge.</p>
@@ -647,6 +670,12 @@
       </div>
       <p class="table-note">*A2Dominion's survey method changed after 2023/24. The 0% comes from its return to the regulator, which its own annual report contradicts (see below).</p>
       <p>Nine of the 11 landlords lost ground. That is 82%, against 52% of both London's councils and other large housing associations. Only <a class="gloss" href="../pages/glossary.html#mtvh" title="What does this mean? MTVH">MTVH</a> is above the national average.</p>
+      <!-- readnext:start -->
+      <nav class="read-next part" aria-label="Related article">
+        <p class="read-next-head">Related article</p>
+        <ul><li><a href="ombudsman-repeat-landlords.html"><img src="../images/thumbs/ombudsman-repeat-landlords.jpg" alt="" width="480" height="270" loading="lazy"><span>The usual suspects: Six landlords that dominate Housing Ombudsman decisions</span></a></li></ul>
+      </nav>
+      <!-- readnext:end -->
       <h2 id="what-does-on-time-mean">What does "on time" mean?</h2>
       <p>The <a href="https://www.housing-ombudsman.org.uk/landlords-info/complaint-handling-code/the-code-2024/" target="_blank" rel="noopener noreferrer">Complaint Handling Code</a> gives landlords 10 working days to answer a stage 1 complaint once they have acknowledged it. They can extend that, normally by no more than another 10, but they must consider how complex the complaint is and explain their reasons to the resident. If they meet the new deadline, the complaint still counts as answered on time.</p>
       <p>NHG had 60% more complaints to deal with in 2025/26, yet went from 59% on time to 91%. The whole improvement came from <a class="gloss" href="../pages/glossary.html#extension" title="What does this mean? Extension (complaints)">extensions</a>. The share it answered within the first 10 days fell from 30% to 21%. Seven in ten of its renters' complaints were answered with an extension, and at Southern it was nearly 60%. Outside the G15, it was about 16%.</p>
@@ -703,6 +732,12 @@
       <p>The contrast with NHG is hard to miss. NHG centralised the management of repairs. Hyde employed more people to do them. The REI cannot prove that this made the difference, but it is the obvious place to look.</p>
       <p>Hyde is not a model for everything. It lost a little ground on anti-social behaviour, its complaints score fell back last year from 37.1% to 34.0%, and it is still below the national average on every measure we examined.</p>
       <p>As <a href="../posts/tenant-satisfaction-surveys.html">our last investigation</a> found, it also leaves households with an open complaint, <a class="gloss" href="../pages/glossary.html#disrepair" title="What does this mean? Disrepair">disrepair case</a> or anti-social behaviour case out of its surveys, and it now does more of them face to face, which tends to produce higher scores. But it left out only about 2% of residents, and nine in ten surveys are still done by phone or online. These methodological changes complicate the comparison, but the improvement is more than 11 percentage points.</p>
+      <!-- readnext:start -->
+      <nav class="read-next part" aria-label="Related article">
+        <p class="read-next-head">Related article</p>
+        <ul><li><a href="who-signed-the-letter.html"><img src="../images/thumbs/who-signed-the-letter.jpg" alt="" width="480" height="270" loading="lazy"><span>Who Signed the Letter Calling for Housing Association Reform?</span></a></li></ul>
+      </nav>
+      <!-- readnext:end -->
       <h2 id="shared-owners-a-30-point-gap">Shared owners: a 30-point gap</h2>
       <p>Everything so far is about renters. The 11 landlords also have about 93,000 shared owner households, who part-own their homes, pay rent on the rest and usually pay the full service charge. They have the same landlords as the renters, but a very different opinion of them. This table shows overall satisfaction.</p>
       <div class="table-scroll">
@@ -745,6 +780,12 @@
       <p class="pca-note">PCA note: NHG's 93.9% covers all its stage 1 complaints. Its <a href="https://www.nhg.org.uk/media/oe3gakrg/annual-complaints-report-2025-26.pdf" target="_blank" rel="noopener noreferrer">annual complaints report</a> gives 90.8% for renters, the same as its return to the regulator and the figure we use.</p>
       <p class="pca-note">PCA note: NHG did not say what its totals of 6,656 and 10,258 complaints include. Its returns to the regulator, which cover renters and shared owners only, show 4,431 stage 1 complaints from renters in 2024/25 and 7,111 in 2025/26. Between the two years, the number answered within 10 working days rose from 1,348 to 1,483, and the number answered on time but with an extension rose from 1,285 to 4,973.</p>
 
+      <!-- readnext:start -->
+      <nav class="read-next end" aria-label="Read next">
+        <p class="read-next-head">Read next</p>
+        <ul><li><a href="tenant-satisfaction-surveys.html"><img src="../images/thumbs/tenant-satisfaction-surveys.jpg" alt="" width="480" height="270" loading="lazy"><span>Are housing associations manipulating their tenant satisfaction surveys?</span></a></li><li><a href="ombudsman-repeat-landlords.html"><img src="../images/thumbs/ombudsman-repeat-landlords.jpg" alt="" width="480" height="270" loading="lazy"><span>The usual suspects: Six landlords that dominate Housing Ombudsman decisions</span></a></li><li><a href="who-signed-the-letter.html"><img src="../images/thumbs/who-signed-the-letter.jpg" alt="" width="480" height="270" loading="lazy"><span>Who Signed the Letter Calling for Housing Association Reform?</span></a></li></ul>
+      </nav>
+      <!-- readnext:end -->
       <section class="appendix" id="appendix" aria-labelledby="appendix-heading">
         <p class="appendix-label">End of article</p>
         <h2 id="appendix-heading"><a class="gloss" href="../pages/glossary.html#methodology" title="What does this mean? Methodology">Methodology</a>, limitations and sources</h2>
@@ -795,7 +836,7 @@
         </div>
         <div class="rail-block next">
           <p class="rail-head">Read next</p>
-          <ul><li><a href="tenant-satisfaction-surveys.html">Are housing associations manipulating their tenant satisfaction surveys?</a></li><li><a href="ombudsman-repeat-landlords.html">The usual suspects: Six landlords that dominate Housing Ombudsman decisions</a></li><li><a href="who-signed-the-letter.html">Who Signed the Letter Calling for Housing Association Reform?</a></li></ul>
+          <ul><li><a href="tenant-satisfaction-surveys.html"><img src="../images/thumbs/tenant-satisfaction-surveys.jpg" alt="" width="480" height="270" loading="lazy"><span>Are housing associations manipulating their tenant satisfaction surveys?</span></a></li><li><a href="ombudsman-repeat-landlords.html"><img src="../images/thumbs/ombudsman-repeat-landlords.jpg" alt="" width="480" height="270" loading="lazy"><span>The usual suspects: Six landlords that dominate Housing Ombudsman decisions</span></a></li><li><a href="who-signed-the-letter.html"><img src="../images/thumbs/who-signed-the-letter.jpg" alt="" width="480" height="270" loading="lazy"><span>Who Signed the Letter Calling for Housing Association Reform?</span></a></li></ul>
         </div>
         <div class="rail-block signup-block">
           <p class="rail-head">New articles by email</p>
@@ -810,12 +851,6 @@
     </div>
     <!-- rail:end -->
 
-    <!-- readnext:start -->
-    <nav class="read-next" aria-label="Read next">
-      <p class="read-next-head">Read next</p>
-      <ul><li><a href="tenant-satisfaction-surveys.html">Are housing associations manipulating their tenant satisfaction surveys?</a></li><li><a href="ombudsman-repeat-landlords.html">The usual suspects: Six landlords that dominate Housing Ombudsman decisions</a></li><li><a href="who-signed-the-letter.html">Who Signed the Letter Calling for Housing Association Reform?</a></li></ul>
-    </nav>
-    <!-- readnext:end -->
     <section class="emailupdates" aria-labelledby="email-updates-heading">
       <h2 id="email-updates-heading">New articles by email</h2>
       <p>Get a short email when a new article is published. Sign-up is run by Buttondown, a US email service: when you press Subscribe, your address is sent to Buttondown, which emails you to confirm it. Every email has an unsubscribe link, and your address is used for nothing else. See the <a href="../pages/privacy.html#email-updates">privacy notice</a>.</p>
@@ -959,6 +994,7 @@
     document.addEventListener('DOMContentLoaded', function () {
       var list = document.querySelector('.rail .toc ul');
       var links = list ? [].slice.call(list.querySelectorAll('a')) : [];
+      var marked = null;
       function mark() {
         var current = null;
         links.forEach(function (a) {
@@ -968,19 +1004,34 @@
         links.forEach(function (a) {
           if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
         });
+        /* keep the section being read in view when the contents list has to scroll */
+        if (current === marked) return;
+        marked = current;
+        if (!current) { if (list) list.scrollTop = 0; return; }
+        var frame = list.getBoundingClientRect(), at = current.getBoundingClientRect();
+        if (at.top < frame.top || at.bottom > frame.bottom) list.scrollTop += at.top - frame.top - frame.height / 3;
       }
       addEventListener('scroll', mark, { passive: true });
       mark();
 
-      /* If the column is taller than the window, leave out the sign-up box, then
-         "Read next". Both are also at the foot of the article. */
+      /* If the column is taller than the window, the contents list scrolls, so "Read next"
+         stays on screen. If there is still too little room, the sign-up box is left out:
+         it is also at the foot of the article. */
       var inner = document.querySelector('.rail-inner');
       function fit() {
-        var spare = [inner.querySelector('.signup-block'), inner.querySelector('.next')].filter(Boolean);
-        spare.forEach(function (b) { b.classList.remove('dropped'); });
-        spare.forEach(function (b) {
-          if (inner.scrollHeight > inner.clientHeight) b.classList.add('dropped');
-        });
+        var signup = inner.querySelector('.signup-block');
+        signup.classList.remove('dropped');
+        if (!list) {
+          if (inner.scrollHeight > inner.clientHeight) signup.classList.add('dropped');
+          return;
+        }
+        function share() {
+          list.style.maxHeight = 'none';
+          var left = inner.clientHeight - (inner.scrollHeight - list.offsetHeight);
+          list.style.maxHeight = Math.max(left, 150) + 'px';
+          return left >= Math.min(150, list.scrollHeight);
+        }
+        if (!share()) { signup.classList.add('dropped'); share(); }
       }
       addEventListener('resize', fit);
       fit();

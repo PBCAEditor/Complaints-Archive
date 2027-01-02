@@ -29,13 +29,13 @@
   }
 
   /* Reading: halfway and near the end of an article, once each, and only after the page has
-     been on screen for 15 seconds. The appendix of method and sources is not counted as text. */
+     been on screen for 15 seconds. The method and sources at the end are not counted as text. */
   var article = document.querySelector('article.post');
   if (article) {
     var seconds = 0, marks = [50, 90], clock;
     var reached = function () {
       var box = article.getBoundingClientRect();
-      var end = article.querySelector('.appendix');
+      var end = article.querySelector('.read-next.end, .appendix, .notes, .further');
       var height = end ? end.getBoundingClientRect().top - box.top : box.height;
       return height > 0 ? (window.innerHeight - box.top) / height * 100 : 0;
     };
@@ -91,7 +91,11 @@
     } else if (/^\/data\//.test(to) && !/^\/data\//.test(location.pathname)) {
       count('download-research/data-page/' + nameOf(to), heading());
     } else if (el.closest('.read-next, .rail .next, .related') && /^\/(posts|roundup)\//.test(to)) {
-      count('related-article-click/' + page + '/' + nameOf(to), el.textContent.trim());
+      var part = el.closest('.read-next.part');
+      var where = el.closest('.rail') ? 'side' : part
+        ? 'middle-' + (Array.prototype.indexOf.call(document.querySelectorAll('.read-next.part'), part) + 1)
+        : 'end';
+      count('related-article-click/' + where + '/' + page + '/' + nameOf(to), el.textContent.trim());
     }
   }
 

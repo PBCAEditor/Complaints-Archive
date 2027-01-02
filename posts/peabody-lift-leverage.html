@@ -244,13 +244,13 @@
     /* rail:css */
     .with-rail { position: relative; }
     .rail { display: none; }
-    .rail-head, .read-next-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
+    .rail-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
       letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
-    .rail ul, .read-next ul { list-style: none; margin: 0; padding: 0; }
+    .rail ul { list-style: none; margin: 0; padding: 0; }
     .rail li { margin: 0; }
-    .rail a, .read-next a { text-decoration: none; }
-    .rail a:hover, .rail a:focus-visible, .read-next a:hover { text-decoration: underline; }
-    .rail a::after, .read-next a::after { content: none; }
+    .rail a { text-decoration: none; }
+    .rail a:hover, .rail a:focus-visible { text-decoration: underline; }
+    .rail a::after { content: none; }
     .rail-block { border-top: 2px solid var(--rule); padding-top: 12px; margin-bottom: 22px; }
     .rail .toc li { display: flex; align-items: center; gap: 6px; }
     .rail .toc li a { flex: 1; display: block; padding: 4px 0 4px 10px; border-left: 3px solid transparent; color: var(--muted); }
@@ -267,15 +267,30 @@
     .rail audio[hidden] { display: none; }
     .rail .gloss-side { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
     .rail .next li { padding: 5px 0; }
+    .rail .next a { display: flex; gap: 9px; align-items: flex-start; line-height: 1.35; }
+    .rail .next img { flex: none; width: 64px; height: 36px; margin-top: 2px; border-radius: 3px; }
     .rail form { display: flex; gap: 6px; }
     .rail input { box-sizing: border-box; flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid #b9b9b9;
       border-radius: 4px; font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
     .rail form button { padding: 7px 10px; border: 0; border-radius: 4px; cursor: pointer; background: var(--accent);
       color: #fff; font: 600 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
     .rail .small { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 8px 0 0; }
-    .read-next { border-top: 2px solid var(--accent); padding-top: 14px; margin: 30px 0 0;
-      font: 16px/1.45 system-ui, -apple-system, Arial, sans-serif; }
-    .read-next li { margin: 0 0 10px; }
+    article.post nav.read-next { font: 16px/1.4 system-ui, -apple-system, Arial, sans-serif; margin: 30px 0; }
+    article.post nav.read-next .read-next-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+    article.post nav.read-next ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    article.post nav.read-next li { margin: 0; }
+    article.post nav.read-next a { display: flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 600; }
+    article.post nav.read-next a::after { content: none; }
+    article.post nav.read-next a:hover span { text-decoration: underline; }
+    article.post nav.read-next img { flex: none; width: 128px; height: auto; margin: 0; border-radius: 4px; }
+    article.post nav.read-next.end { border-top: 2px solid var(--accent); padding-top: 14px; }
+    article.post nav.read-next.part { border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); padding: 14px 0; }
+    @media (min-width: 600px) {
+      article.post nav.read-next.end ul { grid-template-columns: repeat(3, 1fr); align-items: start; }
+      article.post nav.read-next.end a { display: block; }
+      article.post nav.read-next.end img { width: 100%; margin-bottom: 8px; }
+    }
     nav.listen details.listen-sections { margin: 12px 0 0; }
     nav.listen details.listen-sections summary { cursor: pointer; color: var(--accent); padding: 4px 0; }
     .pause-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: 12px;
@@ -293,6 +308,8 @@
       .rail { display: block; position: absolute; top: 34px; bottom: 0; left: calc(100% + 40px); width: 240px; }
       .rail-inner { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto;
         font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
+      .rail .toc ul { overflow-y: auto; }
+      article.post nav.read-next.part { display: none; }
       nav.listen.in-rail .listen-head, nav.listen.in-rail .listen-about, nav.listen.in-rail .play-all,
       nav.listen.in-rail .now, nav.listen.in-rail details.listen-sections,
       nav.listen.in-rail.no-takeaways { display: none; }
@@ -400,6 +417,12 @@
 
       <p class="disclosure">Disclosure: I commented on the Guardian article this piece responds to. I have no knowledge of PD's situation beyond what the Guardian published.</p>
 
+      <!-- readnext:start -->
+      <nav class="read-next end" aria-label="Read next">
+        <p class="read-next-head">Read next</p>
+        <ul><li><a href="mould-maggots-and-mismanagement.html"><img src="../images/thumbs/mould-maggots-and-mismanagement.jpg" alt="" width="480" height="270" loading="lazy"><span>Mould, Maggots and Mismanagement: Does Peabody Have a Maladministration Problem?</span></a></li><li><a href="peabody-convicted.html"><img src="../images/thumbs/peabody-convicted.jpg" alt="" width="480" height="270" loading="lazy"><span>Peabody Broke the Law. A Resident Had to Prosecute It.</span></a></li><li><a href="what-does-peabody-have-to-hide.html"><img src="../images/thumbs/what-does-peabody-have-to-hide.jpg" alt="" width="480" height="270" loading="lazy"><span>What does Peabody have to hide?</span></a></li></ul>
+      </nav>
+      <!-- readnext:end -->
       <section class="notes" id="sources">
         <h2>Sources</h2>
         <ul>
@@ -420,7 +443,7 @@
       <div class="rail-inner">
         <div class="rail-block next">
           <p class="rail-head">Read next</p>
-          <ul><li><a href="mould-maggots-and-mismanagement.html">Mould, Maggots and Mismanagement: Does Peabody Have a Maladministration Problem?</a></li><li><a href="peabody-convicted.html">Peabody Broke the Law. A Resident Had to Prosecute It.</a></li><li><a href="what-does-peabody-have-to-hide.html">What does Peabody have to hide?</a></li></ul>
+          <ul><li><a href="mould-maggots-and-mismanagement.html"><img src="../images/thumbs/mould-maggots-and-mismanagement.jpg" alt="" width="480" height="270" loading="lazy"><span>Mould, Maggots and Mismanagement: Does Peabody Have a Maladministration Problem?</span></a></li><li><a href="peabody-convicted.html"><img src="../images/thumbs/peabody-convicted.jpg" alt="" width="480" height="270" loading="lazy"><span>Peabody Broke the Law. A Resident Had to Prosecute It.</span></a></li><li><a href="what-does-peabody-have-to-hide.html"><img src="../images/thumbs/what-does-peabody-have-to-hide.jpg" alt="" width="480" height="270" loading="lazy"><span>What does Peabody have to hide?</span></a></li></ul>
         </div>
         <div class="rail-block signup-block">
           <p class="rail-head">New articles by email</p>
@@ -435,12 +458,6 @@
     </div>
     <!-- rail:end -->
 
-    <!-- readnext:start -->
-    <nav class="read-next" aria-label="Read next">
-      <p class="read-next-head">Read next</p>
-      <ul><li><a href="mould-maggots-and-mismanagement.html">Mould, Maggots and Mismanagement: Does Peabody Have a Maladministration Problem?</a></li><li><a href="peabody-convicted.html">Peabody Broke the Law. A Resident Had to Prosecute It.</a></li><li><a href="what-does-peabody-have-to-hide.html">What does Peabody have to hide?</a></li></ul>
-    </nav>
-    <!-- readnext:end -->
     <section class="emailupdates" aria-labelledby="email-updates-heading">
       <h2 id="email-updates-heading">New articles by email</h2>
       <p>Get a short email when a new article is published. Sign-up is run by Buttondown, a US email service: when you press Subscribe, your address is sent to Buttondown, which emails you to confirm it. Every email has an unsubscribe link, and your address is used for nothing else. See the <a href="../pages/privacy.html#email-updates">privacy notice</a>.</p>
@@ -497,6 +514,7 @@
     document.addEventListener('DOMContentLoaded', function () {
       var list = document.querySelector('.rail .toc ul');
       var links = list ? [].slice.call(list.querySelectorAll('a')) : [];
+      var marked = null;
       function mark() {
         var current = null;
         links.forEach(function (a) {
@@ -506,19 +524,34 @@
         links.forEach(function (a) {
           if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
         });
+        /* keep the section being read in view when the contents list has to scroll */
+        if (current === marked) return;
+        marked = current;
+        if (!current) { if (list) list.scrollTop = 0; return; }
+        var frame = list.getBoundingClientRect(), at = current.getBoundingClientRect();
+        if (at.top < frame.top || at.bottom > frame.bottom) list.scrollTop += at.top - frame.top - frame.height / 3;
       }
       addEventListener('scroll', mark, { passive: true });
       mark();
 
-      /* If the column is taller than the window, leave out the sign-up box, then
-         "Read next". Both are also at the foot of the article. */
+      /* If the column is taller than the window, the contents list scrolls, so "Read next"
+         stays on screen. If there is still too little room, the sign-up box is left out:
+         it is also at the foot of the article. */
       var inner = document.querySelector('.rail-inner');
       function fit() {
-        var spare = [inner.querySelector('.signup-block'), inner.querySelector('.next')].filter(Boolean);
-        spare.forEach(function (b) { b.classList.remove('dropped'); });
-        spare.forEach(function (b) {
-          if (inner.scrollHeight > inner.clientHeight) b.classList.add('dropped');
-        });
+        var signup = inner.querySelector('.signup-block');
+        signup.classList.remove('dropped');
+        if (!list) {
+          if (inner.scrollHeight > inner.clientHeight) signup.classList.add('dropped');
+          return;
+        }
+        function share() {
+          list.style.maxHeight = 'none';
+          var left = inner.clientHeight - (inner.scrollHeight - list.offsetHeight);
+          list.style.maxHeight = Math.max(left, 150) + 'px';
+          return left >= Math.min(150, list.scrollHeight);
+        }
+        if (!share()) { signup.classList.add('dropped'); share(); }
       }
       addEventListener('resize', fit);
       fit();

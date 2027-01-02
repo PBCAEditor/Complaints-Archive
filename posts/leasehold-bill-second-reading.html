@@ -18,13 +18,13 @@
   <meta property="og:url" content="https://peabodytrust.co.uk/posts/leasehold-bill-second-reading.html">
   <meta property="article:published_time" content="2026-12-16">
   <meta property="article:author" content="Peabody Complaints Archive">
-  <meta property="og:image" content="https://peabodytrust.co.uk/images/share-default.jpg">
-  <meta property="og:image:alt" content="Peabody Complaints Archive: an independent, resident-run archive of housing complaints and disputes.">
+  <meta property="og:image" content="https://peabodytrust.co.uk/images/leasehold-bill-second-reading-header.jpg">
+  <meta property="og:image:alt" content="Illustration: in the House of Commons chamber, a woman stands speaking with a yellow folder open while a man in a red scarf raises his hand from the gallery.">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:height" content="675">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image:alt" content="Peabody Complaints Archive: an independent, resident-run archive of housing complaints and disputes.">
-  <meta name="twitter:image" content="https://peabodytrust.co.uk/images/share-default.jpg">
+  <meta name="twitter:image:alt" content="Illustration: in the House of Commons chamber, a woman stands speaking with a yellow folder open while a man in a red scarf raises his hand from the gallery.">
+  <meta name="twitter:image" content="https://peabodytrust.co.uk/images/leasehold-bill-second-reading-header.jpg">
   <meta name="twitter:title" content="The Leasehold Bill Passed Its First Big Test. What Did Ministers Say About Your Bills?">
   <meta name="twitter:description" content="MPs pressed ministers on service charges, managing agents and the cost of leaving leasehold, and more than a dozen of them named FirstPort. Here is what they asked and what they were told.">
   <style>
@@ -279,13 +279,13 @@
     /* rail:css */
     .with-rail { position: relative; }
     .rail { display: none; }
-    .rail-head, .read-next-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
+    .rail-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
       letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
-    .rail ul, .read-next ul { list-style: none; margin: 0; padding: 0; }
+    .rail ul { list-style: none; margin: 0; padding: 0; }
     .rail li { margin: 0; }
-    .rail a, .read-next a { text-decoration: none; }
-    .rail a:hover, .rail a:focus-visible, .read-next a:hover { text-decoration: underline; }
-    .rail a::after, .read-next a::after { content: none; }
+    .rail a { text-decoration: none; }
+    .rail a:hover, .rail a:focus-visible { text-decoration: underline; }
+    .rail a::after { content: none; }
     .rail-block { border-top: 2px solid var(--rule); padding-top: 12px; margin-bottom: 22px; }
     .rail .toc li { display: flex; align-items: center; gap: 6px; }
     .rail .toc li a { flex: 1; display: block; padding: 4px 0 4px 10px; border-left: 3px solid transparent; color: var(--muted); }
@@ -302,15 +302,30 @@
     .rail audio[hidden] { display: none; }
     .rail .gloss-side { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
     .rail .next li { padding: 5px 0; }
+    .rail .next a { display: flex; gap: 9px; align-items: flex-start; line-height: 1.35; }
+    .rail .next img { flex: none; width: 64px; height: 36px; margin-top: 2px; border-radius: 3px; }
     .rail form { display: flex; gap: 6px; }
     .rail input { box-sizing: border-box; flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid #b9b9b9;
       border-radius: 4px; font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
     .rail form button { padding: 7px 10px; border: 0; border-radius: 4px; cursor: pointer; background: var(--accent);
       color: #fff; font: 600 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
     .rail .small { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 8px 0 0; }
-    .read-next { border-top: 2px solid var(--accent); padding-top: 14px; margin: 30px 0 0;
-      font: 16px/1.45 system-ui, -apple-system, Arial, sans-serif; }
-    .read-next li { margin: 0 0 10px; }
+    article.post nav.read-next { font: 16px/1.4 system-ui, -apple-system, Arial, sans-serif; margin: 30px 0; }
+    article.post nav.read-next .read-next-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+    article.post nav.read-next ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    article.post nav.read-next li { margin: 0; }
+    article.post nav.read-next a { display: flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 600; }
+    article.post nav.read-next a::after { content: none; }
+    article.post nav.read-next a:hover span { text-decoration: underline; }
+    article.post nav.read-next img { flex: none; width: 128px; height: auto; margin: 0; border-radius: 4px; }
+    article.post nav.read-next.end { border-top: 2px solid var(--accent); padding-top: 14px; }
+    article.post nav.read-next.part { border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); padding: 14px 0; }
+    @media (min-width: 600px) {
+      article.post nav.read-next.end ul { grid-template-columns: repeat(3, 1fr); align-items: start; }
+      article.post nav.read-next.end a { display: block; }
+      article.post nav.read-next.end img { width: 100%; margin-bottom: 8px; }
+    }
     nav.listen details.listen-sections { margin: 12px 0 0; }
     nav.listen details.listen-sections summary { cursor: pointer; color: var(--accent); padding: 4px 0; }
     .pause-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: 12px;
@@ -328,6 +343,8 @@
       .rail { display: block; position: absolute; top: 34px; bottom: 0; left: calc(100% + 40px); width: 240px; }
       .rail-inner { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto;
         font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
+      .rail .toc ul { overflow-y: auto; }
+      article.post nav.read-next.part { display: none; }
       nav.listen.in-rail .listen-head, nav.listen.in-rail .listen-about, nav.listen.in-rail .play-all,
       nav.listen.in-rail .now, nav.listen.in-rail details.listen-sections,
       nav.listen.in-rail.no-takeaways { display: none; }
@@ -379,7 +396,7 @@
     "name": "Peabody Complaints Archive",
     "url": "https://peabodytrust.co.uk/"
   },
-  "image": "https://peabodytrust.co.uk/images/share-default.jpg",
+  "image": "https://peabodytrust.co.uk/images/leasehold-bill-second-reading-header.jpg",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://peabodytrust.co.uk/posts/leasehold-bill-second-reading.html"
@@ -415,6 +432,8 @@
     <article class="post" id="content">
       <h1>The Leasehold Bill Passed Its First Big Test. What Did Ministers Say About Your Bills?</h1>
       <p class="byline">Peabody Complaints Archive &middot; <time datetime="2026-12-16">Published 16 December 2026</time></p>
+
+      <img src="../images/leasehold-bill-second-reading-header.jpg" alt="Illustration: in the House of Commons chamber, a woman stands speaking with a yellow folder open while a man in a red scarf raises his hand from the gallery." class="post-header-image" width="1200" height="675">
 
       <p class="standfirst">MPs pressed ministers on service charges, managing agents and the cost of leaving leasehold, and more than a dozen of them named FirstPort. Here is what they asked and what they were told.</p>
       <!-- listen:start (written by build/make-audio.py) -->
@@ -461,6 +480,12 @@
       <h2 id="what-happens-next">What happens next?</h2>
       <p>The <a class="gloss" href="../pages/glossary.html#committees" title="What does this mean? Parliamentary committees and statements">Public Bill Committee</a> must finish its work by 4 March 2027, and the promises above will stand or fall on the <a class="gloss" href="../pages/glossary.html#amendment" title="What does this mean? Amendment (to a Bill)">amendments</a> ministers table there. For <a class="gloss" href="../pages/glossary.html#pca" title="What does this mean? PCA">PCA</a> readers, the test is whether the reforms give residents the same power to hold their building manager to account when that manager is also their landlord.</p>
 
+      <!-- readnext:start -->
+      <nav class="read-next end" aria-label="Read next">
+        <p class="read-next-head">Read next</p>
+        <ul><li><a href="commonhold-who-pays-for-the-past.html"><img src="../images/thumbs/commonhold-who-pays-for-the-past.jpg" alt="" width="480" height="270" loading="lazy"><span>Commonhold is the future. Who pays for the past?</span></a></li><li><a href="three-closed-doors.html"><img src="../images/thumbs/three-closed-doors.jpg" alt="" width="480" height="270" loading="lazy"><span>The Three Closed Doors: A Stress Test of Leasehold Accountability</span></a></li><li><a href="leasehold-market-risk.html"><img src="../images/thumbs/leasehold-market-risk.jpg" alt="" width="480" height="270" loading="lazy"><span>Leasehold: The Market Is Finally Pricing In The Risk</span></a></li></ul>
+      </nav>
+      <!-- readnext:end -->
       <section class="notes" id="sources">
         <h2>Sources</h2>
         <ul>
@@ -479,7 +504,7 @@
         </div>
         <div class="rail-block next">
           <p class="rail-head">Read next</p>
-          <ul><li><a href="commonhold-who-pays-for-the-past.html">Commonhold is the future. Who pays for the past?</a></li><li><a href="three-closed-doors.html">The Three Closed Doors: A Stress Test of Leasehold Accountability</a></li><li><a href="leasehold-market-risk.html">Leasehold: The Market Is Finally Pricing In The Risk</a></li></ul>
+          <ul><li><a href="commonhold-who-pays-for-the-past.html"><img src="../images/thumbs/commonhold-who-pays-for-the-past.jpg" alt="" width="480" height="270" loading="lazy"><span>Commonhold is the future. Who pays for the past?</span></a></li><li><a href="three-closed-doors.html"><img src="../images/thumbs/three-closed-doors.jpg" alt="" width="480" height="270" loading="lazy"><span>The Three Closed Doors: A Stress Test of Leasehold Accountability</span></a></li><li><a href="leasehold-market-risk.html"><img src="../images/thumbs/leasehold-market-risk.jpg" alt="" width="480" height="270" loading="lazy"><span>Leasehold: The Market Is Finally Pricing In The Risk</span></a></li></ul>
         </div>
         <div class="rail-block signup-block">
           <p class="rail-head">New articles by email</p>
@@ -494,12 +519,6 @@
     </div>
     <!-- rail:end -->
 
-    <!-- readnext:start -->
-    <nav class="read-next" aria-label="Read next">
-      <p class="read-next-head">Read next</p>
-      <ul><li><a href="commonhold-who-pays-for-the-past.html">Commonhold is the future. Who pays for the past?</a></li><li><a href="three-closed-doors.html">The Three Closed Doors: A Stress Test of Leasehold Accountability</a></li><li><a href="leasehold-market-risk.html">Leasehold: The Market Is Finally Pricing In The Risk</a></li></ul>
-    </nav>
-    <!-- readnext:end -->
     <section class="emailupdates" aria-labelledby="email-updates-heading">
       <h2 id="email-updates-heading">New articles by email</h2>
       <p>Get a short email when a new article is published. Sign-up is run by Buttondown, a US email service: when you press Subscribe, your address is sent to Buttondown, which emails you to confirm it. Every email has an unsubscribe link, and your address is used for nothing else. See the <a href="../pages/privacy.html#email-updates">privacy notice</a>.</p>
@@ -596,6 +615,7 @@
     document.addEventListener('DOMContentLoaded', function () {
       var list = document.querySelector('.rail .toc ul');
       var links = list ? [].slice.call(list.querySelectorAll('a')) : [];
+      var marked = null;
       function mark() {
         var current = null;
         links.forEach(function (a) {
@@ -605,19 +625,34 @@
         links.forEach(function (a) {
           if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
         });
+        /* keep the section being read in view when the contents list has to scroll */
+        if (current === marked) return;
+        marked = current;
+        if (!current) { if (list) list.scrollTop = 0; return; }
+        var frame = list.getBoundingClientRect(), at = current.getBoundingClientRect();
+        if (at.top < frame.top || at.bottom > frame.bottom) list.scrollTop += at.top - frame.top - frame.height / 3;
       }
       addEventListener('scroll', mark, { passive: true });
       mark();
 
-      /* If the column is taller than the window, leave out the sign-up box, then
-         "Read next". Both are also at the foot of the article. */
+      /* If the column is taller than the window, the contents list scrolls, so "Read next"
+         stays on screen. If there is still too little room, the sign-up box is left out:
+         it is also at the foot of the article. */
       var inner = document.querySelector('.rail-inner');
       function fit() {
-        var spare = [inner.querySelector('.signup-block'), inner.querySelector('.next')].filter(Boolean);
-        spare.forEach(function (b) { b.classList.remove('dropped'); });
-        spare.forEach(function (b) {
-          if (inner.scrollHeight > inner.clientHeight) b.classList.add('dropped');
-        });
+        var signup = inner.querySelector('.signup-block');
+        signup.classList.remove('dropped');
+        if (!list) {
+          if (inner.scrollHeight > inner.clientHeight) signup.classList.add('dropped');
+          return;
+        }
+        function share() {
+          list.style.maxHeight = 'none';
+          var left = inner.clientHeight - (inner.scrollHeight - list.offsetHeight);
+          list.style.maxHeight = Math.max(left, 150) + 'px';
+          return left >= Math.min(150, list.scrollHeight);
+        }
+        if (!share()) { signup.classList.add('dropped'); share(); }
       }
       addEventListener('resize', fit);
       fit();

@@ -339,13 +339,13 @@
     /* rail:css */
     .with-rail { position: relative; }
     .rail { display: none; }
-    .rail-head, .read-next-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
+    .rail-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
       letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
-    .rail ul, .read-next ul { list-style: none; margin: 0; padding: 0; }
+    .rail ul { list-style: none; margin: 0; padding: 0; }
     .rail li { margin: 0; }
-    .rail a, .read-next a { text-decoration: none; }
-    .rail a:hover, .rail a:focus-visible, .read-next a:hover { text-decoration: underline; }
-    .rail a::after, .read-next a::after { content: none; }
+    .rail a { text-decoration: none; }
+    .rail a:hover, .rail a:focus-visible { text-decoration: underline; }
+    .rail a::after { content: none; }
     .rail-block { border-top: 2px solid var(--rule); padding-top: 12px; margin-bottom: 22px; }
     .rail .toc li { display: flex; align-items: center; gap: 6px; }
     .rail .toc li a { flex: 1; display: block; padding: 4px 0 4px 10px; border-left: 3px solid transparent; color: var(--muted); }
@@ -362,15 +362,30 @@
     .rail audio[hidden] { display: none; }
     .rail .gloss-side { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
     .rail .next li { padding: 5px 0; }
+    .rail .next a { display: flex; gap: 9px; align-items: flex-start; line-height: 1.35; }
+    .rail .next img { flex: none; width: 64px; height: 36px; margin-top: 2px; border-radius: 3px; }
     .rail form { display: flex; gap: 6px; }
     .rail input { box-sizing: border-box; flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid #b9b9b9;
       border-radius: 4px; font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
     .rail form button { padding: 7px 10px; border: 0; border-radius: 4px; cursor: pointer; background: var(--accent);
       color: #fff; font: 600 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
     .rail .small { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 8px 0 0; }
-    .read-next { border-top: 2px solid var(--accent); padding-top: 14px; margin: 30px 0 0;
-      font: 16px/1.45 system-ui, -apple-system, Arial, sans-serif; }
-    .read-next li { margin: 0 0 10px; }
+    article.post nav.read-next { font: 16px/1.4 system-ui, -apple-system, Arial, sans-serif; margin: 30px 0; }
+    article.post nav.read-next .read-next-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+    article.post nav.read-next ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    article.post nav.read-next li { margin: 0; }
+    article.post nav.read-next a { display: flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 600; }
+    article.post nav.read-next a::after { content: none; }
+    article.post nav.read-next a:hover span { text-decoration: underline; }
+    article.post nav.read-next img { flex: none; width: 128px; height: auto; margin: 0; border-radius: 4px; }
+    article.post nav.read-next.end { border-top: 2px solid var(--accent); padding-top: 14px; }
+    article.post nav.read-next.part { border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); padding: 14px 0; }
+    @media (min-width: 600px) {
+      article.post nav.read-next.end ul { grid-template-columns: repeat(3, 1fr); align-items: start; }
+      article.post nav.read-next.end a { display: block; }
+      article.post nav.read-next.end img { width: 100%; margin-bottom: 8px; }
+    }
     nav.listen details.listen-sections { margin: 12px 0 0; }
     nav.listen details.listen-sections summary { cursor: pointer; color: var(--accent); padding: 4px 0; }
     .pause-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: 12px;
@@ -388,6 +403,8 @@
       .rail { display: block; position: absolute; top: 34px; bottom: 0; left: calc(100% + 40px); width: 240px; }
       .rail-inner { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto;
         font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
+      .rail .toc ul { overflow-y: auto; }
+      article.post nav.read-next.part { display: none; }
       nav.listen.in-rail .listen-head, nav.listen.in-rail .listen-about, nav.listen.in-rail .play-all,
       nav.listen.in-rail .now, nav.listen.in-rail details.listen-sections,
       nav.listen.in-rail.no-takeaways { display: none; }
@@ -520,6 +537,12 @@
       <p>Those rights matter on my estate because residents do not pay only for their own block. Costs are pooled across the wider estate and apportioned between buildings and flats. The estate-wide charges exceeded &pound;1 million that year. Without the summary and supporting records, leaseholders cannot properly test either the costs or how they were divided.</p>
       <p>The basic regime is still rooted in the 1985 Act. Parliament tried to strengthen service charge transparency in 2002, including a right for leaseholders to withhold payment when information was not provided, but those provisions were never brought fully into force. The Leasehold and Freehold Reform Act 2024 again promises stronger transparency, but those reforms still depend on implementation. Parliament legislated for the right that might actually change a landlord's incentives more than two decades ago. Successive governments never brought it fully into force.</p>
 
+      <!-- readnext:start -->
+      <nav class="read-next part" aria-label="Related article">
+        <p class="read-next-head">Related article</p>
+        <ul><li><a href="mission-almost-impossible.html"><img src="../images/thumbs/mission-almost-impossible.jpg" alt="" width="480" height="270" loading="lazy"><span>Mission (Almost) Impossible: The Librarian Taking Her Landlord to Criminal Court</span></a></li></ul>
+      </nav>
+      <!-- readnext:end -->
       <h2 id="peabody-created-the-evidence-against-itself">Peabody created the evidence against itself</h2>
       <p>This did not take a legal loophole or a clever manoeuvre. It took two things anyone can do: being willing to stand up for your legal rights when a landlord tells you, one way or another, to go away, and keeping a proper record of everything that happened. The evidence that convicted Peabody was Peabody's own documents: the request, the acknowledgment, the missed deadline, the written admission, the late response. Peabody wrote the evidence itself.</p>
       <p>Put requests in writing, and say plainly they are made under sections 21 and 22 of the 1985 Act. Keep proof they were sent and received. Diarise the deadline the moment the landlord acknowledges the request. Do not accept a verbal promise as a substitute for a document. Use the complaints process for what it is for: a Stage 1 admission that a deadline was missed is evidence, not a remedy, and should not be mistaken for one.</p>
@@ -557,6 +580,12 @@
           <li><strong>MPs, the Ombudsman and regulators should not have to rely solely on the landlord's own account of compliance.</strong> Where a resident alleges failure to comply with sections 21, 22 or 23, the landlord should have to produce the actual request, response, dates and documents relied on.</li>
         </ol>
       </section>
+      <!-- readnext:start -->
+      <nav class="read-next end" aria-label="Read next">
+        <p class="read-next-head">Read next</p>
+        <ul><li><a href="mission-almost-impossible.html"><img src="../images/thumbs/mission-almost-impossible.jpg" alt="" width="480" height="270" loading="lazy"><span>Mission (Almost) Impossible: The Librarian Taking Her Landlord to Criminal Court</span></a></li><li><a href="service-charge-abuse.html"><img src="../images/thumbs/service-charge-abuse.jpg" alt="" width="480" height="270" loading="lazy"><span>Service Charge Abuse: Getting Answers and Organising Residents</span></a></li><li><a href="does-it-cost-4000-to-ask-peabody.html"><img src="../images/thumbs/does-it-cost-4000-to-ask-peabody.jpg" alt="" width="480" height="270" loading="lazy"><span>Does It Cost &pound;4,000 to Ask Peabody What You Are Paying For?</span></a></li></ul>
+      </nav>
+      <!-- readnext:end -->
     </article>
     <!-- rail:start -->
     <aside class="rail" aria-label="Article guide">
@@ -567,7 +596,7 @@
         </div>
         <div class="rail-block next">
           <p class="rail-head">Read next</p>
-          <ul><li><a href="mission-almost-impossible.html">Mission (Almost) Impossible: The Librarian Taking Her Landlord to Criminal Court</a></li><li><a href="service-charge-abuse.html">Service Charge Abuse: Getting Answers and Organising Residents</a></li><li><a href="does-it-cost-4000-to-ask-peabody.html">Does It Cost &pound;4,000 to Ask Peabody What You Are Paying For?</a></li></ul>
+          <ul><li><a href="mission-almost-impossible.html"><img src="../images/thumbs/mission-almost-impossible.jpg" alt="" width="480" height="270" loading="lazy"><span>Mission (Almost) Impossible: The Librarian Taking Her Landlord to Criminal Court</span></a></li><li><a href="service-charge-abuse.html"><img src="../images/thumbs/service-charge-abuse.jpg" alt="" width="480" height="270" loading="lazy"><span>Service Charge Abuse: Getting Answers and Organising Residents</span></a></li><li><a href="does-it-cost-4000-to-ask-peabody.html"><img src="../images/thumbs/does-it-cost-4000-to-ask-peabody.jpg" alt="" width="480" height="270" loading="lazy"><span>Does It Cost &pound;4,000 to Ask Peabody What You Are Paying For?</span></a></li></ul>
         </div>
         <div class="rail-block signup-block">
           <p class="rail-head">New articles by email</p>
@@ -582,12 +611,6 @@
     </div>
     <!-- rail:end -->
 
-    <!-- readnext:start -->
-    <nav class="read-next" aria-label="Read next">
-      <p class="read-next-head">Read next</p>
-      <ul><li><a href="mission-almost-impossible.html">Mission (Almost) Impossible: The Librarian Taking Her Landlord to Criminal Court</a></li><li><a href="service-charge-abuse.html">Service Charge Abuse: Getting Answers and Organising Residents</a></li><li><a href="does-it-cost-4000-to-ask-peabody.html">Does It Cost &pound;4,000 to Ask Peabody What You Are Paying For?</a></li></ul>
-    </nav>
-    <!-- readnext:end -->
     <section class="emailupdates" aria-labelledby="email-updates-heading">
       <h2 id="email-updates-heading">New articles by email</h2>
       <p>Get a short email when a new article is published. Sign-up is run by Buttondown, a US email service: when you press Subscribe, your address is sent to Buttondown, which emails you to confirm it. Every email has an unsubscribe link, and your address is used for nothing else. See the <a href="../pages/privacy.html#email-updates">privacy notice</a>.</p>
@@ -730,6 +753,7 @@
     document.addEventListener('DOMContentLoaded', function () {
       var list = document.querySelector('.rail .toc ul');
       var links = list ? [].slice.call(list.querySelectorAll('a')) : [];
+      var marked = null;
       function mark() {
         var current = null;
         links.forEach(function (a) {
@@ -739,19 +763,34 @@
         links.forEach(function (a) {
           if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
         });
+        /* keep the section being read in view when the contents list has to scroll */
+        if (current === marked) return;
+        marked = current;
+        if (!current) { if (list) list.scrollTop = 0; return; }
+        var frame = list.getBoundingClientRect(), at = current.getBoundingClientRect();
+        if (at.top < frame.top || at.bottom > frame.bottom) list.scrollTop += at.top - frame.top - frame.height / 3;
       }
       addEventListener('scroll', mark, { passive: true });
       mark();
 
-      /* If the column is taller than the window, leave out the sign-up box, then
-         "Read next". Both are also at the foot of the article. */
+      /* If the column is taller than the window, the contents list scrolls, so "Read next"
+         stays on screen. If there is still too little room, the sign-up box is left out:
+         it is also at the foot of the article. */
       var inner = document.querySelector('.rail-inner');
       function fit() {
-        var spare = [inner.querySelector('.signup-block'), inner.querySelector('.next')].filter(Boolean);
-        spare.forEach(function (b) { b.classList.remove('dropped'); });
-        spare.forEach(function (b) {
-          if (inner.scrollHeight > inner.clientHeight) b.classList.add('dropped');
-        });
+        var signup = inner.querySelector('.signup-block');
+        signup.classList.remove('dropped');
+        if (!list) {
+          if (inner.scrollHeight > inner.clientHeight) signup.classList.add('dropped');
+          return;
+        }
+        function share() {
+          list.style.maxHeight = 'none';
+          var left = inner.clientHeight - (inner.scrollHeight - list.offsetHeight);
+          list.style.maxHeight = Math.max(left, 150) + 'px';
+          return left >= Math.min(150, list.scrollHeight);
+        }
+        if (!share()) { signup.classList.add('dropped'); share(); }
       }
       addEventListener('resize', fit);
       fit();

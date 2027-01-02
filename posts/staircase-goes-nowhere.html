@@ -263,13 +263,13 @@
     /* rail:css */
     .with-rail { position: relative; }
     .rail { display: none; }
-    .rail-head, .read-next-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
+    .rail-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
       letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
-    .rail ul, .read-next ul { list-style: none; margin: 0; padding: 0; }
+    .rail ul { list-style: none; margin: 0; padding: 0; }
     .rail li { margin: 0; }
-    .rail a, .read-next a { text-decoration: none; }
-    .rail a:hover, .rail a:focus-visible, .read-next a:hover { text-decoration: underline; }
-    .rail a::after, .read-next a::after { content: none; }
+    .rail a { text-decoration: none; }
+    .rail a:hover, .rail a:focus-visible { text-decoration: underline; }
+    .rail a::after { content: none; }
     .rail-block { border-top: 2px solid var(--rule); padding-top: 12px; margin-bottom: 22px; }
     .rail .toc li { display: flex; align-items: center; gap: 6px; }
     .rail .toc li a { flex: 1; display: block; padding: 4px 0 4px 10px; border-left: 3px solid transparent; color: var(--muted); }
@@ -286,15 +286,30 @@
     .rail audio[hidden] { display: none; }
     .rail .gloss-side { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
     .rail .next li { padding: 5px 0; }
+    .rail .next a { display: flex; gap: 9px; align-items: flex-start; line-height: 1.35; }
+    .rail .next img { flex: none; width: 64px; height: 36px; margin-top: 2px; border-radius: 3px; }
     .rail form { display: flex; gap: 6px; }
     .rail input { box-sizing: border-box; flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid #b9b9b9;
       border-radius: 4px; font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
     .rail form button { padding: 7px 10px; border: 0; border-radius: 4px; cursor: pointer; background: var(--accent);
       color: #fff; font: 600 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
     .rail .small { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 8px 0 0; }
-    .read-next { border-top: 2px solid var(--accent); padding-top: 14px; margin: 30px 0 0;
-      font: 16px/1.45 system-ui, -apple-system, Arial, sans-serif; }
-    .read-next li { margin: 0 0 10px; }
+    article.post nav.read-next { font: 16px/1.4 system-ui, -apple-system, Arial, sans-serif; margin: 30px 0; }
+    article.post nav.read-next .read-next-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+    article.post nav.read-next ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    article.post nav.read-next li { margin: 0; }
+    article.post nav.read-next a { display: flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 600; }
+    article.post nav.read-next a::after { content: none; }
+    article.post nav.read-next a:hover span { text-decoration: underline; }
+    article.post nav.read-next img { flex: none; width: 128px; height: auto; margin: 0; border-radius: 4px; }
+    article.post nav.read-next.end { border-top: 2px solid var(--accent); padding-top: 14px; }
+    article.post nav.read-next.part { border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); padding: 14px 0; }
+    @media (min-width: 600px) {
+      article.post nav.read-next.end ul { grid-template-columns: repeat(3, 1fr); align-items: start; }
+      article.post nav.read-next.end a { display: block; }
+      article.post nav.read-next.end img { width: 100%; margin-bottom: 8px; }
+    }
     nav.listen details.listen-sections { margin: 12px 0 0; }
     nav.listen details.listen-sections summary { cursor: pointer; color: var(--accent); padding: 4px 0; }
     .pause-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: 12px;
@@ -312,6 +327,8 @@
       .rail { display: block; position: absolute; top: 34px; bottom: 0; left: calc(100% + 40px); width: 240px; }
       .rail-inner { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto;
         font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
+      .rail .toc ul { overflow-y: auto; }
+      article.post nav.read-next.part { display: none; }
       nav.listen.in-rail .listen-head, nav.listen.in-rail .listen-about, nav.listen.in-rail .play-all,
       nav.listen.in-rail .now, nav.listen.in-rail details.listen-sections,
       nav.listen.in-rail.no-takeaways { display: none; }
@@ -436,6 +453,12 @@
       <p>That logic is internally coherent. But compare it with any other form of property ownership. A private landlord who retains a rental property bears the maintenance costs from rental income. They may recover those costs through the rent they charge, but they do not send the tenant a separate bill for the roof. They accept that maintaining the asset is a consequence of owning it. Housing associations retain 70% of the equity in a shared-ownership flat and receive rent on that retained share. Yet the resident, not the provider, pays the full dwelling service-charge allocation. Shared ownership therefore produces an unusual result: the provider retains most of the equity and receives rent on it, while the resident assumes the whole dwelling-level service-charge liability.</p>
       <p>The question is therefore not whether the arrangement is contractually intelligible. It is whether calling it "shared ownership" accurately communicates the bargain to the consumer.</p>
 
+      <!-- readnext:start -->
+      <nav class="read-next part" aria-label="Related article">
+        <p class="read-next-head">Related article</p>
+        <ul><li><a href="shared-ownership-incentives.html"><img src="../images/thumbs/shared-ownership-incentives.jpg" alt="" width="480" height="270" loading="lazy"><span>How Shared Ownership Is Being Sold in a Difficult Leasehold Market</span></a></li></ul>
+      </nav>
+      <!-- readnext:end -->
       <h2 id="insurance">Insurance</h2>
       <p>Building insurance illustrates the cost-incidence problem in concentrated form. Insuring a block as a whole makes practical and economic sense. A single policy covering the structure is simpler, cheaper and more reliable than attempting to separate liability for one flat from the building it shares walls, roof and services with. The resident's four walls are covered under the building insurance; their boiler and wiring under their own contents or leaseholder's policy. That division is standard leasehold practice and not a problem peculiar to shared ownership.</p>
 
@@ -463,6 +486,12 @@
       <p>Including service charges would necessarily raise the shared-owner housing-cost ratio and reduce the apparent affordability advantage shown by the headline comparison. Whether the omission reflects an inherited methodology or a conscious policy choice, its effect is the same: the statistic gives an incomplete picture of the unavoidable housing costs faced by shared owners.</p>
       <p>The headline statistic cannot answer the broader question: what proportion of income does the household actually spend on unavoidable housing costs? A figure presented to demonstrate that the product works omits the cost most often cited as the reason it does not.</p>
 
+      <!-- readnext:start -->
+      <nav class="read-next part" aria-label="Related article">
+        <p class="read-next-head">Related article</p>
+        <ul><li><a href="designed-to-cost.html"><img src="../images/thumbs/designed-to-cost.jpg" alt="" width="480" height="270" loading="lazy"><span>Designed to cost</span></a></li></ul>
+      </nav>
+      <!-- readnext:end -->
       <h2 id="pay-like-an-owner-control-like-a-leaseholder">Pay like an owner, control like a leaseholder</h2>
       <p>Shared owners acquire a long lease, not 30% of a freehold title. The provider's retained equity and landlord role are mediated through that lease. For ordinary decoration, the resident behaves much like an owner. But the lease restricts subletting, requires permissions for structural alterations, and manages resale through provider procedures and nomination arrangements. Those restrictions have legitimate policy rationales: shared ownership contains public subsidy and is intended to meet housing need. The criticism should focus not on the existence of every restriction but on the cumulative asymmetry between owner-like liabilities and landlord-mediated decision-making.</p>
 
@@ -489,6 +518,12 @@
         <p><strong>Sources.</strong> English Housing Survey 2024-25 shared-owner fact sheet; National Audit Office, <em>Investigation into Shared Ownership</em> (March 2026); MHCLG Social Housing Sales and Demolitions 2024-25; Levelling Up, Housing and Communities Select Committee, <em>Shared Ownership</em> (2024); Government Response to the Select Committee Report on Shared Ownership; <em>New Model for Shared Ownership: Technical Consultation</em> (2020); Homes England Capital Funding Guide; Commons Housing Committee, <em>Pre-legislative Scrutiny of the Draft Commonhold and Leasehold Reform Bill</em> (May 2026); Regulator of Social Housing, Global Accounts 2024; Housing Ombudsman, Peabody Trust 202410207; Leasehold and Freehold Reform Act 2024; Hamptons Service Charge Index 2024 and 2025.</p>
         <p><strong>Note.</strong> This article examines the design and outcomes of shared ownership as a national housing tenure. It is not legal advice. Leaseholders with concerns about their service charges may wish to seek independent advice or contact the First-tier Tribunal (Property Chamber).</p>
       </blockquote>
+      <!-- readnext:start -->
+      <nav class="read-next end" aria-label="Read next">
+        <p class="read-next-head">Read next</p>
+        <ul><li><a href="shared-ownership-incentives.html"><img src="../images/thumbs/shared-ownership-incentives.jpg" alt="" width="480" height="270" loading="lazy"><span>How Shared Ownership Is Being Sold in a Difficult Leasehold Market</span></a></li><li><a href="designed-to-cost.html"><img src="../images/thumbs/designed-to-cost.jpg" alt="" width="480" height="270" loading="lazy"><span>Designed to cost</span></a></li><li><a href="commonhold-who-pays-for-the-past.html"><img src="../images/thumbs/commonhold-who-pays-for-the-past.jpg" alt="" width="480" height="270" loading="lazy"><span>Commonhold is the future. Who pays for the past?</span></a></li></ul>
+      </nav>
+      <!-- readnext:end -->
     </article>
     <!-- rail:start -->
     <aside class="rail" aria-label="Article guide">
@@ -499,7 +534,7 @@
         </div>
         <div class="rail-block next">
           <p class="rail-head">Read next</p>
-          <ul><li><a href="shared-ownership-incentives.html">How Shared Ownership Is Being Sold in a Difficult Leasehold Market</a></li><li><a href="designed-to-cost.html">Designed to cost</a></li><li><a href="commonhold-who-pays-for-the-past.html">Commonhold is the future. Who pays for the past?</a></li></ul>
+          <ul><li><a href="shared-ownership-incentives.html"><img src="../images/thumbs/shared-ownership-incentives.jpg" alt="" width="480" height="270" loading="lazy"><span>How Shared Ownership Is Being Sold in a Difficult Leasehold Market</span></a></li><li><a href="designed-to-cost.html"><img src="../images/thumbs/designed-to-cost.jpg" alt="" width="480" height="270" loading="lazy"><span>Designed to cost</span></a></li><li><a href="commonhold-who-pays-for-the-past.html"><img src="../images/thumbs/commonhold-who-pays-for-the-past.jpg" alt="" width="480" height="270" loading="lazy"><span>Commonhold is the future. Who pays for the past?</span></a></li></ul>
         </div>
         <div class="rail-block signup-block">
           <p class="rail-head">New articles by email</p>
@@ -514,12 +549,6 @@
     </div>
     <!-- rail:end -->
 
-    <!-- readnext:start -->
-    <nav class="read-next" aria-label="Read next">
-      <p class="read-next-head">Read next</p>
-      <ul><li><a href="shared-ownership-incentives.html">How Shared Ownership Is Being Sold in a Difficult Leasehold Market</a></li><li><a href="designed-to-cost.html">Designed to cost</a></li><li><a href="commonhold-who-pays-for-the-past.html">Commonhold is the future. Who pays for the past?</a></li></ul>
-    </nav>
-    <!-- readnext:end -->
     <section class="emailupdates" aria-labelledby="email-updates-heading">
       <h2 id="email-updates-heading">New articles by email</h2>
       <p>Get a short email when a new article is published. Sign-up is run by Buttondown, a US email service: when you press Subscribe, your address is sent to Buttondown, which emails you to confirm it. Every email has an unsubscribe link, and your address is used for nothing else. See the <a href="../pages/privacy.html#email-updates">privacy notice</a>.</p>
@@ -579,6 +608,7 @@
     document.addEventListener('DOMContentLoaded', function () {
       var list = document.querySelector('.rail .toc ul');
       var links = list ? [].slice.call(list.querySelectorAll('a')) : [];
+      var marked = null;
       function mark() {
         var current = null;
         links.forEach(function (a) {
@@ -588,19 +618,34 @@
         links.forEach(function (a) {
           if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
         });
+        /* keep the section being read in view when the contents list has to scroll */
+        if (current === marked) return;
+        marked = current;
+        if (!current) { if (list) list.scrollTop = 0; return; }
+        var frame = list.getBoundingClientRect(), at = current.getBoundingClientRect();
+        if (at.top < frame.top || at.bottom > frame.bottom) list.scrollTop += at.top - frame.top - frame.height / 3;
       }
       addEventListener('scroll', mark, { passive: true });
       mark();
 
-      /* If the column is taller than the window, leave out the sign-up box, then
-         "Read next". Both are also at the foot of the article. */
+      /* If the column is taller than the window, the contents list scrolls, so "Read next"
+         stays on screen. If there is still too little room, the sign-up box is left out:
+         it is also at the foot of the article. */
       var inner = document.querySelector('.rail-inner');
       function fit() {
-        var spare = [inner.querySelector('.signup-block'), inner.querySelector('.next')].filter(Boolean);
-        spare.forEach(function (b) { b.classList.remove('dropped'); });
-        spare.forEach(function (b) {
-          if (inner.scrollHeight > inner.clientHeight) b.classList.add('dropped');
-        });
+        var signup = inner.querySelector('.signup-block');
+        signup.classList.remove('dropped');
+        if (!list) {
+          if (inner.scrollHeight > inner.clientHeight) signup.classList.add('dropped');
+          return;
+        }
+        function share() {
+          list.style.maxHeight = 'none';
+          var left = inner.clientHeight - (inner.scrollHeight - list.offsetHeight);
+          list.style.maxHeight = Math.max(left, 150) + 'px';
+          return left >= Math.min(150, list.scrollHeight);
+        }
+        if (!share()) { signup.classList.add('dropped'); share(); }
       }
       addEventListener('resize', fit);
       fit();

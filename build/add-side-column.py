@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """
-Give every article a side column on wide screens, a "Read next" list at the foot,
-and (on narrated articles) side play buttons and a pause bar on phones.
+Give every article a side column on wide screens, "Read next" links with pictures
+(part-way through long articles, and before the sources), and on narrated articles
+side play buttons and a pause bar on phones.
 
 Usage:  python build/add-side-column.py [repo_root]
 
 Run it last, after build/make-audio.py, add-contents-box.py and build-glossary.py,
 because it reads what they wrote. It replaces its own blocks each time, so it is
-safe to run again. The column sits beside the article, not inside it, so search,
-narration and the glossary never see it.
+safe to run again. The column sits beside the article, not inside it. The links
+inside the article are <nav> blocks, which search, narration and the glossary skip.
+Each linked article's header image is copied small into images/thumbs/.
 
 A new article needs an entry in READ_NEXT, and usually a place in older lists.
 """
+import io
 import re
 import sys
 from pathlib import Path
+
+from PIL import Image, ImageOps
 
 # Written documents (evidence to Parliament and the open letter) stay plain.
 PLAIN = {"hclg-written-evidence", "social-housing-bill-evidence", "open-letter-honours"}
@@ -49,18 +54,29 @@ READ_NEXT = {
     "most-read-2026": [],
 }
 
+# A link part-way through about every 1,000 words, always between two sections:
+GAP = 900    # words since the start, or since the last such link
+TAIL = 500   # and at least this far from the end box
+# Where the editor has chosen the places instead (ids of the headings to put a link before).
+PART_WAY = {
+    "g15-three-years-of-promises": ["anti-social-behaviour-southern-housing", "what-does-on-time-mean",
+                                    "shared-owners-a-30-point-gap"],
+}
+# The end box goes before the first of these, or at the end of an article with none.
+END_MATTER = re.compile(r'^[ \t]*<(?:section|nav) class="(?:appendix|notes|further)\b', re.M)
+
 SIGNUP_ACTION = "https://buttondown.com/api/emails/embed-subscribe/pbcaeditor"
 
 CSS = """    /* rail:css */
     .with-rail { position: relative; }
     .rail { display: none; }
-    .rail-head, .read-next-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
+    .rail-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
       letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
-    .rail ul, .read-next ul { list-style: none; margin: 0; padding: 0; }
+    .rail ul { list-style: none; margin: 0; padding: 0; }
     .rail li { margin: 0; }
-    .rail a, .read-next a { text-decoration: none; }
-    .rail a:hover, .rail a:focus-visible, .read-next a:hover { text-decoration: underline; }
-    .rail a::after, .read-next a::after { content: none; }
+    .rail a { text-decoration: none; }
+    .rail a:hover, .rail a:focus-visible { text-decoration: underline; }
+    .rail a::after { content: none; }
     .rail-block { border-top: 2px solid var(--rule); padding-top: 12px; margin-bottom: 22px; }
     .rail .toc li { display: flex; align-items: center; gap: 6px; }
     .rail .toc li a { flex: 1; display: block; padding: 4px 0 4px 10px; border-left: 3px solid transparent; color: var(--muted); }
@@ -77,15 +93,30 @@ CSS = """    /* rail:css */
     .rail audio[hidden] { display: none; }
     .rail .gloss-side { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
     .rail .next li { padding: 5px 0; }
+    .rail .next a { display: flex; gap: 9px; align-items: flex-start; line-height: 1.35; }
+    .rail .next img { flex: none; width: 64px; height: 36px; margin-top: 2px; border-radius: 3px; }
     .rail form { display: flex; gap: 6px; }
     .rail input { box-sizing: border-box; flex: 1; min-width: 0; padding: 7px 9px; border: 1px solid #b9b9b9;
       border-radius: 4px; font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
     .rail form button { padding: 7px 10px; border: 0; border-radius: 4px; cursor: pointer; background: var(--accent);
       color: #fff; font: 600 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
     .rail .small { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 8px 0 0; }
-    .read-next { border-top: 2px solid var(--accent); padding-top: 14px; margin: 30px 0 0;
-      font: 16px/1.45 system-ui, -apple-system, Arial, sans-serif; }
-    .read-next li { margin: 0 0 10px; }
+    article.post nav.read-next { font: 16px/1.4 system-ui, -apple-system, Arial, sans-serif; margin: 30px 0; }
+    article.post nav.read-next .read-next-head { font: 600 12px/1.4 system-ui, -apple-system, Arial, sans-serif;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+    article.post nav.read-next ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    article.post nav.read-next li { margin: 0; }
+    article.post nav.read-next a { display: flex; gap: 12px; align-items: center; text-decoration: none; font-weight: 600; }
+    article.post nav.read-next a::after { content: none; }
+    article.post nav.read-next a:hover span { text-decoration: underline; }
+    article.post nav.read-next img { flex: none; width: 128px; height: auto; margin: 0; border-radius: 4px; }
+    article.post nav.read-next.end { border-top: 2px solid var(--accent); padding-top: 14px; }
+    article.post nav.read-next.part { border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); padding: 14px 0; }
+    @media (min-width: 600px) {
+      article.post nav.read-next.end ul { grid-template-columns: repeat(3, 1fr); align-items: start; }
+      article.post nav.read-next.end a { display: block; }
+      article.post nav.read-next.end img { width: 100%; margin-bottom: 8px; }
+    }
     nav.listen details.listen-sections { margin: 12px 0 0; }
     nav.listen details.listen-sections summary { cursor: pointer; color: var(--accent); padding: 4px 0; }
     .pause-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: 12px;
@@ -103,6 +134,8 @@ CSS = """    /* rail:css */
       .rail { display: block; position: absolute; top: 34px; bottom: 0; left: calc(100% + 40px); width: 240px; }
       .rail-inner { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto;
         font: 14px/1.4 system-ui, -apple-system, Arial, sans-serif; }
+      .rail .toc ul { overflow-y: auto; }
+      article.post nav.read-next.part { display: none; }
       nav.listen.in-rail .listen-head, nav.listen.in-rail .listen-about, nav.listen.in-rail .play-all,
       nav.listen.in-rail .now, nav.listen.in-rail details.listen-sections,
       nav.listen.in-rail.no-takeaways { display: none; }
@@ -129,6 +162,7 @@ SCRIPT = """  <script id="rail-script">
     document.addEventListener('DOMContentLoaded', function () {
       var list = document.querySelector('.rail .toc ul');
       var links = list ? [].slice.call(list.querySelectorAll('a')) : [];
+      var marked = null;
       function mark() {
         var current = null;
         links.forEach(function (a) {
@@ -138,19 +172,34 @@ SCRIPT = """  <script id="rail-script">
         links.forEach(function (a) {
           if (a === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
         });
+        /* keep the section being read in view when the contents list has to scroll */
+        if (current === marked) return;
+        marked = current;
+        if (!current) { if (list) list.scrollTop = 0; return; }
+        var frame = list.getBoundingClientRect(), at = current.getBoundingClientRect();
+        if (at.top < frame.top || at.bottom > frame.bottom) list.scrollTop += at.top - frame.top - frame.height / 3;
       }
       addEventListener('scroll', mark, { passive: true });
       mark();
 
-      /* If the column is taller than the window, leave out the sign-up box, then
-         "Read next". Both are also at the foot of the article. */
+      /* If the column is taller than the window, the contents list scrolls, so "Read next"
+         stays on screen. If there is still too little room, the sign-up box is left out:
+         it is also at the foot of the article. */
       var inner = document.querySelector('.rail-inner');
       function fit() {
-        var spare = [inner.querySelector('.signup-block'), inner.querySelector('.next')].filter(Boolean);
-        spare.forEach(function (b) { b.classList.remove('dropped'); });
-        spare.forEach(function (b) {
-          if (inner.scrollHeight > inner.clientHeight) b.classList.add('dropped');
-        });
+        var signup = inner.querySelector('.signup-block');
+        signup.classList.remove('dropped');
+        if (!list) {
+          if (inner.scrollHeight > inner.clientHeight) signup.classList.add('dropped');
+          return;
+        }
+        function share() {
+          list.style.maxHeight = 'none';
+          var left = inner.clientHeight - (inner.scrollHeight - list.offsetHeight);
+          list.style.maxHeight = Math.max(left, 150) + 'px';
+          return left >= Math.min(150, list.scrollHeight);
+        }
+        if (!share()) { signup.classList.add('dropped'); share(); }
       }
       addEventListener('resize', fit);
       fit();
@@ -294,8 +343,68 @@ def title_of(root, slug):
     return plain_text(re.search(r"<h1[^>]*>(.*?)</h1>", text, re.S).group(1))
 
 
+def picture_of(root, slug):
+    """An <img> of the article's header, made small; nothing if it has no header."""
+    text = (root / "posts" / f"{slug}.html").read_text(encoding="utf-8")
+    tag = re.search(r'<img\b[^>]*class="post-header-image"[^>]*>', text)
+    if not tag:
+        return ""
+    source = re.search(r'src="\.\./images/([^"?]+)', tag.group(0)).group(1)
+    small = ImageOps.fit(Image.open(root / "images" / source).convert("RGB"), (480, 270), Image.LANCZOS)
+    data = io.BytesIO()
+    small.save(data, "JPEG", quality=72, optimize=True, progressive=True)
+    thumb = root / "images" / "thumbs" / f"{slug}.jpg"
+    thumb.parent.mkdir(exist_ok=True)
+    if not thumb.exists() or thumb.read_bytes() != data.getvalue():
+        thumb.write_bytes(data.getvalue())
+    return f'<img src="../images/thumbs/{slug}.jpg" alt="" width="480" height="270" loading="lazy">'
+
+
 def link_list(root, slugs):
-    return "".join(f'<li><a href="{s}.html">{title_of(root, s)}</a></li>' for s in slugs)
+    return "".join(f'<li><a href="{s}.html">{picture_of(root, s)}<span>{title_of(root, s)}</span></a></li>'
+                   for s in slugs)
+
+
+def words(fragment):
+    """Words of running text: tables, charts and boxes are not counted."""
+    prose = re.sub(r"<(nav|script|style|table|figure|details)\b.*?</\1>|<!--.*?-->", " ", fragment, flags=re.S)
+    return len(re.sub(r"<[^>]+>", " ", prose).split())
+
+
+def places(slug, body):
+    """Where the links go: (positions part-way through, position of the end box)."""
+    found = END_MATTER.search(body)
+    end = found.start() if found else body.rindex("    </article>")
+    heads = [(m.start(), m.group(1)) for m in re.finditer(r'^[ \t]*<h2[^>]*? id="([^"]+)"', body[:end], re.M)
+             if m.group(1) != "listen-heading"]
+    if slug in PART_WAY:
+        at = dict((ident, pos) for pos, ident in heads)
+        return [at[ident] for ident in PART_WAY[slug]], end
+    start = body.index(">") + 1
+    total, last, chosen = words(body[start:end]), 0, []
+    for pos, ident in heads:
+        here = words(body[start:pos])
+        # never between the writing and a landlord's reply to it
+        if here - last >= GAP and total - here >= TAIL and not re.search("response|reply", ident):
+            chosen.append(pos)
+            last = here
+    return chosen, end
+
+
+def read_next_block(kind, label, links):
+    return (f'      <!-- readnext:start -->\n      <nav class="read-next {kind}" aria-label="{label}">\n'
+            f'        <p class="read-next-head">{label}</p>\n        <ul>{links}</ul>\n'
+            '      </nav>\n      <!-- readnext:end -->\n')
+
+
+def add_links(root, slug, body, nexts):
+    """Put the part-way links and the end box into the article."""
+    part_way, end = places(slug, body)
+    body = body[:end] + read_next_block("end", "Read next", link_list(root, nexts)) + body[end:]
+    for n, pos in reversed(list(enumerate(part_way))):
+        links = link_list(root, [nexts[n % len(nexts)]])
+        body = body[:pos] + read_next_block("part", "Related article", links) + body[pos:]
+    return body, len(part_way)
 
 
 def build_page(root, slug, page):
@@ -332,17 +441,11 @@ def build_page(root, slug, page):
     aside = ('    <!-- rail:start -->\n    <aside class="rail" aria-label="Article guide">\n      <div class="rail-inner">\n'
              + "".join(blocks)
              + '      </div>\n    </aside>\n    </div>\n    <!-- rail:end -->\n')
+    if nexts:
+        body, count = add_links(root, slug, body, nexts)
+        print(f"  {slug}: {count} part-way link(s)")
     wrapped = '    <!-- rail:open --><div class="with-rail">\n' + body + aside
     page = page[:article.start()] + wrapped + page[article.end():]
-
-    if nexts:
-        end_block = ('    <!-- readnext:start -->\n    <nav class="read-next" aria-label="Read next">\n'
-                     f'      <p class="read-next-head">Read next</p>\n      <ul>{link_list(root, nexts)}</ul>\n'
-                     '    </nav>\n    <!-- readnext:end -->\n')
-        at = page.find('    <section class="emailupdates"')
-        if at < 0:
-            at = page.index("<!-- rail:end -->\n") + len("<!-- rail:end -->\n")
-        page = page[:at] + end_block + page[at:]
 
     css = CSS
     if len(heads) >= 2 and 'class="contents"' in body:

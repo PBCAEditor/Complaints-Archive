@@ -747,27 +747,42 @@ already on some of them stay.)
   unpack it somewhere outside the repository and check every file, spreadsheets included,
   for the building name, postcodes, staff names, email addresses and author properties.
 
-## 17. The side column and "Read next" (December 2026)
+## 17. The side column and "Read next" (December 2026, redesigned January 2027)
 
 `python build/add-side-column.py .` writes these into every article except the two pieces of
 written evidence and the open letter (`PLAIN` in the script):
 
 - **Wide screens (1240px and up):** a column in the right margin with the section links, the
-  player and play buttons on narrated articles, the dotted-underline note, "Read next" and a
-  sign-up box. The "In this article" box under the standfirst is hidden there; key takeaways
-  stay. On short windows the sign-up box, then "Read next", drop out of the column (both are
+  player and play buttons on narrated articles, the dotted-underline note, "Read next" with
+  small pictures, and a sign-up box. The "In this article" box under the standfirst is hidden
+  there; key takeaways stay. A long contents list scrolls inside the column and follows the
+  reader, so "Read next" stays on screen. On short windows the sign-up box drops out (it is
   still at the foot of the article).
 - **Narrower screens:** no column. The listening box keeps "Play all", with the sections folded
   under "Choose a section", and a pause bar appears at the foot of the screen after a press of
   play.
-- **Read next:** three links, chosen by the editor, in `READ_NEXT`. For a new article, propose
+
+**The rule for "Read next" (editor, 2 January 2027): a link about every 1,000 words.**
+
+- **End box:** three links with pictures, after the writing (and any landlord's reply) and
+  before the method, sources and further reading. On every screen.
+- **Part-way links:** one pictured link between two sections, never inside a section, about
+  every 1,000 words of running text (tables and charts not counted) and not within 500 words of
+  the end box. They take the article's three links in turn. Hidden on wide screens, where the
+  side column is in view. Short articles get none.
+- The script picks the breaks (`GAP` and `TAIL`). Where its choice reads badly, for example by
+  splitting a section from its comparison, list the headings in `PART_WAY`.
+- **The list:** three links, chosen by the editor, in `READ_NEXT`. For a new article, propose
   its three and which older lists it should join, and let the editor decide. Every article
   should be recommended by at least one other. The most-read piece has no list.
+- **Pictures** are small copies of each article's header image, which the script writes to
+  `images/thumbs/`. An article without a header shows as a title only, so ask for a header for
+  every new article. After changing a header image, run the script again.
 
 Do not edit the marked blocks in a page by hand; change the script and run it again. It runs
 last, because it reads the headings, listening box and glossary note the other scripts write.
-The column sits beside the `<article>`, not inside it, so search, narration and the glossary
-ignore it.
+The column sits beside the `<article>`. The links inside the article are `<nav>` blocks, which
+narration and the glossary skip and the search index leaves out.
 
 ## 18. Event counts (January 2027)
 
@@ -778,12 +793,14 @@ has the GoatCounter snippet loads it; after adding a page, run `python build/add
 | Event name in GoatCounter | Counted when |
 |---|---|
 | `article-scroll-50/<article>` | A reader is halfway down an article |
-| `article-scroll-90/<article>` | A reader is near the end. The appendix of method and sources is not counted as text |
-| `related-article-click/<from>/<to>` | A "Read next" or related-article link is pressed |
+| `article-scroll-90/<article>` | A reader is near the end. The method and sources are not counted as text |
+| `related-article-click/<where>/<from>/<to>` | A "Read next" link is pressed. `<where>` is `middle-1`, `middle-2` and so on (part-way links, in order), `side` or `end` |
 | `share-click/<route>/<article>` | A share button is pressed (facebook, whatsapp, linkedin or copy) |
 | `download-research/...` | A file download, or a link through to the evidence page or a data page |
 | `source-link-click/<page>/<website>` | A link to an outside source is pressed |
 
+- `related-article-click/middle` in the filter box shows all the part-way presses together.
+  Names recorded on 2 January 2027 before the redesign have no `<where>` part.
 - Scroll events count only after the page has been on screen for 15 seconds, once per visit to
   the page. A share count means the button was pressed, not that anything was posted.
 - In GoatCounter, type the start of a name (for example `share-click/`) into the filter box.

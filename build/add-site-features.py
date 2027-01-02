@@ -58,6 +58,8 @@ POST_DATES = {
 }
 
 POST_IMAGES = {
+    "leasehold-bill-second-reading.html": "images/leasehold-bill-second-reading-header.jpg",
+    "who-signed-the-letter.html": "images/who-signed-the-letter-header.jpg",
     "g15-three-years-of-promises.html": "images/three-years-of-promises-header.jpg",
     "worst-housing-association.html": "images/worst-housing-association-header.jpg",
     "shared-ownership-incentives.html": "images/shared-ownership-incentives-header.jpg",
